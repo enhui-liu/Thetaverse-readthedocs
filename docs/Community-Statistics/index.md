@@ -11,7 +11,7 @@ Choose the count, relative-abundance, or CLR layer for the question. Practise on
 | [Compare genus-level differential abundance methods](compare-genus-differential-abundance-tests.ipynb) | Run Wilcoxon, CLR–Welch, and ANCOM on the same genera and compare their calls and effect directions. |
 | [Case study: The Zeller 2014 colorectal cancer cohort](zeller-2014-colorectal-cancer.ipynb) | Reanalyse published stool metagenome profiles for diversity, community composition, and differential abundance. |
 
-[Back to the tutorial index](../index.md)
+[Back to the tutorial index](../tasks-and-examples.md)
 
 ```{toctree}
 :hidden:

@@ -9,7 +9,7 @@ Check the sample and feature axes, declare the observation type and unit, and re
 | [Import abundance tables and sample metadata](import-abundance-and-metadata.ipynb) | Verify orientation and sample alignment, then export and reload a ThetaData object. |
 | [Count-table quality control and transformations](filter-and-transform-counts.ipynb) | Review sequencing depth and prevalence, apply filters, and compare common transformations. |
 
-[Back to the tutorial index](../index.md)
+[Back to the tutorial index](../tasks-and-examples.md)
 
 ```{toctree}
 :hidden:

@@ -1,4 +1,4 @@
-# Tasks and examples
+# Tutorial index
 
 ThetaVerse organizes metagenomic results into data objects with declared observation types, measurement units, and provenance. Use ThetaData for a single assay and MuThetaData for multiple assays and explicit relations.
 

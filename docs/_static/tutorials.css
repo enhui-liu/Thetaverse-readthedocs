@@ -4,11 +4,11 @@
   --tv-maroon: #651616;
   --tv-maroon-dark: #4A0E0E;
   --tv-maroon-light: #8C2323;
-  --tv-tint-bg: #FAF6F6;
-  --tv-tint-hover: #F2E8E8;
-  --tv-tint-active: #EFE2E2;
-  --tv-border: #E8DCDC;
-  --tv-border-subtle: #F0E8E8;
+  --tv-tint-bg: #FDFBFB;
+  --tv-tint-hover: #F7F1F1;
+  --tv-tint-active: #F4EBEB;
+  --tv-border: #EFE8E8;
+  --tv-border-subtle: #F5F0F0;
   --tv-text: #262324;
   --tv-text-muted: #6A5E60;
   --tv-sidebar-width: 280px;
@@ -341,7 +341,7 @@ div.body table.docutils td {
 }
 
 div.body table.docutils tbody tr:hover {
-  background-color: #FCF9F9;
+  background-color: #FDFBFB;
 }
 
 div.body table.docutils tbody tr:last-child td {
@@ -353,14 +353,14 @@ code.docutils.literal,
 tt.docutils.literal {
   font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
   font-size: 0.87em;
-  background-color: #F6EFEF;
+  background-color: #F9F4F4;
   color: var(--tv-maroon);
   padding: 2px 6px;
   border-radius: 4px;
 }
 
 div.highlight {
-  background: #FCF9F9;
+  background: #FDFCFC;
   border: 1px solid var(--tv-border);
   border-radius: 8px;
   margin: 1rem 0;
@@ -475,7 +475,7 @@ div.body ul.search li .context {
 }
 
 div.body span.highlighted {
-  background: #F4E0E0;
+  background: #F8ECEC;
   color: var(--tv-maroon-dark);
   padding: 1px 4px;
   border-radius: 3px;

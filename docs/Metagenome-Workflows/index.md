@@ -91,4 +91,4 @@ Use the [AMR report guide](Antimicrobial-Resistance/index.md) to distinguish pre
 Antimicrobial-Resistance/index
 ```
 
-[All ThetaVerse tutorials](../index.md)
+[All ThetaVerse tutorials](../tasks-and-examples.md)
