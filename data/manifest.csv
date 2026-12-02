@@ -1,0 +1,4 @@
+ID,assembly,group
+Bin_001,bins/Bin_001.fna,case
+Bin_002,bins/Bin_002.fna,case
+Bin_003,bins/Bin_003.fna,ctrl

@@ -1,0 +1,37 @@
+sample	source_file	query	seed_ortholog	evalue	score	eggNOG_OGs	max_annot_lvl	COG_category	Description	Preferred_name	PFAMs
+s1	/runs/s1/s1.emapper.annotations	s1_00001	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	J	30S ribosomal protein S1	rpsA	ABC_tran
+s1	/runs/s1/s1.emapper.annotations	s1_00002	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	EG	aspartate kinase	lysC	ABC_tran
+s1	/runs/s1/s1.emapper.annotations	s1_00003	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	K	DNA-directed RNA polymerase subunit beta	rpoB	ABC_tran
+s1	/runs/s1/s1.emapper.annotations	s1_00004	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	S	hypothetical protein	-	ABC_tran
+s1	/runs/s1/s1.emapper.annotations	s1_00005	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	P	ABC transporter permease	potA	ABC_tran
+s1	/runs/s1/s1.emapper.annotations	s1_00006	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	C	NADH dehydrogenase subunit G	nuoG	ABC_tran
+s2	/runs/s2/s2.emapper.annotations	s2_00001	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	E	aspartate kinase	lysC	ABC_tran
+s2	/runs/s2/s2.emapper.annotations	s2_00002	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	JK	30S ribosomal protein S1	rpsA	ABC_tran
+s2	/runs/s2/s2.emapper.annotations	s2_00003	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	M	UDP-N-acetylmuramate--L-alanine ligase	murC	ABC_tran
+s2	/runs/s2/s2.emapper.annotations	s2_00004	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	S	hypothetical protein	-	ABC_tran
+s2	/runs/s2/s2.emapper.annotations	s2_00005	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	G	phosphoglycerate kinase	pgk	ABC_tran
+s2	/runs/s2/s2.emapper.annotations	s2_00006	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	O	molecular chaperone DnaK	dnaK	ABC_tran
+s3	/runs/s3/s3.emapper.annotations	s3_00001	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	S	hypothetical protein	-	ABC_tran
+s3	/runs/s3/s3.emapper.annotations	s3_00002	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	-	hypothetical protein	-	ABC_tran
+s3	/runs/s3/s3.emapper.annotations	s3_00003	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	J	30S ribosomal protein S1	rpsA	ABC_tran
+s3	/runs/s3/s3.emapper.annotations	s3_00004	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	L	DNA polymerase III subunit alpha	dnaE	ABC_tran
+s3	/runs/s3/s3.emapper.annotations	s3_00005	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	C	NADH dehydrogenase subunit G	nuoG	ABC_tran
+s3	/runs/s3/s3.emapper.annotations	s3_00006	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	G	phosphoglycerate kinase	pgk	ABC_tran
+s4	/runs/s4/s4.emapper.annotations	s4_00001	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	P	ABC transporter permease	potA	ABC_tran
+s4	/runs/s4/s4.emapper.annotations	s4_00002	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	E	aspartate kinase	lysC	ABC_tran
+s4	/runs/s4/s4.emapper.annotations	s4_00003	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	M	UDP-N-acetylmuramate--L-alanine ligase	murC	ABC_tran
+s4	/runs/s4/s4.emapper.annotations	s4_00004	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	K	DNA-directed RNA polymerase subunit beta	rpoB	ABC_tran
+s4	/runs/s4/s4.emapper.annotations	s4_00005	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	S	hypothetical protein	-	ABC_tran
+s4	/runs/s4/s4.emapper.annotations	s4_00006	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	O	molecular chaperone DnaK	dnaK	ABC_tran
+s5	/runs/s5/s5.emapper.annotations	s5_00001	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	G	phosphoglycerate kinase	pgk	ABC_tran
+s5	/runs/s5/s5.emapper.annotations	s5_00002	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	C	NADH dehydrogenase subunit G	nuoG	ABC_tran
+s5	/runs/s5/s5.emapper.annotations	s5_00003	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	L	DNA polymerase III subunit alpha	dnaE	ABC_tran
+s5	/runs/s5/s5.emapper.annotations	s5_00004	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	J	30S ribosomal protein S1	rpsA	ABC_tran
+s5	/runs/s5/s5.emapper.annotations	s5_00005	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	EG	aspartate kinase	lysC	ABC_tran
+s5	/runs/s5/s5.emapper.annotations	s5_00006	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	S	hypothetical protein	-	ABC_tran
+s6	/runs/s6/s6.emapper.annotations	s6_00001	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	-	hypothetical protein	-	ABC_tran
+s6	/runs/s6/s6.emapper.annotations	s6_00002	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	S	hypothetical protein	-	ABC_tran
+s6	/runs/s6/s6.emapper.annotations	s6_00003	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	K	DNA-directed RNA polymerase subunit beta	rpoB	ABC_tran
+s6	/runs/s6/s6.emapper.annotations	s6_00004	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	M	UDP-N-acetylmuramate--L-alanine ligase	murC	ABC_tran
+s6	/runs/s6/s6.emapper.annotations	s6_00005	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	P	ABC transporter permease	potA	ABC_tran
+s6	/runs/s6/s6.emapper.annotations	s6_00006	1234.ABC001	1.2e-40	150.5	COG0001@1|root,COG0001@2|Bacteria	2|Bacteria	J	30S ribosomal protein S1	rpsA	ABC_tran

@@ -1,0 +1,19 @@
+sequence_id	type	start	stop	strand	locus_tag	gene	product	dbxrefs	feature_length	bin
+contig_1	cds	1	900	+	S1_00001	dnaA	chromosomal replication initiator protein DnaA	SO:0001217	900	s1
+contig_1	cds	1000	2200	+	S1_00002	rpoB	DNA-directed RNA polymerase subunit beta	SO:0001217	1201	s1
+contig_1	trna	2500	2575	-	S1_00003		tRNA-Ala(tgc)	SO:0000253	76	s1
+contig_2	rrna	10	1550	+	S1_00004	rrs	16S ribosomal RNA	SO:0001000	1541	s1
+contig_9	cds	5	704	+	S2_00001	recA	recombinase RecA	SO:0001217	700	s2
+contig_9	cds	900	2150	+	S2_00002	murC	UDP-N-acetylmuramate--L-alanine ligase	SO:0001217	1251	s2
+contig_9	trna	2300	2375	+	S2_00003		tRNA-Gly(gcc)	SO:0000253	76	s2
+contig_4	cds	20	2520	+	S3_00001	gyrA	DNA gyrase subunit A	SO:0001217	2501	s3
+contig_4	cds	2600	3700	-	S3_00002	dnaN	DNA polymerase III subunit beta	SO:0001217	1101	s3
+contig_5	rrna	100	1640	+	S3_00003	rrs	16S ribosomal RNA	SO:0001000	1541	s3
+contig_7	cds	40	1150	+	S4_00001	ftsZ	cell division protein FtsZ	SO:0001217	1111	s4
+contig_7	trna	1300	1385	-	S4_00002		tRNA-Leu(caa)	SO:0000253	86	s4
+contig_3	cds	60	1700	+	S5_00001	groL	60 kDa chaperonin	SO:0001217	1641	s5
+contig_3	cds	1800	2980	+	S5_00002	tuf	elongation factor Tu	SO:0001217	1181	s5
+contig_3	cds	3100	4000	-	S5_00003	holA	DNA polymerase III subunit delta	SO:0001217	901	s5
+contig_8	rrna	5	1545	+	S5_00004	rrs	16S ribosomal RNA	SO:0001000	1541	s5
+contig_6	cds	30	1900	+	S6_00001	ligA	DNA ligase	SO:0001217	1871	s6
+contig_6	trna	2000	2076	+	S6_00002		tRNA-Phe(gaa)	SO:0000253	77	s6
