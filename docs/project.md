@@ -53,6 +53,13 @@ The result is stored in project-level `uns` and the operation is recorded in
 project provenance. `method="procrustes"` compares ordination shapes instead of
 distance matrices.
 
+| Left assay | Right assay | Test | Statistic | p-value | Permutations |
+| --- | --- | --- | ---: | ---: | ---: |
+| taxonomy | arg | Mantel | 0.487 | 0.005 | 199 |
+
+This is a computational association between sample-distance structures in the
+synthetic project, not evidence that a taxon causes an ARG phenotype.
+
 Before running a cross-assay test, verify that rows represent the same kind of
 entity. MAG-level annotation rows must not be treated as independent sample
 replicates.
@@ -91,6 +98,19 @@ for name in sorted(annotations.tdata_names):
 A partial project is valid: a missing tool is not an error. Check which readers
 ran and which inputs were found before interpreting the assay list.
 
+| Assay | Observations | Features | Entity type |
+| --- | ---: | ---: | --- |
+| arg | 6 | 9 | Sample |
+| cazyme | 6 | 10 | Sample |
+| cog | 6 | 10 | Sample |
+| gene | 6 | 3 | MAG |
+| plasmid | 6 | 4 | Sample |
+| taxonomy | 6 | 5 | MAG |
+| vf | 6 | 5 | Sample |
+
+The mixed entity types are intentional: `gene` and `taxonomy` are genome-level
+annotations, while the other assays are sample-level summaries.
+
 ## 5. Inspect entities and relational state
 
 ```python
@@ -101,6 +121,12 @@ print(annotations.evidence.table.head())
 report = annotations.validate_semantics(strict=False)
 print(report.to_dict())
 ```
+
+| Relational store | Rows in this fixture |
+| --- | ---: |
+| entities | 12 |
+| relations | 0 |
+| evidence | 0 |
 
 - **Entities** are typed identities such as `Sample`, `Assembly`, `Contig`,
   `MAG`, `GeneLocus`, or `ARGLocus`.

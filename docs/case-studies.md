@@ -28,6 +28,23 @@ This example checks archived domain hits against gene and contig records, then
 repeats the comparison after saving and reloading the project. The counts
 describe predictions from one MAG.
 
+```{image} _static/examples/cazyme-family-counts.png
+:alt: Archived dbCAN domain hits and distinct annotated genes for the public MAG
+:width: 100%
+```
+
+| Family | Domain hits | Distinct annotated genes |
+| --- | ---: | ---: |
+| GH13 | 214 | 9 |
+| GH30 | 37 | 5 |
+| GH2 | 23 | 1 |
+| GT2 | 17 | 15 |
+| AA1 | 13 | 5 |
+| CE1 | 13 | 13 |
+
+A family can contain many domain hits from the same gene. The two columns are
+therefore reported separately rather than treated as interchangeable counts.
+
 ## Cross-cohort classification
 
 - [Leave-one-cohort-out validation for colorectal cancer](Analysis-Extensions/validate-crc-classification-across-cohorts.ipynb)
@@ -35,6 +52,23 @@ describe predictions from one MAG.
 This example evaluates whether a classifier transfers across cohorts. Keep the
 split unit, cohort identity, feature universe, and performance denominator with
 the result.
+
+```{image} _static/examples/cross-cohort-auc.png
+:alt: Leave-one-cohort-out ROC AUC for five colorectal cancer cohorts
+:width: 100%
+```
+
+| Held-out cohort | Test samples | ROC AUC |
+| --- | ---: | ---: |
+| FengQ_2015 | 107 | 0.855 |
+| HanniganGD_2017 | 55 | 0.613 |
+| VogtmannE_2016 | 104 | 0.764 |
+| YuJ_2015 | 128 | 0.888 |
+| ZellerG_2014 | 157 | 0.818 |
+
+The pooled random-split AUC is 0.843, while the leave-one-cohort-out mean is
+0.788. The difference is a reminder that cohort structure affects apparent
+classifier performance.
 
 ## Reporting checklist
 

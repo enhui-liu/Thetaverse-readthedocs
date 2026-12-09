@@ -18,6 +18,25 @@ features are connected to assembled sequence evidence.
 - [Screen the recovered MAGs](Metagenome-Workflows/Assembly-and-MAGs/screen-mag-quality.md)
 - [Audit MAG identities and measurements in CoverM reports](Metagenome-Workflows/Assembly-and-MAGs/inspect-mag-quality-and-abundance.ipynb)
 
+### CoverM audit example
+
+The bundled synthetic reports contain three MAGs. The quality table lists all
+three, while the CoverM report contains only MAG1 and MAG2.
+
+| Genome | Completeness | Contamination | Quality tier | In CoverM report |
+| --- | ---: | ---: | --- | --- |
+| MAG1 | 95.0 | 1.0 | high-screen | yes |
+| MAG2 | 90.0 | 2.0 | high-screen | yes |
+| MAG3 | 40.0 | 12.0 | low-screen | no |
+
+```{image} _static/examples/coverm-row-support.png
+:alt: Source-row support before and after importing TPM-only CoverM data
+:width: 100%
+```
+
+The figure distinguishes a reported zero from an omitted sample–genome pair.
+That distinction must survive import and summarization.
+
 ## Taxonomic and functional profiling
 
 - [Shotgun metagenomics](Metagenome-Workflows/index.md)

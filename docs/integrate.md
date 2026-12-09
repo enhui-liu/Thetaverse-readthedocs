@@ -86,6 +86,29 @@ Review:
 - number of detected features;
 - the group-by-cohort table from the merge step.
 
+## Run result
+
+The `site` column in the bundled metadata produces two balanced cohorts:
+
+| Cohort | case | ctrl |
+| --- | ---: | ---: |
+| north | 6 | 6 |
+| south | 6 | 6 |
+
+| Cohort | Samples | Mean depth | Median depth | Mean richness | Features detected |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| north | 12 | 20,945.5 | 20,079.5 | 60.0 | 60 |
+| south | 12 | 20,426.3 | 18,759.5 | 60.0 | 60 |
+
+```{image} _static/examples/cohort-summary.png
+:alt: Mean sequencing depth and observed richness for the north and south synthetic cohorts
+:width: 100%
+```
+
+Depth and richness are similar in this fixture, and both cohorts contain the
+same case/control balance. That makes the example suitable for demonstrating
+the merge and correction API without perfect cohort–biology confounding.
+
 If every case is in one cohort and every control in another, cohort and biology
 are perfectly confounded. No adjustment can recover that contrast.
 

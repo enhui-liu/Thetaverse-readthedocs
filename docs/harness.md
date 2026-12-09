@@ -90,6 +90,15 @@ npm start
 - `web`: local browser application
 - `npm start`: Electron desktop application
 
+```{image} _static/examples/harness-workspace.png
+:alt: ThetaVerse Harness research workspace from the Harness documentation
+:width: 100%
+```
+
+The workspace keeps Data, Workflow, Plugins, Results, and Goal in one interface.
+The screenshot is from the Harness repository documentation; the analysis
+itself still runs through the configured ThetaVerse Python backend.
+
 ## Declare the dataset contract
 
 In **Research → Data**, record:

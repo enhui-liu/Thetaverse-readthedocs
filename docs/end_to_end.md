@@ -108,6 +108,33 @@ The saved object is the handoff unit for the single-assay analysis: matrices,
 metadata, layers, distances, coordinates, test tables, and provenance travel
 together.
 
+### Run result
+
+```{image} _static/examples/end-to-end-pcoa.png
+:alt: PCoA from the complete downstream chain
+:width: 100%
+```
+
+```{image} _static/examples/end-to-end-volcano.png
+:alt: Differential-abundance volcano plot from the complete downstream chain
+:width: 100%
+```
+
+| Metric | Result |
+| --- | ---: |
+| PERMANOVA pseudo-F | 49.47 |
+| PERMANOVA R² | 0.692 |
+| PERMANOVA p-value | 0.001 |
+| Features tested | 60 |
+| Features with FDR < 0.05 | 60 |
+
+| Artifact | Path |
+| --- | --- |
+| PCoA figure | `output/end-to-end/pcoa.png` |
+| Volcano figure | `output/end-to-end/volcano.png` |
+| Saved assay | `output/end-to-end/analysis.tvtdata/` |
+| Saved project | `output/end-to-end/project.tvmtdata/` |
+
 ## Part B · Assemble a multi-tool project
 
 ```python

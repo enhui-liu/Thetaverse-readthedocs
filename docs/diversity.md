@@ -171,6 +171,26 @@ print(pm_batch)
 Report the group-by-batch structure alongside the test. If batch and biology
 are confounded, a downstream correction cannot recover the missing contrast.
 
+## Run result
+
+The synthetic count fixture gives the following test summary:
+
+| Test | Statistic | p-value |
+| --- | ---: | ---: |
+| PERMANOVA, group | pseudo-F = 49.93 | 0.001 |
+| PERMANOVA, batch | pseudo-F = 0.30 | 0.854 |
+| ANOSIM, group | R = 1.000 | 0.001 |
+
+The separate ASV notebook also reports a dispersion check:
+
+| Test | Statistic | p-value | R² | Permutations |
+| --- | ---: | ---: | ---: | ---: |
+| PERMANOVA | 19.812 | 0.002 | 0.553 | 499 |
+| PERMDISP | 4.284 | 0.070 | — | 499 |
+
+The non-significant PERMDISP result in that ASV example does not remove the
+need to inspect dispersion in every study.
+
 ## Common errors
 
 - **Richness after filtering** — compute `observed`/`chao1` before removing rare

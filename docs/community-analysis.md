@@ -34,6 +34,21 @@ dimensions before comparing results.
 Keep community-level tests such as PERMANOVA separate from feature-level
 differential abundance, and report the dispersion caveat with PERMANOVA.
 
+### Visualization example
+
+The plotting notebook generates category palettes and continuous colour maps
+from the same stored analysis objects.
+
+```{image} _static/examples/plotting-categorical.png
+:alt: ThetaVerse categorical colour palettes
+:width: 100%
+```
+
+```{image} _static/examples/plotting-continuous.png
+:alt: ThetaVerse continuous colour maps
+:width: 100%
+```
+
 ## Integration: combine cohorts deliberately
 
 - [Cohort integration](integrate.md)

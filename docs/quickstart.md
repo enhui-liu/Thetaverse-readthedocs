@@ -134,6 +134,27 @@ print(restored.shape)
 print(restored.provenance.operations())
 ```
 
+## Run result
+
+The code above produces the following PCoA from the bundled 24-sample fixture.
+PCoA 1 explains 70.2% of the variation and PCoA 2 explains 5.1%.
+
+```{image} _static/examples/quickstart-pcoa.png
+:alt: Bray–Curtis PCoA of the synthetic count fixture coloured by group
+:width: 100%
+```
+
+| Metric | Result |
+| --- | ---: |
+| PERMANOVA pseudo-F | 49.47 |
+| PERMANOVA R² | 0.692 |
+| PERMANOVA p-value | 0.001 |
+| Features tested | 60 |
+| Features with FDR < 0.05 | 60 |
+
+These are synthetic-fixture results. They demonstrate the complete data path,
+not biological validation.
+
 ## Checkpoint
 
 You should now have:
