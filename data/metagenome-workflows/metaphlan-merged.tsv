@@ -1,0 +1,5 @@
+clade_name	S01	S02
+k__Bacteria|g__Fixture	100	100
+k__Bacteria|g__Fixture|s__Fixture_alpha	55	8
+k__Bacteria|g__Fixture|s__Fixture_beta	30	72
+k__Bacteria|g__Fixture|s__Fixture_alpha|t__SGB_test	55	8

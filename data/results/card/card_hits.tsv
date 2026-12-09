@@ -1,0 +1,19 @@
+sample	source_file	ORF_ID	Contig	Start	Stop	Orientation	Cut_Off	Best_Hit_ARO	Best_Identities	ARO	Model_type	Drug Class	Resistance Mechanism	AMR Gene Family	Percentage Length of Reference Sequence
+s1	/raw_rgi/s1.txt	s1_contig1_1	s1_contig1	120	1443	+	Strict	tetM	95.3	3000186	protein homolog model	tetracycline antibiotic	antibiotic target protection	tetracycline-resistant ribosomal protection protein	95.9
+s1	/raw_rgi/s1.txt	s1_contig2_2	s1_contig2	257	3648	-	Strict	tetM	94.9	3000186	protein homolog model	tetracycline antibiotic	antibiotic target protection	tetracycline-resistant ribosomal protection protein	95.5
+s1	/raw_rgi/s1.txt	s1_contig3_3	s1_contig3	394	1523	+	Strict	acrB	86.2	3000216	protein homolog model	fluoroquinolone antibiotic	antibiotic efflux	resistance-nodulation-cell division (RND) antibiotic efflux pump	86.8
+s1	/raw_rgi/s1.txt	s1_contig1_4	s1_contig1	531	1478	-	Strict	ermB	90.5	3000375	protein homolog model	macrolide antibiotic	antibiotic target alteration	Erm 23S ribosomal RNA methyltransferase	91.1
+s2	/raw_rgi/s2.txt	s2_contig1_1	s2_contig1	120	1249	+	Strict	vanA	78.6	3000010	protein homolog model	glycopeptide antibiotic	antibiotic target alteration	glycopeptide resistance gene cluster	79.2
+s2	/raw_rgi/s2.txt	s2_contig2_2	s2_contig2	257	1804	-	Strict	acrB	71.4	3000216	protein homolog model	fluoroquinolone antibiotic	antibiotic efflux	resistance-nodulation-cell division (RND) antibiotic efflux pump	72.0
+s3	/raw_rgi/s3.txt	s3_contig1_1	s3_contig1	120	3530	+	Strict	blaTEM	95.2	3001001	protein homolog model	beta-lactam antibiotic	antibiotic inactivation	TEM beta-lactamase	95.8
+s3	/raw_rgi/s3.txt	s3_contig2_2	s3_contig2	257	2654	-	Strict	blaTEM	87.3	3001001	protein homolog model	beta-lactam antibiotic	antibiotic inactivation	TEM beta-lactamase	87.9
+s3	/raw_rgi/s3.txt	s3_contig3_3	s3_contig3	394	1527	+	Strict	sul1	71.0	3000419	protein homolog model	sulfonamide antibiotic	antibiotic target replacement	sulfonamide resistant sul	71.6
+s4	/raw_rgi/s4.txt	s4_contig1_1	s4_contig1	120	3218	+	Strict	tetQ	82.2	3000190	protein homolog model	tetracycline antibiotic	antibiotic target protection	tetracycline-resistant ribosomal protection protein	82.8
+s4	/raw_rgi/s4.txt	s4_contig2_2	s4_contig2	257	2782	-	Strict	mdtB	81.6	3000794	protein homolog model	macrolide antibiotic; fluoroquinolone antibiotic	antibiotic efflux	resistance-nodulation-cell division (RND) antibiotic efflux pump	82.2
+s4	/raw_rgi/s4.txt	s4_contig3_3	s4_contig3	394	3363	+	Strict	qnrS	80.5	3002532	protein homolog model	fluoroquinolone antibiotic	antibiotic target protection	pentapeptide repeat protein	81.1
+s5	/raw_rgi/s5.txt	s5_contig1_1	s5_contig1	120	3639	+	Strict	ermB	72.6	3000375	protein homolog model	macrolide antibiotic	antibiotic target alteration	Erm 23S ribosomal RNA methyltransferase	73.2
+s5	/raw_rgi/s5.txt	s5_contig2_2	s5_contig2	257	1898	-	Strict	blaTEM	78.1	3001001	protein homolog model	beta-lactam antibiotic	antibiotic inactivation	TEM beta-lactamase	78.7
+s5	/raw_rgi/s5.txt	s5_contig3_3	s5_contig3	394	1787	+	Strict	vanA	70.4	3000010	protein homolog model	glycopeptide antibiotic	antibiotic target alteration	glycopeptide resistance gene cluster	71.0
+s6	/raw_rgi/s6.txt	s6_contig1_1	s6_contig1	120	3554	+	Strict	sul1	74.8	3000419	protein homolog model	sulfonamide antibiotic	antibiotic target replacement	sulfonamide resistant sul	75.4
+s6	/raw_rgi/s6.txt	s6_contig2_2	s6_contig2	257	2551	-	Strict	acrB	87.7	3000216	protein homolog model	fluoroquinolone antibiotic	antibiotic efflux	resistance-nodulation-cell division (RND) antibiotic efflux pump	88.3
+s6	/raw_rgi/s6.txt	s6_contig3_3	s6_contig3	394	3067	+	Strict	tetM	81.1	3000186	protein homolog model	tetracycline antibiotic	antibiotic target protection	tetracycline-resistant ribosomal protection protein	81.7

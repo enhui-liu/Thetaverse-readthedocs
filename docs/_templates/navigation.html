@@ -1,0 +1,99 @@
+{% set community_active = pagename == 'community-analysis' or pagename.startswith('ThetaData/') or pagename.startswith('Community-Statistics/') or pagename.startswith('Analysis-Extensions/') %}
+{% set genome_active = pagename == 'genome-resolved' or pagename.startswith('Metagenome-Workflows/') %}
+{% set multi_active = pagename == 'multi-assay' or pagename.startswith('MuThetaData/') %}
+{% set case_active = pagename == 'case-studies' or pagename in ['Community-Statistics/zeller-2014-colorectal-cancer', 'MuThetaData/trace-cazyme-evidence-in-a-public-mag', 'Analysis-Extensions/validate-crc-classification-across-cohorts'] %}
+
+{% macro section_link(doc, anchor, label) -%}
+  {%- set base = pathto(doc) -%}
+  <a class="reference internal" href="{% if base == '#' %}#{{ anchor }}{% else %}{{ base }}#{{ anchor }}{% endif %}">{{ label }}</a>
+{%- endmacro %}
+
+<div class="sidebar-brand">
+  <a class="sidebar-logo-link" href="{{ pathto(master_doc) }}" aria-label="{{ project }}">
+    <img class="sidebar-logo" src="{{ pathto('_static/thetaverse-logo.png', 1) }}" alt="ThetaVerse" />
+  </a>
+</div>
+<div class="sidebar-divider"><span>Tutorials</span></div>
+<div class="sidebar-search" role="search">
+  <form class="search" action="{{ pathto('search') }}" method="get" autocomplete="off">
+    <input type="text" name="q" aria-label="Search tutorials" aria-autocomplete="none" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Search tutorials..." />
+    <button type="submit" aria-label="Search">
+      <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="9" cy="9" r="6"></circle>
+        <line x1="13.5" y1="13.5" x2="17.5" y2="17.5"></line>
+      </svg>
+    </button>
+  </form>
+</div>
+
+<ul class="sidebar-home-nav">
+  <li class="toctree-l1 {% if pagename == master_doc %}current{% endif %}">
+    <a class="reference internal {% if pagename == master_doc %}current{% endif %}" href="{{ pathto(master_doc) }}">Project overview</a>
+  </li>
+</ul>
+
+<ul class="sidebar-custom-nav">
+  <li class="toctree-l1 {% if pagename == 'tasks-and-examples' or pagename in ['quickstart', 'objects', 'io', 'diversity', 'integrate', 'project', 'end_to_end'] %}current{% endif %}">
+    <a class="reference internal {% if pagename == 'tasks-and-examples' %}current{% endif %}" href="{{ pathto('tasks-and-examples') }}">Start here</a>
+    <ul>
+      <li class="toctree-l2"><a class="reference internal {% if pagename == 'quickstart' %}current{% endif %}" href="{{ pathto('quickstart') }}">Quickstart</a></li>
+      <li class="toctree-l2"><a class="reference internal {% if pagename == 'objects' %}current{% endif %}" href="{{ pathto('objects') }}">Data model and objects</a></li>
+      <li class="toctree-l2"><a class="reference internal {% if pagename == 'io' %}current{% endif %}" href="{{ pathto('io') }}">Data import and export</a></li>
+      <li class="toctree-l2"><a class="reference internal {% if pagename == 'diversity' %}current{% endif %}" href="{{ pathto('diversity') }}">Diversity and ordination</a></li>
+      <li class="toctree-l2"><a class="reference internal {% if pagename == 'integrate' %}current{% endif %}" href="{{ pathto('integrate') }}">Cohort integration</a></li>
+      <li class="toctree-l2"><a class="reference internal {% if pagename == 'project' %}current{% endif %}" href="{{ pathto('project') }}">Multi-assay projects</a></li>
+      <li class="toctree-l2"><a class="reference internal {% if pagename == 'end_to_end' %}current{% endif %}" href="{{ pathto('end_to_end') }}">End-to-end study</a></li>
+    </ul>
+  </li>
+
+  <li class="sidebar-section-label">Tutorials by workflow</li>
+
+  <li class="toctree-l1 {% if community_active %}current{% endif %}">
+    <a class="reference internal {% if pagename == 'community-analysis' %}current{% endif %}" href="{{ pathto('community-analysis') }}">Sample &amp; community analysis</a>
+    <ul>
+      <li class="toctree-l2">{{ section_link('community-analysis', 'upstream-land-and-declare-the-table', 'Upstream') }}</li>
+      <li class="toctree-l2">{{ section_link('community-analysis', 'preprocessing-choose-the-analysis-matrix', 'Preprocessing') }}</li>
+      <li class="toctree-l2">{{ section_link('community-analysis', 'downstream-ask-community-and-feature-questions', 'Downstream') }}</li>
+      <li class="toctree-l2">{{ section_link('community-analysis', 'integration-combine-cohorts-deliberately', 'Integration') }}</li>
+    </ul>
+  </li>
+
+  <li class="toctree-l1 {% if genome_active %}current{% endif %}">
+    <a class="reference internal {% if pagename == 'genome-resolved' %}current{% endif %}" href="{{ pathto('genome-resolved') }}">Genome-resolved analysis</a>
+    <ul>
+      <li class="toctree-l2">{{ section_link('genome-resolved', 'read-preparation', 'Read preparation') }}</li>
+      <li class="toctree-l2">{{ section_link('genome-resolved', 'assembly-binning-and-mag-quality', 'Assembly, binning, and MAG quality') }}</li>
+      <li class="toctree-l2">{{ section_link('genome-resolved', 'taxonomic-and-functional-profiling', 'Taxonomic and functional profiling') }}</li>
+      <li class="toctree-l2">{{ section_link('genome-resolved', 'specialized-annotation-tracks', 'Specialized annotation tracks') }}</li>
+      <li class="toctree-l2">{{ section_link('genome-resolved', 'evidence-and-project-context', 'Evidence and project context') }}</li>
+    </ul>
+  </li>
+
+  <li class="toctree-l1 {% if multi_active %}current{% endif %}">
+    <a class="reference internal {% if pagename == 'multi-assay' %}current{% endif %}" href="{{ pathto('multi-assay') }}">Multi-assay projects</a>
+    <ul>
+      <li class="toctree-l2">{{ section_link('multi-assay', 'data-model-and-object-anatomy', 'Data model and object anatomy') }}</li>
+      <li class="toctree-l2">{{ section_link('multi-assay', 'build-and-inspect-a-project', 'Build and inspect a project') }}</li>
+      <li class="toctree-l2">{{ section_link('multi-assay', 'cross-assay-questions', 'Cross-assay questions') }}</li>
+      <li class="toctree-l2">{{ section_link('multi-assay', 'integration-across-cohorts', 'Integration across cohorts') }}</li>
+      <li class="toctree-l2">{{ section_link('multi-assay', 'managed-execution', 'Managed execution') }}</li>
+    </ul>
+  </li>
+
+  <li class="toctree-l1 {% if case_active %}current{% endif %}">
+    <a class="reference internal {% if pagename == 'case-studies' %}current{% endif %}" href="{{ pathto('case-studies') }}">Case studies</a>
+    <ul>
+      <li class="toctree-l2">{{ section_link('case-studies', 'synthetic-end-to-end-study', 'Synthetic end-to-end study') }}</li>
+      <li class="toctree-l2">{{ section_link('case-studies', 'published-cohort-zeller-2014-colorectal-cancer', 'Zeller 2014 cohort') }}</li>
+      <li class="toctree-l2">{{ section_link('case-studies', 'archived-public-mag-cazyme-evidence', 'Public MAG CAZyme evidence') }}</li>
+      <li class="toctree-l2">{{ section_link('case-studies', 'cross-cohort-classification', 'Cross-cohort classification') }}</li>
+    </ul>
+  </li>
+
+  <li class="sidebar-section-label">How-to guides</li>
+  <li class="toctree-l1"><a class="reference internal {% if pagename == 'Plotting/style-theta-ordination-composition-and-heatmaps' %}current{% endif %}" href="{{ pathto('Plotting/style-theta-ordination-composition-and-heatmaps') }}">Plotting</a></li>
+  <li class="toctree-l1"><a class="reference internal {% if pagename == 'harness' %}current{% endif %}" href="{{ pathto('harness') }}">Harness</a></li>
+
+  <li class="sidebar-section-label">Reference</li>
+  <li class="toctree-l1"><a class="reference internal {% if pagename == 'task-library' %}current{% endif %}" href="{{ pathto('task-library') }}">Task library</a></li>
+</ul>

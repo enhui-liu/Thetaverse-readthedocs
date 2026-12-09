@@ -1,0 +1,19 @@
+sample	query_id	vf_id	category	gene
+s1	s1_q01	VFG000123(gb|WP_000111222)	Adherence	fimA
+s1	s1_q02	VFG000124(gb|WP_000111223)	Adherence	fimH
+s1	s1_q03	VFG000777(gb|WP_000222333)	Exotoxin	hlyA
+s1	s1_q04	VFG000999(gb|WP_000333444)	Nutritional/Metabolic factor	entB
+s2	s2_q01	VFG000123(gb|WP_000111222)	Adherence	fimA
+s2	s2_q02	VFG003386(gb|WP_001081735)	Exotoxin	plc1
+s3	s3_q01	VFG000999(gb|WP_000333444)	Nutritional/Metabolic factor	entB
+s3	s3_q02	VFG002222(gb|WP_000444555)	Motility	fliC
+s3	s3_q03	VFG000777(gb|WP_000222333)	Exotoxin	hlyA
+s4	s4_q01	VFG005555(gb|WP_000666777)	Biofilm	icaA
+s4	s4_q02	VFG000124(gb|WP_000111223)	Adherence	fimH
+s4	s4_q03	VFG003386(gb|WP_001081735)	Exotoxin	plc1
+s5	s5_q01	VFG000777(gb|WP_000222333)	Exotoxin	hlyA
+s5	s5_q02	VFG002222(gb|WP_000444555)	Motility	fliC
+s6	s6_q01	VFG000123(gb|WP_000111222)	Adherence	fimA
+s6	s6_q02	VFG000999(gb|WP_000333444)	Nutritional/Metabolic factor	entB
+s6	s6_q03	VFG005555(gb|WP_000666777)	Biofilm	icaA
+s6	s6_q04	VFG003386(gb|WP_001081735)	Exotoxin	plc1
