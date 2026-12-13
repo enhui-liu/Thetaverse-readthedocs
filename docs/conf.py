@@ -1,3 +1,6 @@
+import importlib.util
+from pathlib import Path
+
 project = "ThetaVerse Tutorials"
 copyright = "2026 EMBL Lab, PKU"
 language = "en"
@@ -5,7 +8,8 @@ extensions = ["myst_nb"]
 root_doc = "index"
 html_theme = "alabaster"
 html_show_sourcelink = False
-nb_execution_mode = "off"
+nb_execution_mode = "cache" if importlib.util.find_spec("thetaverse") is not None else "off"
+nb_execution_cache_path = str(Path(__file__).resolve().parent.parent / ".jupyter_cache")
 nb_execution_timeout = 600
 nb_execution_raise_on_error = True
 myst_heading_anchors = 2

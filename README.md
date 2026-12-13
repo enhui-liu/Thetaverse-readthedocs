@@ -43,8 +43,10 @@ validation.
 
 ## Build the documentation preview
 
-The site uses the existing red-and-white Alabaster theme. Notebooks are rendered
-without execution during the documentation build.
+The site uses the existing red-and-white Alabaster theme. When `thetaverse` is
+available in the build environment, `myst-nb` executes all notebook and MyST
+code cells (including generated tables and figures) with caching in
+`.jupyter_cache/`.
 
 ```bash
 python -m pip install sphinx myst-nb

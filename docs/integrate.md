@@ -1,3 +1,15 @@
+---
+jupytext:
+  formats: md:myst
+  text_representation:
+    extension: .md
+    format_name: myst
+kernelspec:
+  display_name: Python 3
+  language: python
+  name: python3
+---
+
 # Cohort integration
 
 Multi-cohort integration has two separate problems: aligning feature spaces and
@@ -9,10 +21,31 @@ This chapter derives two cohorts from the bundled `site` column. The same code
 applies to independent studies after you verify compatible feature IDs, assay
 semantics, and units.
 
+```{code-cell} ipython3
+:tags: [remove-cell]
+
+%matplotlib inline
+import os
+from pathlib import Path
+
+from IPython.display import display
+import matplotlib.pyplot as plt
+
+cwd = Path.cwd().resolve()
+ROOT = next(
+    p
+    for p in (cwd, *cwd.parents)
+    if (p / "data" / "counts.tsv").is_file() and (p / "docs").is_dir()
+)
+os.chdir(ROOT)
+```
+
 ## Load and split the fixture
 
-```python
+```{code-cell} ipython3
 import thetaverse as tv
+
+tv.pl.style("publication")
 
 base = tv.io.read_abundance_table(
     "data/counts.tsv",
@@ -35,7 +68,7 @@ Do not infer cohort from filename order.
 
 ## Inspect feature overlap
 
-```python
+```{code-cell} ipython3
 shared = tv.integrate.shared_features(list(cohorts.values()))
 print("shared features:", len(shared))
 print("union features:", len(set().union(*(set(c.var_names) for c in cohorts.values()))))
@@ -51,7 +84,7 @@ missingness explicitly.
 
 ## Merge with source labels
 
-```python
+```{code-cell} ipython3
 merged = tv.integrate.merge_tdata(
     cohorts,
     join="outer",
@@ -61,7 +94,8 @@ merged = tv.integrate.merge_tdata(
 )
 
 print(merged.shape)
-print(merged.obs.groupby(["cohort", "group"]).size())
+cohort_group_counts = merged.obs.groupby(["cohort", "group"]).size().unstack(fill_value=0)
+display(cohort_group_counts)
 ```
 
 `sample_prefix=True` prevents collisions when independent cohorts reuse sample
@@ -73,9 +107,9 @@ semantics instead of forcing them into one matrix.
 
 ## Summarize batch structure before correcting
 
-```python
+```{code-cell} ipython3
 summary = tv.integrate.batch_summary(merged, batch_key="cohort")
-print(summary)
+display(summary)
 ```
 
 Review:
@@ -88,21 +122,19 @@ Review:
 
 ## Run result
 
-The `site` column in the bundled metadata produces two balanced cohorts:
+The `site` column in the bundled metadata produces two balanced cohorts. Both
+the cohort-by-group balance table (`cohort_group_counts`) and the cohort summary
+(`summary`) are displayed above, and the figure below plots depth and richness
+directly from `summary`:
 
-| Cohort | case | ctrl |
-| --- | ---: | ---: |
-| north | 6 | 6 |
-| south | 6 | 6 |
-
-| Cohort | Samples | Mean depth | Median depth | Mean richness | Features detected |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| north | 12 | 20,945.5 | 20,079.5 | 60.0 | 60 |
-| south | 12 | 20,426.3 | 18,759.5 | 60.0 | 60 |
-
-```{image} _static/examples/cohort-summary.png
-:alt: Mean sequencing depth and observed richness for the north and south synthetic cohorts
-:width: 100%
+```{code-cell} ipython3
+fig, axes = plt.subplots(1, 2, figsize=(8.0, 3.3), layout="constrained")
+palette = tv.pl.get_palette("okabe", len(summary))
+summary["mean_depth"].plot.bar(ax=axes[0], rot=0, color=palette)
+axes[0].set(title="Mean sequencing depth by cohort", xlabel="Cohort", ylabel="Mean depth")
+summary["mean_richness"].plot.bar(ax=axes[1], rot=0, color=palette)
+axes[1].set(title="Mean observed richness by cohort", xlabel="Cohort", ylabel="Mean richness")
+plt.show()
 ```
 
 Depth and richness are similar in this fixture, and both cohorts contain the
@@ -117,7 +149,7 @@ are perfectly confounded. No adjustment can recover that contrast.
 Batch correction is additive. Apply it to an appropriate transformed matrix,
 not raw counts.
 
-```python
+```{code-cell} ipython3
 relative = tv.pp.relative_abundance(merged)
 transformed = tv.pp.clr(relative)
 
@@ -129,7 +161,7 @@ Keep `transformed` as the uncorrected evidence.
 
 ## Apply a transparent correction
 
-```python
+```{code-cell} ipython3
 corrected = tv.integrate.correct_batch_effect(
     transformed,
     batch_key="cohort",
@@ -155,7 +187,7 @@ complete confounding visible; it does not add biology to the correction model.
 
 A defensible report keeps both branches:
 
-```python
+```{code-cell} ipython3
 uncorrected_path = tv.io.save_tdata(
     transformed, "output/integrate/uncorrected", overwrite=True
 )

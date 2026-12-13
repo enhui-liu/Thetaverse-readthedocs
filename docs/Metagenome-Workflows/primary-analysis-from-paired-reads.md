@@ -1,6 +1,69 @@
+---
+jupytext:
+  formats: md:myst
+  text_representation:
+    extension: .md
+    format_name: myst
+kernelspec:
+  display_name: Python 3
+  language: python
+  name: python3
+---
+
 # Plan primary shotgun analysis from paired reads
 
 The `thetaverse.workflow` namespace builds the A and B command graphs from a paired FASTQ manifest. Both graphs start with read QC and host removal. Choose A for assays indexed by sample, or B to link annotations to loci, contigs and MAGs.
+
+```{code-cell} ipython3
+:tags: [remove-cell]
+
+import hashlib
+import json
+import os
+from pathlib import Path
+
+from IPython.display import display
+import pandas as pd
+
+cwd = Path.cwd().resolve()
+ROOT = next(
+    p
+    for p in (cwd, *cwd.parents)
+    if (p / "data" / "counts.tsv").is_file() and (p / "docs").is_dir()
+)
+OUT = ROOT / "output" / "primary-analysis-plan"
+OUT.mkdir(parents=True, exist_ok=True)
+
+rows = []
+for sample in ("S01",):
+    row = {"sample_id": sample}
+    for mate in (1, 2):
+        fastq = OUT / f"{sample}_R{mate}.fastq"
+        fastq.write_text(f"@{sample}.1/{mate}\nNNNN\n+\nIIII\n", encoding="ascii")
+        row[f"reads_{mate}"] = fastq.name
+        row[f"sha256_{mate}"] = hashlib.sha256(fastq.read_bytes()).hexdigest()
+    rows.append(row)
+
+pd.DataFrame(rows).to_csv(OUT / "paired-reads.tsv", sep="\t", index=False)
+(OUT / "reference-config.json").write_text(
+    json.dumps(
+        {
+            "profile": "A",
+            "resources": {
+                "host_reference": str(OUT / "references" / "host.fa"),
+                "metaphlan_db": str(OUT / "references" / "metaphlan"),
+                "humann_nucleotide_db": str(OUT / "references" / "chocophlan"),
+                "humann_protein_db": str(OUT / "references" / "uniref"),
+            },
+            "parameters": {"metaphlan_index": "mpa_vJun23_CHOCOPhlAnSGB_202307"},
+            "output_dir": str(OUT / "run_A"),
+        },
+        indent=2,
+    ),
+    encoding="utf-8",
+)
+os.chdir(OUT)
+```
 
 ## Read-based reference A
 
@@ -20,7 +83,7 @@ The builder requires an ASCII output path for B to accommodate QUAST. Use a sepa
 
 Start in [Read preparation](Read-Preparation/index.md). Verify paired-read identities, record the tool and database versions, and keep input checksums. This example uses a local manifest and a caller-supplied JSON configuration with absolute resource paths and a separate `output_dir`.
 
-```python
+```{code-cell} ipython3
 import json
 from pathlib import Path
 
@@ -43,8 +106,7 @@ workflow = tv.workflow.build_reference_workflow(
     executables=config.get("executables"),
     output_dir=Path(config["output_dir"]),
 )
-for step in workflow.plan()["steps"]:
-    print(step["name"], step["depends_on"])
+display(pd.DataFrame(workflow.plan()["steps"])[["name", "tool", "depends_on"]])
 ```
 
 For A, declare `host_reference`, `metaphlan_db`, `humann_nucleotide_db` and `humann_protein_db` in `resources`, and an immutable `metaphlan_index` in `parameters`. For B, declare `host_reference`, `checkm2_db`, `gunc_db`, `gtdb_db`, `amrfinder_db`, `genomad_db`, `dbcan_db` and `das_db`.

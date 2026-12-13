@@ -1,3 +1,15 @@
+---
+jupytext:
+  formats: md:myst
+  text_representation:
+    extension: .md
+    format_name: myst
+kernelspec:
+  display_name: Python 3
+  language: python
+  name: python3
+---
+
 # Multi-assay projects
 
 A real study produces more than one feature table. Taxonomy, function, and
@@ -13,16 +25,34 @@ This chapter uses two synthetic sources:
 
 No external database or annotation tool run is required.
 
+```{code-cell} ipython3
+:tags: [remove-cell]
+
+import os
+from pathlib import Path
+
+from IPython.display import display
+import pandas as pd
+
+cwd = Path.cwd().resolve()
+ROOT = next(
+    p
+    for p in (cwd, *cwd.parents)
+    if (p / "data" / "counts.tsv").is_file() and (p / "docs").is_dir()
+)
+os.chdir(ROOT)
+```
+
 ## 1. Build a sample-level multi-assay project
 
-```python
+```{code-cell} ipython3
 import thetaverse as tv
 
 project = tv.datasets.toy_mtdata(seed=0, name="toy-study")
 print(project)
 print(project.tdata_names)
 print(project.common_samples())
-print(project.obs.head())
+display(project.obs.head())
 ```
 
 `toy_mtdata()` creates taxonomy and ARG-like assays over the same samples. The
@@ -37,7 +67,7 @@ Mantel tests ask whether two assays imply similar sample-distance structures.
 They do not show that a particular taxon causes a pathway or resistance
 phenotype.
 
-```python
+```{code-cell} ipython3
 association = tv.integrate.correlate_tdata(
     project,
     "taxonomy",
@@ -46,16 +76,25 @@ association = tv.integrate.correlate_tdata(
     permutations=199,
     seed=0,
 )
-print(association)
+display(
+    pd.DataFrame(
+        [
+            {
+                "Left assay": association["left"],
+                "Right assay": association["right"],
+                "Test": association["test"],
+                "Statistic": round(float(association["statistic"]), 3),
+                "p-value": round(float(association["pvalue"]), 3),
+                "Permutations": int(association["permutations"]),
+            }
+        ]
+    )
+)
 ```
 
 The result is stored in project-level `uns` and the operation is recorded in
 project provenance. `method="procrustes"` compares ordination shapes instead of
 distance matrices.
-
-| Left assay | Right assay | Test | Statistic | p-value | Permutations |
-| --- | --- | --- | ---: | ---: | ---: |
-| taxonomy | arg | Mantel | 0.487 | 0.005 | 199 |
 
 This is a computational association between sample-distance structures in the
 synthetic project, not evidence that a taxon causes an ARG phenotype.
@@ -66,7 +105,7 @@ replicates.
 
 ## 3. Save and reload the project
 
-```python
+```{code-cell} ipython3
 saved = tv.io.save_mtdata(project, "output/project/toy", overwrite=True)
 restored = tv.io.load_mtdata(saved)
 
@@ -86,47 +125,46 @@ recognizes, and skips absent tools. It also records reader-declared observation
 entities. In this fixture, the source reports do not provide explicit typed
 links, so the relation and evidence tables remain empty.
 
-```python
+```{code-cell} ipython3
 annotations = tv.io.read_mtdata("data/results", name="synthetic-annotations")
-print(sorted(annotations.tdata_names))
-
-for name in sorted(annotations.tdata_names):
-    assay = annotations[name]
-    print(name, assay.shape, assay.entity_type, assay.assay_type)
+assay_rows = [
+    {
+        "Assay": name,
+        "Observations": annotations[name].shape[0],
+        "Features": annotations[name].shape[1],
+        "Entity type": annotations[name].entity_type,
+        "Assay type": annotations[name].assay_type,
+    }
+    for name in sorted(annotations.tdata_names)
+]
+display(pd.DataFrame(assay_rows))
 ```
 
 A partial project is valid: a missing tool is not an error. Check which readers
 ran and which inputs were found before interpreting the assay list.
-
-| Assay | Observations | Features | Entity type |
-| --- | ---: | ---: | --- |
-| arg | 6 | 9 | Sample |
-| cazyme | 6 | 10 | Sample |
-| cog | 6 | 10 | Sample |
-| gene | 6 | 3 | MAG |
-| plasmid | 6 | 4 | Sample |
-| taxonomy | 6 | 5 | MAG |
-| vf | 6 | 5 | Sample |
 
 The mixed entity types are intentional: `gene` and `taxonomy` are genome-level
 annotations, while the other assays are sample-level summaries.
 
 ## 5. Inspect entities and relational state
 
-```python
-print(annotations.entities.table.head())
-print(annotations.relations.table.head())
-print(annotations.evidence.table.head())
+```{code-cell} ipython3
+display(annotations.entities.table.head())
+display(annotations.relations.table.head())
+display(annotations.evidence.table.head())
+
+store_counts = pd.DataFrame(
+    [
+        {"Relational store": "entities", "Rows in this fixture": len(annotations.entities.table)},
+        {"Relational store": "relations", "Rows in this fixture": len(annotations.relations.table)},
+        {"Relational store": "evidence", "Rows in this fixture": len(annotations.evidence.table)},
+    ]
+)
+display(store_counts)
 
 report = annotations.validate_semantics(strict=False)
 print(report.to_dict())
 ```
-
-| Relational store | Rows in this fixture |
-| --- | ---: |
-| entities | 12 |
-| relations | 0 |
-| evidence | 0 |
 
 - **Entities** are typed identities such as `Sample`, `Assembly`, `Contig`,
   `MAG`, `GeneLocus`, or `ARGLocus`.
@@ -150,14 +188,14 @@ strict-conformance result. Inspect `loss_report` and conflicts when present.
 Contigs, bins, read sets, and reports can be attached without pretending they
 are feature matrices.
 
-```python
+```{code-cell} ipython3
 annotations.add_artifact("bins", "data/bins", kind="mag")
-print(annotations.artifact_table())
+display(annotations.artifact_table())
 ```
 
 For local evidence, compute and verify content integrity:
 
-```python
+```{code-cell} ipython3
 artifact = annotations.artifacts["bins"]
 artifact.record_integrity()
 print(artifact.verify_integrity(require_record=True))

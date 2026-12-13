@@ -1,12 +1,41 @@
+---
+jupytext:
+  formats: md:myst
+  text_representation:
+    extension: .md
+    format_name: myst
+kernelspec:
+  display_name: Python 3
+  language: python
+  name: python3
+---
+
 # Data import and export
 
 Metagenomic tables arrive in different orientations and shapes. The safest
 workflow is to state the orientation, align metadata explicitly, and save the
 whole object when you need to preserve layers, results, and provenance.
 
+```{code-cell} ipython3
+:tags: [remove-cell]
+
+import os
+from pathlib import Path
+
+from IPython.display import display
+
+cwd = Path.cwd().resolve()
+ROOT = next(
+    p
+    for p in (cwd, *cwd.parents)
+    if (p / "data" / "counts.tsv").is_file() and (p / "docs").is_dir()
+)
+os.chdir(ROOT)
+```
+
 ## Read an abundance table
 
-```python
+```{code-cell} ipython3
 from pathlib import Path
 
 import thetaverse as tv
@@ -22,7 +51,7 @@ tdata = tv.io.read_abundance_table(
 )
 
 print(tdata.shape)
-print(tdata.obs.head())
+display(tdata.obs.head())
 ```
 
 `orientation` accepts `"auto"`, `"features_are_rows"`, or
@@ -32,7 +61,7 @@ taxonomy-like labels. State the orientation for real inputs.
 
 ## Write the other orientation and read it back
 
-```python
+```{code-cell} ipython3
 wide = tv.io.tdata_to_frame(tdata)
 tv.io.write_table(wide, OUT / "counts_samples_rows.tsv")
 
@@ -54,9 +83,9 @@ extension is misleading.
 Metadata readers reject duplicate IDs. The same tables can be attached during
 the abundance read with `sample_metadata=` and `feature_metadata=`.
 
-```python
+```{code-cell} ipython3
 samples = tv.io.read_sample_metadata("data/samples.tsv")
-print(samples.head())
+display(samples.head())
 ```
 
 For the count fixture, feature lineage is already encoded in `var_names`. When
@@ -70,12 +99,12 @@ use `tv.io.write_table(...)` to preserve it.
 
 ## Export a layer with metadata
 
-```python
+```{code-cell} ipython3
 relative = tv.pp.relative_abundance(tdata)
 export = tv.io.tdata_to_frame(relative, layer="relative", with_metadata=True)
 tv.io.write_table(export, OUT / "relative_with_metadata.tsv")
 
-print(export.iloc[:3, :5])
+display(export.iloc[:3, :5])
 ```
 
 This is useful for a one-file handoff. It does not replace saving the full
@@ -86,7 +115,7 @@ object when you need provenance and derived results.
 Long hit tables have one row per sample–feature observation. `long_to_tdata`
 pivots them; `wide_to_tdata` accepts an already-pivoted matrix.
 
-```python
+```{code-cell} ipython3
 import pandas as pd
 
 hits = pd.DataFrame(
@@ -104,7 +133,7 @@ cazyme = tv.io.long_to_tdata(
     value_col="value",
     assay_type="cazyme",
 )
-print(cazyme.X)
+display(cazyme.X)
 
 wide_small = hits.pivot_table(
     index="sample", columns="feature", values="value", fill_value=0.0
@@ -118,7 +147,7 @@ column. Both constructors stash the matrix as the `counts` layer.
 
 ## Save and reload the full assay
 
-```python
+```{code-cell} ipython3
 saved = tv.io.save_tdata(relative, OUT / "relative", overwrite=True)
 back = tv.io.load_tdata(saved)
 
@@ -138,7 +167,7 @@ Install the `scverse` extra before using AnnData/MuData conversion:
 python -m pip install -c ../constraints/python312-stable.txt -e "..[scverse]"
 ```
 
-```python
+```{code-cell} ipython3
 # Optional: requires the scverse extra.
 adata = tv.io.to_anndata(relative)
 back_to_tdata = tv.io.from_anndata(adata)

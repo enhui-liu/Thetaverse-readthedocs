@@ -88,5 +88,6 @@ from the tutorial root. Paths such as `data/counts.tsv` are relative to that
 root. Outputs are written under `output/`, and saved objects use `.tvtdata` or
 `.tvmtdata` directories.
 
-The documentation build renders notebooks without executing them. Run the
-notebooks locally when you want to regenerate figures or inspect outputs.
+The documentation build executes code cells when ThetaVerse is available in the
+build environment (and caches outputs in `.jupyter_cache/`), falling back to
+pre-executed notebook outputs when `thetaverse` is not installed.

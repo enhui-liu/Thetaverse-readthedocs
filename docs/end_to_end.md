@@ -1,3 +1,15 @@
+---
+jupytext:
+  formats: md:myst
+  text_representation:
+    extension: .md
+    format_name: myst
+kernelspec:
+  display_name: Python 3
+  language: python
+  name: python3
+---
+
 # End-to-end study
 
 This chapter combines the previous six steps into one reproducible workflow:
@@ -7,6 +19,28 @@ evidence.
 
 The example is deliberately small and synthetic. It tests the full data path,
 not the biological validity of a real cohort.
+
+```{code-cell} ipython3
+:tags: [remove-cell]
+
+%matplotlib inline
+import os
+from pathlib import Path
+
+from IPython.display import display
+import pandas as pd
+
+import thetaverse as tv
+
+cwd = Path.cwd().resolve()
+ROOT = next(
+    p
+    for p in (cwd, *cwd.parents)
+    if (p / "data" / "counts.tsv").is_file() and (p / "docs").is_dir()
+)
+os.chdir(ROOT)
+tv.pl.style("publication")
+```
 
 ## Inputs
 
@@ -19,7 +53,7 @@ not the biological validity of a real cohort.
 
 ### Land
 
-```python
+```{code-cell} ipython3
 from pathlib import Path
 
 import thetaverse as tv
@@ -35,7 +69,7 @@ tdata = tv.io.read_abundance_table(
     orientation="features_are_rows",
 )
 print(tdata.shape)
-print(tdata.obs["group"].value_counts())
+display(tdata.obs["group"].value_counts().to_frame("samples"))
 ```
 
 ### Curate
@@ -43,7 +77,7 @@ print(tdata.obs["group"].value_counts())
 Compute alpha diversity before filtering rare features. Then validate, filter,
 and transform. The raw count matrix is retained as a layer.
 
-```python
+```{code-cell} ipython3
 tv.diversity.alpha_diversity(
     tdata, metric=["shannon", "simpson", "observed", "chao1"]
 )
@@ -62,7 +96,7 @@ print(tdata.obs.filter(like="alpha_diversity").columns.tolist())
 Compute distances and ordination, then run a community-level test and a
 feature-level screen.
 
-```python
+```{code-cell} ipython3
 tv.diversity.beta_diversity(tdata, metric="braycurtis")
 tv.ordination.pcoa(tdata, n_components=2)
 
@@ -85,7 +119,7 @@ method, filtering universe, and FDR scope with the result.
 
 ### See
 
-```python
+```{code-cell} ipython3
 tv.pl.ordination(tdata, color="group", save=OUT / "pcoa.png")
 tv.pl.volcano(tdata, save=OUT / "volcano.png")
 ```
@@ -95,7 +129,7 @@ result slot, run the matching analysis first.
 
 ### Save the assay
 
-```python
+```{code-cell} ipython3
 saved = tv.io.save_tdata(tdata, OUT / "analysis", overwrite=True)
 loaded = tv.io.load_tdata(saved)
 
@@ -110,42 +144,30 @@ together.
 
 ### Run result
 
-```{image} _static/examples/end-to-end-pcoa.png
-:alt: PCoA from the complete downstream chain
-:width: 100%
+```{code-cell} ipython3
+part_a_summary = pd.DataFrame(
+    [
+        {"Metric": "PERMANOVA pseudo-F", "Result": f"{permanova['test_statistic']:.2f}"},
+        {"Metric": "PERMANOVA R²", "Result": f"{permanova['r_squared']:.3f}"},
+        {"Metric": "PERMANOVA p-value", "Result": f"{permanova['pvalue']:.3f}"},
+        {"Metric": "Features tested", "Result": str(len(da))},
+        {"Metric": "Features with FDR < 0.05", "Result": str(int(da["significant"].sum()))},
+    ]
+)
+display(part_a_summary)
 ```
-
-```{image} _static/examples/end-to-end-volcano.png
-:alt: Differential-abundance volcano plot from the complete downstream chain
-:width: 100%
-```
-
-| Metric | Result |
-| --- | ---: |
-| PERMANOVA pseudo-F | 49.47 |
-| PERMANOVA R² | 0.692 |
-| PERMANOVA p-value | 0.001 |
-| Features tested | 60 |
-| Features with FDR < 0.05 | 60 |
-
-| Artifact | Path |
-| --- | --- |
-| PCoA figure | `output/end-to-end/pcoa.png` |
-| Volcano figure | `output/end-to-end/volcano.png` |
-| Saved assay | `output/end-to-end/analysis.tvtdata/` |
-| Saved project | `output/end-to-end/project.tvmtdata/` |
 
 ## Part B · Assemble a multi-tool project
 
-```python
+```{code-cell} ipython3
 project = tv.io.read_mtdata("data/results", name="synthetic-study")
 project.add_artifact("bins", "data/bins", kind="mag")
 
 print(sorted(project.tdata_names))
-print(project.entities.table.shape)
-print(project.relations.table.shape)
-print(project.evidence.table.shape)
-print(project.artifact_table())
+print("entities:", project.entities.table.shape)
+print("relations:", project.relations.table.shape)
+print("evidence:", project.evidence.table.shape)
+display(project.artifact_table())
 ```
 
 `read_mtdata` is a discovery step. It does not mean every possible tool ran, and
@@ -157,7 +179,7 @@ measurement contracts, and evidence before cross-assay analysis.
 Annotation rows may describe MAGs rather than samples. Cross-assay sample tests
 must reject that mismatch instead of silently treating genomes as replicates.
 
-```python
+```{code-cell} ipython3
 from thetaverse.core import ValidationError
 
 try:
@@ -181,13 +203,23 @@ tables.
 
 ## Part D · Save the project and write the handoff
 
-```python
+```{code-cell} ipython3
 project_path = tv.io.save_mtdata(project, OUT / "project", overwrite=True)
 reopened = tv.io.load_mtdata(project_path)
 
 print(project_path)
 print(reopened.tdata_names)
 print(reopened.provenance.operations())
+
+artifacts_summary = pd.DataFrame(
+    [
+        {"Artifact": "PCoA figure", "Path": str(OUT / "pcoa.png"), "Exists": (OUT / "pcoa.png").exists()},
+        {"Artifact": "Volcano figure", "Path": str(OUT / "volcano.png"), "Exists": (OUT / "volcano.png").exists()},
+        {"Artifact": "Saved assay", "Path": str(saved), "Exists": Path(saved).exists()},
+        {"Artifact": "Saved project", "Path": str(project_path), "Exists": Path(project_path).exists()},
+    ]
+)
+display(artifacts_summary)
 ```
 
 A complete handoff should include:

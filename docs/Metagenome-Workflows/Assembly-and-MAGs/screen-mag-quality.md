@@ -1,8 +1,38 @@
+---
+jupytext:
+  formats: md:myst
+  text_representation:
+    extension: .md
+    format_name: myst
+kernelspec:
+  display_name: Python 3
+  language: python
+  name: python3
+---
+
 # Screen the recovered MAGs
 
 Start with a bin FASTA directory and its membership record. The standalone quality recipe plans CheckM2 with an explicit database. Preserve the database version with the report.
 
-```python
+```{code-cell} ipython3
+:tags: [remove-cell]
+
+import os
+from pathlib import Path
+
+from IPython.display import display
+import pandas as pd
+
+cwd = Path.cwd().resolve()
+ROOT = next(
+    p
+    for p in (cwd, *cwd.parents)
+    if (p / "data" / "counts.tsv").is_file() and (p / "docs").is_dir()
+)
+os.chdir(ROOT)
+```
+
+```{code-cell} ipython3
 import thetaverse as tv
 
 workflow = tv.workflows.build_workflow(
@@ -11,6 +41,7 @@ workflow = tv.workflows.build_workflow(
     output_dir="work/S01-quality",
 )
 plan = workflow.plan()
+display(pd.DataFrame(plan["steps"])[["name", "tool", "depends_on", "outputs"]])
 ```
 
 Check that each reported bin ID matches the intended FASTA. Reference B also reports results from GUNC. Keep completeness, contamination and chimerism evidence in their original fields. Record the applied thresholds and keep the exclusions when selecting a catalog.

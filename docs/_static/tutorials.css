@@ -342,7 +342,8 @@ div.body img {
 }
 
 /* Tables */
-div.body table.docutils {
+div.body table.docutils,
+div.body table.dataframe {
   width: 100%;
   max-width: 100%;
   border-collapse: collapse;
@@ -354,7 +355,13 @@ div.body table.docutils {
   display: table;
 }
 
-div.body table.docutils thead th {
+div.body table.dataframe {
+  margin: 0.75rem 0;
+  font-size: 13.75px;
+}
+
+div.body table.docutils thead th,
+div.body table.dataframe thead th {
   background: var(--tv-tint-bg);
   color: var(--tv-maroon-dark);
   font-weight: 600;
@@ -366,7 +373,20 @@ div.body table.docutils thead th {
   border-top: none;
 }
 
-div.body table.docutils td {
+div.body table.dataframe tbody th {
+  background: var(--tv-tint-bg);
+  color: var(--tv-text);
+  font-weight: 600;
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--tv-border-subtle);
+  border-right: none;
+  border-left: none;
+  border-top: none;
+}
+
+div.body table.docutils td,
+div.body table.dataframe td {
   padding: 10px 14px;
   border-bottom: 1px solid var(--tv-border-subtle);
   border-right: none;
@@ -375,12 +395,19 @@ div.body table.docutils td {
   vertical-align: top;
 }
 
-div.body table.docutils tbody tr:hover {
+div.body table.docutils tbody tr:hover,
+div.body table.dataframe tbody tr:hover {
   background-color: #FDFBFB;
 }
 
-div.body table.docutils tbody tr:last-child td {
+div.body table.docutils tbody tr:last-child td,
+div.body table.dataframe tbody tr:last-child td,
+div.body table.dataframe tbody tr:last-child th {
   border-bottom: none;
+}
+
+div.cell_output .output.text_html {
+  overflow-x: auto;
 }
 
 /* Code & Notebook Cells */

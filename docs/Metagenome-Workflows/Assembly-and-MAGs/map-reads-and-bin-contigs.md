@@ -1,8 +1,38 @@
+---
+jupytext:
+  formats: md:myst
+  text_representation:
+    extension: .md
+    format_name: myst
+kernelspec:
+  display_name: Python 3
+  language: python
+  name: python3
+---
+
 # Map reads to contigs and recover bins
 
 Use the contig FASTA and filtered reads from the same assembly scope. The standalone mapping recipe plans a Bowtie 2 index and alignment, followed by sorting and indexing the BAM with samtools. The standalone binning recipe uses that BAM to generate depth and plan MetaBAT2.
 
-```python
+```{code-cell} ipython3
+:tags: [remove-cell]
+
+import os
+from pathlib import Path
+
+from IPython.display import display
+import pandas as pd
+
+cwd = Path.cwd().resolve()
+ROOT = next(
+    p
+    for p in (cwd, *cwd.parents)
+    if (p / "data" / "counts.tsv").is_file() and (p / "docs").is_dir()
+)
+os.chdir(ROOT)
+```
+
+```{code-cell} ipython3
 import thetaverse as tv
 
 contigs = "work/S01-assembly/assembly/final.contigs.fa"
@@ -21,6 +51,15 @@ binning = tv.workflows.build_workflow(
     output_dir="work/S01-binning",
 )
 mapping_plan, binning_plan = mapping.plan(), binning.plan()
+
+steps = pd.concat(
+    [
+        pd.DataFrame(mapping_plan["steps"]).assign(recipe="read_mapping"),
+        pd.DataFrame(binning_plan["steps"]).assign(recipe="binning"),
+    ],
+    ignore_index=True,
+)
+display(steps[["recipe", "name", "tool", "depends_on"]])
 ```
 
 Review the BAM reference identifiers before using the depth table. Retain the FASTA identity, BAM and depth file, and record which assembly and bin each contig belongs to. Across samples, use the assembly and contig together as the identifier.
