@@ -1,0 +1,51 @@
+notebook pages with code cells: 57
+images per notebook: min 0, median 1, max 7
+share with >=3 images: 0.23
+share with 0 images: 0.19
+median code cells: 6, median tables: 1
+median code share: 0.63
+notebooks with fewer than 3 images: 44
+  images=0 cells=11 docs\tutorials\annotation.html
+  images=0 cells=4 docs\tutorials\bakta.html
+  images=0 cells=7 docs\tutorials\interop.html
+  images=0 cells=9 docs\tutorials\io.html
+  images=0 cells=12 docs\tutorials\objects.html
+  images=0 cells=11 docs\tutorials\preprocess.html
+  images=0 cells=1 docs\tutorials\ecosystem\bgc-ingest.html
+  images=0 cells=1 docs\tutorials\ecosystem\catalogue-resources.html
+  images=0 cells=1 docs\tutorials\ecosystem\real-cohort.html
+  images=0 cells=1 docs\tutorials\ecosystem\relational-project.html
+  images=0 cells=9 docs\tutorials\mag\04-export-reload.html
+  images=1 cells=4 docs\tutorials\cross_cohort.html
+  images=1 cells=10 docs\tutorials\differential.html
+  images=1 cells=8 docs\tutorials\quickstart.html
+  images=1 cells=3 docs\tutorials\mag\00-start-here.html
+  images=1 cells=6 docs\tutorials\mag\03-annotation-relations.html
+  images=1 cells=4 tutorials\Analysis-Extensions\model-repeated-visits-and-time-effects.html
+  images=1 cells=4 tutorials\Analysis-Extensions\screen-cooccurrence-with-clr-correlations.html
+  images=1 cells=5 tutorials\Analysis-Extensions\validate-crc-classification-across-cohorts.html
+  images=1 cells=4 tutorials\Analysis-Extensions\validate-random-forest-classification.html
+  images=1 cells=6 tutorials\Community-Statistics\compare-genus-differential-abundance-tests.html
+  images=1 cells=11 tutorials\Community-Statistics\test-feature-abundance-and-phylum-enrichment.html
+  images=1 cells=5 tutorials\Metagenome-Workflows\Assembly-and-MAGs\inspect-mag-quality-and-abundance.html
+  images=1 cells=5 tutorials\Metagenome-Workflows\Assembly-and-MAGs\join-bakta-metrics-with-gtdbtk.html
+  images=1 cells=3 tutorials\Metagenome-Workflows\Biosynthetic-Gene-Clusters\count-bgc-regions-and-product-labels.html
+  images=1 cells=4 tutorials\Metagenome-Workflows\Functional-Profiling\audit-profile-sample-alignment.html
+  images=1 cells=4 tutorials\Metagenome-Workflows\Functional-Profiling\import-dbcan-and-eggnog-summaries.html
+  images=1 cells=3 tutorials\Metagenome-Workflows\Functional-Profiling\inspect-humann-pathway-tables.html
+  images=1 cells=3 tutorials\Metagenome-Workflows\Mobile-Genetic-Elements\check-gene-element-interval-overlap.html
+  images=1 cells=3 tutorials\Metagenome-Workflows\Read-Preparation\check-reference-workflow-resources.html
+  images=1 cells=4 tutorials\Metagenome-Workflows\Read-Preparation\validate-paired-fastq-manifest.html
+  images=1 cells=3 tutorials\Metagenome-Workflows\Taxonomic-Profiling\inspect-metaphlan-species-profiles.html
+  images=1 cells=4 tutorials\MuThetaData\exchange-anndata-and-mudata.html
+  images=1 cells=4 tutorials\MuThetaData\inspect-gene-contig-mag-evidence.html
+  images=1 cells=6 tutorials\MuThetaData\trace-cazyme-evidence-in-a-public-mag.html
+  images=1 cells=8 tutorials\ThetaData\counts-to-community-overview.html
+  images=1 cells=13 tutorials\ThetaData\filter-and-transform-counts.html
+  images=1 cells=11 tutorials\ThetaData\import-abundance-and-metadata.html
+  images=1 cells=14 tutorials\ThetaData\measurement-layers-and-provenance.html
+  images=2 cells=9 docs\tutorials\diversity.html
+  images=2 cells=7 docs\tutorials\zeller_crc.html
+  images=2 cells=7 docs\tutorials\mag\01-quality-taxonomy.html
+  images=2 cells=10 tutorials\Community-Statistics\measure-sample-and-community-diversity.html
+  images=2 cells=8 tutorials\Community-Statistics\zeller-2014-colorectal-cancer.html

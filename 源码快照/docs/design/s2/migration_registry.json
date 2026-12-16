@@ -1,0 +1,15 @@
+{
+  "current": "1.0-draft.2",
+  "registered": [
+    {
+      "source": "1.0-draft.1",
+      "target": "1.0-draft.2",
+      "change": "compatible draft tag update plus an explicit migration record",
+      "quantities_and_coordinates_changed": false,
+      "database_upgrade": false
+    }
+  ],
+  "legacy_without_measurement": "remain undeclared unless caller supplies entity/type/unit",
+  "unknown_versions": "reject rather than infer",
+  "historical_records": "kept with original draft tags"
+}

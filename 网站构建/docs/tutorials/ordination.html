@@ -1,0 +1,1117 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Ordination: PCoA and PCA &#8212; ThetaVerse dev</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=1a7cc8ec" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=9453eeee"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutorials/ordination';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/site.js?v=d761f9e7"></script>
+    <link rel="canonical" href="https://thetaverse.readthedocs.io/en/latest/tutorials/ordination.html" />
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Differential abundance and enrichment" href="differential.html" />
+    <link rel="prev" title="Diversity: alpha and beta" href="diversity.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.4" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  <meta name="theme-color" content="#faf8f8">
+  <meta name="description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+  <link rel="canonical" href="https://thetaverse-readthedocs.readthedocs.io/en/latest/tutorials/ordination.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ordination: PCoA and PCA">
+  <meta property="og:description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+  <meta property="og:url" content="https://thetaverse-readthedocs.readthedocs.io/en/latest/tutorials/ordination.html">
+  <meta property="og:image" content="https://thetaverse-readthedocs.readthedocs.io/en/latest/_static/thetaverse-reference-lockup.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Ordination: PCoA and PCA">
+  <meta name="twitter:description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item"><nav class="tv-nav-brand-nav" aria-label="ThetaVerse home navigation"><a class="tv-nav-brand" href="../index.html" aria-label="ThetaVerse home"><img src="../_static/thetaverse-reference-lockup.png" alt="ThetaVerse" width="211" height="44"></a></nav></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item"><nav aria-label="Primary navigation">
+  <ul class="tv-nav">
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../index.html">Overview</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../get_started/index.html">Getting started</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="index.html" aria-current="page">Tutorials</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../usage/index.html">How-to guides</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../api/index.html">API reference</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../developer/index.html">Development</a>
+      </li>
+    
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><a class="tv-nav-install" href="../install.html">Install dev</a></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item"><nav aria-label="Primary navigation">
+  <ul class="tv-nav">
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../index.html">Overview</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../get_started/index.html">Getting started</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="index.html" aria-current="page">Tutorials</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../usage/index.html">How-to guides</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../api/index.html">API reference</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../developer/index.html">Development</a>
+      </li>
+    
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><a class="tv-nav-install" href="../install.html">Install dev</a></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">ThetaVerse dev</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-links bd-docs-nav" aria-label="Main">
+  <div class="bd-toc-item navbar-nav active">
+    <ul class="nav bd-sidenav">
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../index.html">Overview</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../get_started/index.html">Getting started</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1 current active">
+          
+            <a class="reference internal" href="index.html" aria-current="page">Tutorials</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../usage/index.html">How-to guides</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../api/index.html">API reference</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../developer/index.html">Development</a>
+          
+        </li>
+      
+    </ul>
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/docs/tutorials/ordination.ipynb?plain=1" target="_blank"
+   class="btn btn-sm btn-source-file-button"
+   title="Show source"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-code"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/tutorials/ordination.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Ordination: PCoA and PCA</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#input-data">Input data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup">Setup</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#distances-first">Distances first</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pcoa">PCoA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plot-the-ordination">Plot the ordination</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pca-on-clr-transformed-data">PCA on CLR-transformed data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ordination-meets-permanova">Ordination meets PERMANOVA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#output-files">Output files</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#if-a-step-fails">If a step fails</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-to-go-next">Where to go next</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="ordination-pcoa-and-pca">
+<h1>Ordination: PCoA and PCA<a class="headerlink" href="#ordination-pcoa-and-pca" title="Link to this heading">#</a></h1>
+<p>Ordination compresses a sample-by-sample distance matrix — or the feature
+table itself — into a few axes that can be plotted, so the structure of the
+whole dataset becomes visible at a glance. PCoA works from any distance
+matrix, which makes it the default for microbiome data; PCA assumes Euclidean
+geometry and belongs on CLR-transformed data, the combination known as
+Aitchison PCA. This notebook runs both on the tutorial fixture, reads the
+variance each axis explains, and connects the picture to what PERMANOVA tests.</p>
+<ul class="simple">
+<li><p>Run PCoA on a stored distance matrix and find the results in <code class="docutils literal notranslate"><span class="pre">obsm</span></code>/<code class="docutils literal notranslate"><span class="pre">uns</span></code>.</p></li>
+<li><p>Read the proportion of variance each axis explains.</p></li>
+<li><p>Run PCA on CLR-transformed data and explain why the transform matters.</p></li>
+<li><p>Plot ordinations coloured by metadata, with alternative component pairs.</p></li>
+<li><p>Connect the ordination view to the PERMANOVA test.</p></li>
+</ul>
+<section id="input-data">
+<h2>Input data<a class="headerlink" href="#input-data" title="Link to this heading">#</a></h2>
+<p>This notebook reads <code class="docutils literal notranslate"><span class="pre">data/counts.tsv</span></code> — 60 taxonomy-labelled features as rows
+by 24 samples (<code class="docutils literal notranslate"><span class="pre">S01</span></code>–<code class="docutils literal notranslate"><span class="pre">S24</span></code>) as columns — and <code class="docutils literal notranslate"><span class="pre">data/samples.tsv</span></code>, which carries
+the per-sample <code class="docutils literal notranslate"><span class="pre">group</span></code> (case x12 / ctrl x12), <code class="docutils literal notranslate"><span class="pre">batch</span></code> and <code class="docutils literal notranslate"><span class="pre">site</span></code> columns. The
+dataset is synthetic and was generated by
+<code class="docutils literal notranslate"><span class="pre">docs/_scripts/generate_tutorial_data.py</span></code>.</p>
+</section>
+<section id="setup">
+<h2>Setup<a class="headerlink" href="#setup" title="Link to this heading">#</a></h2>
+<p>The plots need the optional plotting extra: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;thetaverse[plot]&quot;</span></code>.
+The ordinations themselves run on the core dependencies.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="n">matplotlib</span> <span class="n">inline</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">thetaverse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tv</span>
+
+<span class="n">SEED</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="n">Path</span><span class="p">(</span><span class="s2">"output"</span><span class="p">)</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">tdata</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">read_abundance_table</span><span class="p">(</span>
+    <span class="s2">"data/counts.tsv"</span><span class="p">,</span> <span class="n">sample_metadata</span><span class="o">=</span><span class="s2">"data/samples.tsv"</span><span class="p">,</span> <span class="n">assay_type</span><span class="o">=</span><span class="s2">"taxonomy"</span>
+<span class="p">)</span>
+<span class="n">filtered</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">filter_features</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">min_abundance</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="n">relative</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">relative_abundance</span><span class="p">(</span><span class="n">filtered</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"shape:"</span><span class="p">,</span> <span class="n">relative</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>shape: (24, 55)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="distances-first">
+<h2>Distances first<a class="headerlink" href="#distances-first" title="Link to this heading">#</a></h2>
+<p>PCoA does not read the feature table — it reads a distance matrix stored in
+<code class="docutils literal notranslate"><span class="pre">obsp</span></code>, so <code class="docutils literal notranslate"><span class="pre">diversity.beta_diversity</span></code> must run first. The <code class="docutils literal notranslate"><span class="pre">distance_key</span></code> parameter
+(default <code class="docutils literal notranslate"><span class="pre">&quot;braycurtis&quot;</span></code>) says which stored matrix to use.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tv</span><span class="o">.</span><span class="n">diversity</span><span class="o">.</span><span class="n">beta_diversity</span><span class="p">(</span><span class="n">relative</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="s2">"braycurtis"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"distance matrices in obsp:"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">relative</span><span class="o">.</span><span class="n">obsp</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>distance matrices in obsp: ['braycurtis']
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="pcoa">
+<h2>PCoA<a class="headerlink" href="#pcoa" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">tv.ordination.pcoa</span></code> places the samples in a low-dimensional space where Euclidean
+distance approximates the original dissimilarity. The coordinates land in
+<code class="docutils literal notranslate"><span class="pre">obsm[&quot;pcoa&quot;]</span></code> as columns <code class="docutils literal notranslate"><span class="pre">PCo1</span> <span class="pre">...</span> <span class="pre">PCoN</span></code>, and the proportion of variance each
+axis explains lands in <code class="docutils literal notranslate"><span class="pre">uns[&quot;pcoa_variance&quot;]</span></code> — the scree numbers. Asking for
+three components lets us plot axis 1 against axis 3 later.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">coords</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">ordination</span><span class="o">.</span><span class="n">pcoa</span><span class="p">(</span><span class="n">relative</span><span class="p">,</span> <span class="n">n_components</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">coords</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"obsm keys:"</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">relative</span><span class="o">.</span><span class="n">obsm</span><span class="p">))</span>
+
+<span class="n">variance</span> <span class="o">=</span> <span class="n">relative</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s2">"pcoa_variance"</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">axis</span><span class="p">,</span> <span class="n">proportion</span> <span class="ow">in</span> <span class="n">variance</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">axis</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">proportion</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2"> of variance"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>         PCo1   PCo2   PCo3
+sample                     
+S01     0.194 -0.108 -0.033
+S02     0.210  0.075 -0.032
+S03     0.204  0.004  0.078
+S04     0.317  0.003  0.002
+S05     0.252  0.107 -0.007
+obsm keys: ['pcoa']
+PCo1: 70.4% of variance
+PCo2: 5.0% of variance
+PCo3: 3.2% of variance
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="plot-the-ordination">
+<h2>Plot the ordination<a class="headerlink" href="#plot-the-ordination" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">tv.pl.downstream.plot_ordination</span></code> scatters the samples in ordination space;
+the axis labels pick up the explained variance automatically. Colouring by
+<code class="docutils literal notranslate"><span class="pre">group</span></code> shows the separation along PCo1 — the axis that alone carries most of
+the variance.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">downstream</span><span class="o">.</span><span class="n">plot_ordination</span><span class="p">(</span><span class="n">relative</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="s2">"pcoa"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"group"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: title={'center': 'PCoA'}, xlabel='PCo1 (70.4%)', ylabel='PCo2 (5.0%)'&gt;
+</pre></div>
+</div>
+<img alt="../_images/f8b2a41b20a83050a348407443ba5552c2d5c0190b0101ccb12bdae1ecf65e4e.png" src="../_images/f8b2a41b20a83050a348407443ba5552c2d5c0190b0101ccb12bdae1ecf65e4e.png" />
+</div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">components</span></code> parameter selects any pair of axes (zero-based), and
+<code class="docutils literal notranslate"><span class="pre">label_samples=True</span></code> annotates each point with its sample name — useful for
+spotting outliers by name. PCo3 adds little here, consistent with its small
+share of the variance.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">downstream</span><span class="o">.</span><span class="n">plot_ordination</span><span class="p">(</span>
+    <span class="n">relative</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="s2">"pcoa"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span> <span class="n">components</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">label_samples</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: title={'center': 'PCoA'}, xlabel='PCo1 (70.4%)', ylabel='PCo3 (3.2%)'&gt;
+</pre></div>
+</div>
+<img alt="../_images/17e60e473f98be4e07e9a532e2049b15d865b5e5994ff1355fe7eab9d34a6dd5.png" src="../_images/17e60e473f98be4e07e9a532e2049b15d865b5e5994ff1355fe7eab9d34a6dd5.png" />
+</div>
+</div>
+</section>
+<section id="pca-on-clr-transformed-data">
+<h2>PCA on CLR-transformed data<a class="headerlink" href="#pca-on-clr-transformed-data" title="Link to this heading">#</a></h2>
+<p>PCA assumes Euclidean geometry, and abundances are compositional — constrained
+by the sample total — so PCA on raw or relative values lets sequencing depth
+dominate the first component. Applying the centred log-ratio first moves the
+data into a space where Euclidean geometry is meaningful: Euclidean distance
+between CLR vectors <em>is</em> the Aitchison distance between compositions, which is
+why “CLR + PCA” is called Aitchison PCA. The coordinates land in
+<code class="docutils literal notranslate"><span class="pre">obsm[&quot;pca&quot;]</span></code>, the explained variance in <code class="docutils literal notranslate"><span class="pre">uns[&quot;pca_variance&quot;]</span></code>, and the
+feature loadings in <code class="docutils literal notranslate"><span class="pre">uns[&quot;pca_loadings&quot;]</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">clr_assay</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">clr</span><span class="p">(</span><span class="n">filtered</span><span class="p">)</span>
+<span class="n">pcs</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">ordination</span><span class="o">.</span><span class="n">pca</span><span class="p">(</span><span class="n">clr_assay</span><span class="p">,</span> <span class="n">n_components</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pcs</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">clr_assay</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s2">"pca_variance"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+
+<span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">downstream</span><span class="o">.</span><span class="n">plot_ordination</span><span class="p">(</span><span class="n">clr_assay</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="s2">"pca"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"group"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>          PC1    PC2    PC3
+sample                     
+S01    -2.775  0.318 -1.480
+S02    -2.547  0.175  0.950
+S03    -2.605  0.663  0.505
+S04    -4.241 -0.480  0.579
+S05    -3.213  1.045  0.678
+PC1    0.5266
+PC2    0.0522
+PC3    0.0450
+Name: proportion_explained, dtype: float64
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;Axes: title={'center': 'PCA'}, xlabel='PC1 (52.7%)', ylabel='PC2 (5.2%)'&gt;
+</pre></div>
+</div>
+<img alt="../_images/9f8d6c1b79d644fc76933c826c65176c299e9668384bc9455d913b41a9a505ba.png" src="../_images/9f8d6c1b79d644fc76933c826c65176c299e9668384bc9455d913b41a9a505ba.png" />
+</div>
+</div>
+</section>
+<section id="ordination-meets-permanova">
+<h2>Ordination meets PERMANOVA<a class="headerlink" href="#ordination-meets-permanova" title="Link to this heading">#</a></h2>
+<p>The two views answer the same question. The separation you see along PCo1 is
+what PERMANOVA quantifies: its R² is the share of the total distance
+variation the grouping explains, and its p-value asks whether centroids that
+far apart arise by chance. Ordination visualises what PERMANOVA tests — trust
+the picture only as far as the axes’ explained variance carries the total.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pm</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">diversity</span><span class="o">.</span><span class="n">permanova</span><span class="p">(</span><span class="n">relative</span><span class="p">,</span> <span class="n">group_key</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">SEED</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'PERMANOVA on braycurtis: R2=</span><span class="si">{</span><span class="n">pm</span><span class="p">[</span><span class="s2">"r_squared"</span><span class="p">]</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, p=</span><span class="si">{</span><span class="n">pm</span><span class="p">[</span><span class="s2">"pvalue"</span><span class="p">]</span><span class="si">:</span><span class="s1">.4f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"PCo1 alone explains:    </span><span class="si">%.1f%%</span><span class="s2"> of the distance variation"</span>
+      <span class="o">%</span> <span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">variance</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>PERMANOVA on braycurtis: R2=0.694, p=0.0010
+PCo1 alone explains:    70.4% of the distance variation
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="output-files">
+<h2>Output files<a class="headerlink" href="#output-files" title="Link to this heading">#</a></h2>
+<p>One TSV lands in <code class="docutils literal notranslate"><span class="pre">output/</span></code>: the PCoA coordinates, samples as rows and <code class="docutils literal notranslate"><span class="pre">PCoN</span></code>
+axes as columns.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tv</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">write_table</span><span class="p">(</span><span class="n">coords</span><span class="p">,</span> <span class="s2">"output/pcoa_coordinates.tsv"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"output"</span><span class="p">)</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>['alpha_diversity.tsv', 'annotation_project.h5mu', 'bakta_metrics_with_phylum.tsv', 'braycurtis_distances.tsv', 'counts_samples_rows.tsv', 'cross_cohort_auc.png', 'data_model.tvtdata', 'differential_abundance_wilcoxon.tsv', 'downstream', 'enrichment_phylum.tsv', 'feature_metadata.tsv', 'feature_table.tvtdata', 'filtered_counts.tsv', 'functional_project.tvmtdata', 'lng_trajectories.png', 'lng_volatility.png', 'lng_volcano.png', 'mag', 'ml_boxplot.png', 'ml_importance.png', 'ml_score_dist.png', 'network_corr.png', 'network_graph.png', 'network_modules.png', 'ordination.png', 'pcoa_coordinates.tsv', 'prj_composition.png', 'prj_cross_corr.png', 'prj_group_comp.png', 'project.tvmtdata', 'quality_report.tsv', 'quickstart-ordination.plot.json', 'quickstart-ordination.png', 'quickstart.tvtdata', 'relative_abundance.tsv', 'taxonomy.h5ad', 'tiny_samples_rows.tsv', 'toy_study.tvmtdata', 'volcano.png', 'zeller_crc.tvtdata', 'zeller_features_by_sample.tsv', 'zeller_metadata.tsv', 'zeller_top_wilcoxon.tsv']
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="if-a-step-fails">
+<h2>If a step fails<a class="headerlink" href="#if-a-step-fails" title="Link to this heading">#</a></h2>
+<p><strong>Calling <code class="docutils literal notranslate"><span class="pre">pcoa</span></code> before <code class="docutils literal notranslate"><span class="pre">beta_diversity</span></code>.</strong> There is no distance matrix to
+read, so it fails with <code class="docutils literal notranslate"><span class="pre">KeyError:</span> <span class="pre">&quot;No</span> <span class="pre">distance</span> <span class="pre">matrix</span> <span class="pre">'braycurtis'</span> <span class="pre">in</span> <span class="pre">obsp.</span> <span class="pre">Run</span> <span class="pre">diversity.beta_diversity</span> <span class="pre">first.</span> <span class="pre">Available:</span> <span class="pre">[...]&quot;</span></code>. Compute the distances first,
+or pass <code class="docutils literal notranslate"><span class="pre">distance_key=</span></code> naming a matrix that is already in <code class="docutils literal notranslate"><span class="pre">obsp</span></code>.</p>
+<p><strong>More components than the data supports.</strong> PCoA with <code class="docutils literal notranslate"><span class="pre">n_components</span></code> greater
+than or equal to the sample count raises <code class="docutils literal notranslate"><span class="pre">ValidationError</span></code>; PCA is capped at
+<code class="docutils literal notranslate"><span class="pre">min(n_samples,</span> <span class="pre">n_features)</span></code>. Negative eigenvalues (see below) can shrink the
+number of PCoA axes actually available further.</p>
+<p><strong>PCA on raw counts.</strong> Differences in sequencing depth may dominate the
+leading axes. For compositional variation, use CLR-transformed abundances or
+<code class="docutils literal notranslate"><span class="pre">diversity.beta_diversity(metric=&quot;aitchison&quot;)</span></code> plus PCoA; the transformation
+should match the analysis question.</p>
+<p><strong>Bray-Curtis is not fully Euclidean.</strong> Double-centring it can produce
+negative eigenvalues; <code class="docutils literal notranslate"><span class="pre">pcoa</span></code> drops those axes and logs a warning when they
+carry more than 5% of the total mass, which means the ordination represents
+the distances only approximately. Check <code class="docutils literal notranslate"><span class="pre">uns[&quot;pcoa_variance&quot;]</span></code> before
+over-reading a plot.</p>
+</section>
+<section id="where-to-go-next">
+<h2>Where to go next<a class="headerlink" href="#where-to-go-next" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="diversity.html"><span class="std std-doc">Diversity</span></a> — the distances and tests behind these plots</p></li>
+<li><p><a class="reference internal" href="differential.html"><span class="std std-doc">Differential abundance</span></a> — which features are associated with the separation</p></li>
+<li><p><a class="reference internal" href="../api/ordination.html"><span class="std std-doc">thetaverse.ordination</span></a> — full API reference</p></li>
+<li><p><a class="reference internal" href="../usage/recipes/downstream.html"><span class="std std-doc">Downstream analysis</span></a> — the same steps in prose</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="diversity.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Diversity: alpha and beta</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="differential.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Differential abundance and enrichment</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#input-data">Input data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#setup">Setup</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#distances-first">Distances first</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pcoa">PCoA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plot-the-ordination">Plot the ordination</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pca-on-clr-transformed-data">PCA on CLR-transformed data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ordination-meets-permanova">Ordination meets PERMANOVA</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#output-files">Output files</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#if-a-step-fails">If a step fails</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-to-go-next">Where to go next</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By ThetaVerse developers
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, ThetaVerse developers.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer"><div class="tv-footer">
+  <div class="tv-footer__grid">
+    <div class="tv-footer__brand">
+      <a class="tv-footer__logo" href="../index.html"><img src="../_static/thetaverse-reference-lockup.png" alt="ThetaVerse" width="211" height="44"></a>
+      <p>Relation-aware, provenance-preserving MAG analysis on the dev line.</p>
+      <p class="tv-footer__meta"><span class="tv-badge">Dev channel</span> Python 3.12</p>
+    </div>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-learn">
+      <h2 id="tv-footer-learn">Learn</h2>
+      <a href="../install.html">Installation</a>
+      <a href="mag/index.html">MAG notebook tutorial</a>
+      <a href="index.html">All tutorials</a>
+      <a href="../usage/index.html">How-to guides</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-reference">
+      <h2 id="tv-footer-reference">Reference</h2>
+      <a href="../api/index.html">API</a>
+      <a href="../usage/objects.html">Data objects</a>
+      <a href="../usage/thetaspec.html">ThetaSpec</a>
+      <a href="../troubleshooting/index.html">Troubleshooting</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-project">
+      <h2 id="tv-footer-project">Project</h2>
+      <a href="../developer/index.html">Development</a>
+      <a href="../changelog/index.html">Changelog</a>
+      <a href="../usage/evidence.html">Evidence limits</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse">source repository</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-community">
+      <h2 id="tv-footer-community">Community</h2>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/issues">Issues</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/discussions">Discussions</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/blob/main/CONTRIBUTING.md">Contributing</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
+    </nav>
+  </div>
+  <div class="tv-footer__bottom">
+    <span>© 2026 ThetaVerse developers</span>
+    <span>BSD 3-Clause</span>
+  </div>
+</div>
+  </footer>
+  </body>
+</html>

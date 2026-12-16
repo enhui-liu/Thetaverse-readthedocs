@@ -1,0 +1,1035 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>MAG P1a preflight protocol &#8212; ThetaVerse dev</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=1a7cc8ec" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=9453eeee"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'developer/mag-p1a-preflight';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/site.js?v=d761f9e7"></script>
+    <link rel="canonical" href="https://thetaverse.readthedocs.io/en/latest/developer/mag-p1a-preflight.html" />
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="MAG P1a real pilot protocol" href="mag-p1a-pilot-protocol.html" />
+    <link rel="prev" title="ThetaVerse dev 分支交接说明" href="dev-handoff-2026-12-03.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.4" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  <meta name="theme-color" content="#faf8f8">
+  <meta name="description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+  <link rel="canonical" href="https://thetaverse-readthedocs.readthedocs.io/en/latest/developer/mag-p1a-preflight.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MAG P1a preflight protocol">
+  <meta property="og:description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+  <meta property="og:url" content="https://thetaverse-readthedocs.readthedocs.io/en/latest/developer/mag-p1a-preflight.html">
+  <meta property="og:image" content="https://thetaverse-readthedocs.readthedocs.io/en/latest/_static/thetaverse-reference-lockup.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="MAG P1a preflight protocol">
+  <meta name="twitter:description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item"><nav class="tv-nav-brand-nav" aria-label="ThetaVerse home navigation"><a class="tv-nav-brand" href="../index.html" aria-label="ThetaVerse home"><img src="../_static/thetaverse-reference-lockup.png" alt="ThetaVerse" width="211" height="44"></a></nav></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item"><nav aria-label="Primary navigation">
+  <ul class="tv-nav">
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../index.html">Overview</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../get_started/index.html">Getting started</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../tutorials/index.html">Tutorials</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../usage/index.html">How-to guides</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../api/index.html">API reference</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="index.html" aria-current="page">Development</a>
+      </li>
+    
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><a class="tv-nav-install" href="../install.html">Install dev</a></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item"><nav aria-label="Primary navigation">
+  <ul class="tv-nav">
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../index.html">Overview</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../get_started/index.html">Getting started</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../tutorials/index.html">Tutorials</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../usage/index.html">How-to guides</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../api/index.html">API reference</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="index.html" aria-current="page">Development</a>
+      </li>
+    
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><a class="tv-nav-install" href="../install.html">Install dev</a></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">ThetaVerse dev</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-links bd-docs-nav" aria-label="Main">
+  <div class="bd-toc-item navbar-nav active">
+    <ul class="nav bd-sidenav">
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../index.html">Overview</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../get_started/index.html">Getting started</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../tutorials/index.html">Tutorials</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../usage/index.html">How-to guides</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../api/index.html">API reference</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1 current active">
+          
+            <a class="reference internal" href="index.html" aria-current="page">Development</a>
+          
+        </li>
+      
+    </ul>
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/docs/developer/mag-p1a-preflight.md?plain=1" target="_blank"
+   class="btn btn-sm btn-source-file-button"
+   title="Show source"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-code"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/developer/mag-p1a-preflight.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>MAG P1a preflight protocol</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#command">Command</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#p1a-profile">P1a profile</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#input-identity-and-sha256-content-deduplication">Input identity and SHA256 content deduplication</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reference-b-and-multi-sample-boundary">Reference B and multi-sample boundary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#current-local-status">Current local status</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evidence-boundary-and-state">Evidence boundary and state</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="mag-p1a-preflight-protocol">
+<h1>MAG P1a preflight protocol<a class="headerlink" href="#mag-p1a-preflight-protocol" title="Link to this heading">#</a></h1>
+<p>Date 2026-12-05. This protocol prepares the inventory threshold for the
+depth-based MetaBAT2, short-read, single-sample P1a slice. It does not run a MAG
+workflow, authorize execution or close E4, E5, E9 or any biological validation
+claim.</p>
+<section id="command">
+<h2>Command<a class="headerlink" href="#command" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>tools.evidence.mag_preflight<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output-dir<span class="w"> </span>.build/mag-p1a-preflight-thirteen-tool<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--profile<span class="w"> </span>single<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--container-digest<span class="w"> </span>sha256:REPLACE_ME<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input<span class="w"> </span>/path/to/reads_R1.fastq.gz<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input<span class="w"> </span>/path/to/reads_R2.fastq.gz
+</pre></div>
+</div>
+<p>The command is fail-closed. It inventories required executables and databases,
+records executable SHA256 and version-probe output, writes
+<code class="docutils literal notranslate"><span class="pre">mag_preflight.json</span></code> and <code class="docutils literal notranslate"><span class="pre">mag_preflight.md</span></code>, and exits 2 when the selected
+profile is blocked. Existing reports require <code class="docutils literal notranslate"><span class="pre">--force</span></code>.</p>
+<p>Explicit paths can be supplied with repeated <code class="docutils literal notranslate"><span class="pre">--tool</span> <span class="pre">NAME=PATH</span></code> and
+<code class="docutils literal notranslate"><span class="pre">--database</span> <span class="pre">NAME=PATH</span></code> options. <code class="docutils literal notranslate"><span class="pre">--no-probe</span></code> records paths and hashes without
+running version commands; it is inventory-only and can never produce
+<code class="docutils literal notranslate"><span class="pre">inventory_complete</span></code>. It does not establish that the tool executes.</p>
+</section>
+<section id="p1a-profile">
+<h2>P1a profile<a class="headerlink" href="#p1a-profile" title="Link to this heading">#</a></h2>
+<p>P1a fixes one real paired-read sample and these stages:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>fastp -&gt; MEGAHIT -&gt; bowtie2-build -&gt; bowtie2 -&gt; samtools
+-&gt; jgi_summarize_bam_contig_depths -&gt; MetaBAT2 -&gt; CheckM2 + GUNC
+-&gt; dRep -&gt; CoverM -&gt; GTDB-Tk -&gt; Prodigal
+</pre></div>
+</div>
+<p>The profile is deliberately smaller than Workflow B. Host removal, alternative
+binners, refinement, functional annotation and multi-sample coassembly are not
+part of this execution slice.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Required tool</p></th>
+<th class="head"><p>Role</p></th>
+<th class="head"><p>Required database</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fastp</span></code></p></td>
+<td><p>read QC</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">megahit</span></code></p></td>
+<td><p>assembly</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">bowtie2-build</span></code></p></td>
+<td><p>assembly index</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">bowtie2</span></code></p></td>
+<td><p>mapping</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">samtools</span></code></p></td>
+<td><p>BAM handling</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">jgi_summarize_bam_contig_depths</span></code></p></td>
+<td><p>contig depth</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">metabat2</span></code></p></td>
+<td><p>depth-based binning</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">checkm2</span></code></p></td>
+<td><p>genome quality</p></td>
+<td><p>CheckM2 (<code class="docutils literal notranslate"><span class="pre">CHECKM2DB</span></code> / <code class="docutils literal notranslate"><span class="pre">CHECKM2_DATA_PATH</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">drep</span></code></p></td>
+<td><p>dereplication</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">coverm</span></code></p></td>
+<td><p>abundance</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gtdbtk</span></code></p></td>
+<td><p>taxonomy</p></td>
+<td><p>GTDB-Tk (<code class="docutils literal notranslate"><span class="pre">GTDBTK_DATA_PATH</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">prodigal</span></code></p></td>
+<td><p>gene calling</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gunc</span></code></p></td>
+<td><p>chimerism</p></td>
+<td><p>GUNC (<code class="docutils literal notranslate"><span class="pre">GUNC_DB</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Database paths must be non-empty directories or, where the tool accepts a single
+packaged database file, an existing non-empty file. A file/directory existence
+check is not a database structure or compatibility check. The real pilot must
+record database versions and successful <code class="docutils literal notranslate"><span class="pre">structure_check</span></code> evidence at P1a-G1;
+the built-in filesystem check verifies declared structure but is not a substitute
+for upstream database compatibility validation. Tool versions, container
+runtime/digest, parameters, seeds, input checksums and failure artifacts must also
+be recorded before an authorized pilot.</p>
+</section>
+<section id="input-identity-and-sha256-content-deduplication">
+<h2>Input identity and SHA256 content deduplication<a class="headerlink" href="#input-identity-and-sha256-content-deduplication" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">inventory_complete</span></code> requires at least two input records, distinct resolved paths
+and at least two distinct non-empty SHA256 values. The report records both
+<code class="docutils literal notranslate"><span class="pre">unique_inputs</span></code> (content hashes) and <code class="docutils literal notranslate"><span class="pre">unique_input_paths</span></code>.</p>
+<p>Preflight deduplicates by <strong>SHA256 content</strong>, not by path. Two different paths
+containing identical bytes produce <code class="docutils literal notranslate"><span class="pre">duplicate_input_contents</span></code> and cannot be
+<code class="docutils literal notranslate"><span class="pre">inventory_complete</span></code>. This prevents a copied R1 file from masquerading as R2.
+Empty, missing or unreadable inputs also remain blocked.</p>
+<p>Content deduplication is not read-pair validation. The inventory does not replace
+the pilot’s full-length FASTQ pairing check, which must cover every record in
+both mates, including counts, order, mate identifiers and truncation. Sample
+metadata, insert size and biological pairing remain pilot responsibilities.</p>
+</section>
+<section id="reference-b-and-multi-sample-boundary">
+<h2>Reference B and multi-sample boundary<a class="headerlink" href="#reference-b-and-multi-sample-boundary" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">short_read_multi</span></code> profile remains a planning matrix, not an implemented
+coassembly workflow. The current reference B importer is per-sample. Its planning
+metadata explicitly lists these <code class="docutils literal notranslate"><span class="pre">not_implemented_stages</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">dereplication/dRep</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">abundance/CoverM</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">multi-sample</span> <span class="pre">coassembly</span></code>.</p></li>
+</ul>
+<p>The 12 contracts returned by <code class="docutils literal notranslate"><span class="pre">thetaverse.capabilities.capability_contracts()</span></code>
+mark <code class="docutils literal notranslate"><span class="pre">mag.dereplicate</span></code> and <code class="docutils literal notranslate"><span class="pre">mag.abundance</span></code> with
+<code class="docutils literal notranslate"><span class="pre">reference_profile_support=false</span></code>. An <code class="docutils literal notranslate"><span class="pre">inventory_complete</span></code> preflight must not be
+read as reference-B support for those stages. P1a uses component adapters and must
+prove their behavior in the three-way pilot.</p>
+<p>Workflow B additionally requires host removal, mapping, assembly QC, alternative
+binners, refinement and annotation dependencies. The preflight report lists
+those gaps as <code class="docutils literal notranslate"><span class="pre">not_inventoried</span></code> rather than implying they are available.</p>
+</section>
+<section id="current-local-status">
+<h2>Current local status<a class="headerlink" href="#current-local-status" title="Link to this heading">#</a></h2>
+<p>The expanded 2026-12-05 real-environment inventory is <code class="docutils literal notranslate"><span class="pre">blocked</span></code>. All thirteen
+required executables and all three required databases are missing. No container
+digest or usable container runtime was recorded, and no real paired-read FASTQ
+is present. WSL is unavailable; Docker, Podman, Singularity and Apptainer are not
+available in the current environment. No workflow was run and no stub was treated
+as a real tool.</p>
+<p>The current thirteen-tool <code class="docutils literal notranslate"><span class="pre">--no-probe</span></code> report at
+<code class="docutils literal notranslate"><span class="pre">.build/p1a-hardening-preflight-final-20261205/</span></code> is blocked. The retained report at
+<code class="docutils literal notranslate"><span class="pre">.build/mag-real-slice-preflight-20261205/</span></code> predates the audit hardening and is a
+historical blocked snapshot. The earlier report at
+<code class="docutils literal notranslate"><span class="pre">.build/mag-p1a-preflight-20261205-real-final/</span></code> is a nine-tool historical snapshot
+and must not be presented as the current inventory. The pilot harness likewise
+has no positive-workflow evidence.</p>
+</section>
+<section id="evidence-boundary-and-state">
+<h2>Evidence boundary and state<a class="headerlink" href="#evidence-boundary-and-state" title="Link to this heading">#</a></h2>
+<p>An <code class="docutils literal notranslate"><span class="pre">inventory_complete</span></code> preflight requires executed tool probes, non-empty
+databases, a non-placeholder container digest and at least two distinct non-empty
+input contents with distinct paths. Every preflight report sets:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">execution_authorized=false</span></code>;</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scientific_evidence=false</span></code>.</p></li>
+</ul>
+<p>It is an <strong>inventory threshold</strong>, not scientific evidence and not execution
+authorization. The output directory must remain outside declared inputs, tool
+files and database directories, and protected identities are rechecked after
+report writes. Database structure, database version, full-length read pairing and
+actual container-runtime execution are not established by this inventory; they
+remain pilot gates.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">inventory_complete</span></code>: inventory prerequisites are present; execution is still
+not authorized.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">blocked</span></code>: a prerequisite is missing or invalid; exit 2 and do not run the
+positive workflow.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">failed</span></code> / <code class="docutils literal notranslate"><span class="pre">passed</span></code>: pilot execution states defined by the
+<a class="reference internal" href="mag-p1a-pilot-protocol.html"><span class="std std-doc">pilot protocol</span></a>, not by preflight.</p></li>
+</ul>
+<p>An <code class="docutils literal notranslate"><span class="pre">inventory_complete</span></code> preflight does not establish wrapper fidelity, tool
+accuracy, genome recovery, biological validity, L3 reference equivalence, L4
+end-to-end evidence or container reproducibility. The first real pilot must compare
+direct CLI, ThetaVerse component adapters and an independent baseline on identical
+inputs, parameters, versions and databases, with <code class="docutils literal notranslate"><span class="pre">execution_mode=&quot;container&quot;</span></code>
+actually exercised. Underlying tool accuracy must be evaluated separately with
+CAMI, mock communities and real data.</p>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="dev-handoff-2026-12-03.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">ThetaVerse dev 分支交接说明</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="mag-p1a-pilot-protocol.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">MAG P1a real pilot protocol</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#command">Command</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#p1a-profile">P1a profile</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#input-identity-and-sha256-content-deduplication">Input identity and SHA256 content deduplication</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reference-b-and-multi-sample-boundary">Reference B and multi-sample boundary</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#current-local-status">Current local status</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#evidence-boundary-and-state">Evidence boundary and state</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By ThetaVerse developers
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, ThetaVerse developers.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer"><div class="tv-footer">
+  <div class="tv-footer__grid">
+    <div class="tv-footer__brand">
+      <a class="tv-footer__logo" href="../index.html"><img src="../_static/thetaverse-reference-lockup.png" alt="ThetaVerse" width="211" height="44"></a>
+      <p>Relation-aware, provenance-preserving MAG analysis on the dev line.</p>
+      <p class="tv-footer__meta"><span class="tv-badge">Dev channel</span> Python 3.12</p>
+    </div>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-learn">
+      <h2 id="tv-footer-learn">Learn</h2>
+      <a href="../install.html">Installation</a>
+      <a href="../tutorials/mag/index.html">MAG notebook tutorial</a>
+      <a href="../tutorials/index.html">All tutorials</a>
+      <a href="../usage/index.html">How-to guides</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-reference">
+      <h2 id="tv-footer-reference">Reference</h2>
+      <a href="../api/index.html">API</a>
+      <a href="../usage/objects.html">Data objects</a>
+      <a href="../usage/thetaspec.html">ThetaSpec</a>
+      <a href="../troubleshooting/index.html">Troubleshooting</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-project">
+      <h2 id="tv-footer-project">Project</h2>
+      <a href="index.html">Development</a>
+      <a href="../changelog/index.html">Changelog</a>
+      <a href="../usage/evidence.html">Evidence limits</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse">source repository</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-community">
+      <h2 id="tv-footer-community">Community</h2>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/issues">Issues</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/discussions">Discussions</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/blob/main/CONTRIBUTING.md">Contributing</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
+    </nav>
+  </div>
+  <div class="tv-footer__bottom">
+    <span>© 2026 ThetaVerse developers</span>
+    <span>BSD 3-Clause</span>
+  </div>
+</div>
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+# Full ThetaVerse environment: the Python stack for downstream microbial
+# metagenomics analysis.
+#
+#   conda env create -f environment.yml
+#   conda activate thetaverse
+#   pip install -e .
+#
+# If you only need the core analysis path (import, filter, transform,
+# diversity, ordination, differential abundance), you do not need any of this:
+# `pip install -e .` pulls in numpy, pandas and scipy and nothing else.
+name: thetaverse
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.12,<3.13
+  - pip
+
+  # Core: required by thetaverse itself.
+  - numpy>=1.26.4
+  - pandas>=2.2.3
+  - scipy>=1.13.1
+
+  # Optional Python extras. Each maps to a `thetaverse[...]` extra and is
+  # imported lazily, so anything you drop here only disables its own feature.
+  - matplotlib>=3.9.2    # [plot]
+  - seaborn>=0.13.2      # [plot]
+  - plotly>=5.18         # [interactive]
+  - ete3>=3.1.3          # [tree]
+  - pyqt>=5.15.11,<6     # ete3 treeview and Qt libraries from one provider
+  - scikit-bio>=0.6      # [ordination]
+  - scikit-learn>=1.5.2  # [ml]
+
+  # Development.
+  - pytest>=7.4
+  - pytest-cov>=4.1
+  - ruff>=0.4
+  - mypy>=1.8
+
+  - pip:
+      - -e .[full,test]  # install the complete declared extras, including I/O

@@ -1,0 +1,17 @@
+{
+  "tests": "tests/test_s2_relational_project.py",
+  "regression_commands": "local run_checks.py and run_posix_checks.py in the S2 review directory",
+  "historical_MAG": "GCA_016722045.1",
+  "historical_source_root": "../ThetaVerse_基准与注释实验_20261105",
+  "historical_MAG_claim": "native output re-import and open bundle roundtrip only",
+  "missing_data": [
+    "49 raw CAMI samples and matched truth",
+    "independent positive ARG and MGE evidence",
+    "complete >=30 sample main cohort"
+  ],
+  "optional_test_dependencies": {
+    "zarr": "2.18.7",
+    "pyarrow": "19.0.1"
+  },
+  "core_imports_optional_dependencies": false
+}

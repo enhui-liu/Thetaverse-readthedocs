@@ -1,0 +1,1178 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>ThetaData &#8212; ThetaVerse dev</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=1a7cc8ec" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../../_static/documentation_options.js?v=9453eeee"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/reference/core/thetaverse.core.ThetaData';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/site.js?v=d761f9e7"></script>
+    <link rel="canonical" href="https://thetaverse.readthedocs.io/en/latest/api/reference/core/thetaverse.core.ThetaData.html" />
+    <link rel="icon" href="../../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="SparseThetaData" href="thetaverse.core.SparseThetaData.html" />
+    <link rel="prev" title="Core contracts" href="../../core.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.4" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  <meta name="theme-color" content="#faf8f8">
+  <meta name="description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+  <link rel="canonical" href="https://thetaverse-readthedocs.readthedocs.io/en/latest/api/reference/core/thetaverse.core.ThetaData.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ThetaData">
+  <meta property="og:description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+  <meta property="og:url" content="https://thetaverse-readthedocs.readthedocs.io/en/latest/api/reference/core/thetaverse.core.ThetaData.html">
+  <meta property="og:image" content="https://thetaverse-readthedocs.readthedocs.io/en/latest/_static/thetaverse-reference-lockup.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ThetaData">
+  <meta name="twitter:description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item"><nav class="tv-nav-brand-nav" aria-label="ThetaVerse home navigation"><a class="tv-nav-brand" href="../../../index.html" aria-label="ThetaVerse home"><img src="../../../_static/thetaverse-reference-lockup.png" alt="ThetaVerse" width="211" height="44"></a></nav></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item"><nav aria-label="Primary navigation">
+  <ul class="tv-nav">
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../../../index.html">Overview</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../../../get_started/index.html">Getting started</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../../../tutorials/index.html">Tutorials</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../../../usage/index.html">How-to guides</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../../index.html" aria-current="page">API reference</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../../../developer/index.html">Development</a>
+      </li>
+    
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><a class="tv-nav-install" href="../../../install.html">Install dev</a></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item"><nav aria-label="Primary navigation">
+  <ul class="tv-nav">
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../../../index.html">Overview</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../../../get_started/index.html">Getting started</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../../../tutorials/index.html">Tutorials</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../../../usage/index.html">How-to guides</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../../index.html" aria-current="page">API reference</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../../../developer/index.html">Development</a>
+      </li>
+    
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><a class="tv-nav-install" href="../../../install.html">Install dev</a></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">ThetaVerse dev</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-links bd-docs-nav" aria-label="Main">
+  <div class="bd-toc-item navbar-nav active">
+    <ul class="nav bd-sidenav">
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../../../index.html">Overview</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../../../get_started/index.html">Getting started</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../../../tutorials/index.html">Tutorials</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../../../usage/index.html">How-to guides</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1 current active">
+          
+            <a class="reference internal" href="../../index.html" aria-current="page">API reference</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../../../developer/index.html">Development</a>
+          
+        </li>
+      
+    </ul>
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/docs/api/reference/core/thetaverse.core.ThetaData.rst?plain=1" target="_blank"
+   class="btn btn-sm btn-source-file-button"
+   title="Show source"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-code"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../../_sources/api/reference/core/thetaverse.core.ThetaData.rst" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.rst</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>ThetaData</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="thetadata">
+<h1>ThetaData<a class="headerlink" href="#thetadata" title="Link to this heading">#</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">thetaverse.core.</span></span><span class="sig-name descname"><span class="pre">ThetaData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">obs_names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var_names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obsm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">varm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">obsp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uns</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">assay_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'feature'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">provenance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">entity_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">measurement_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">schema_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/core/thetadata.py#L537-L1281"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>A sample-by-feature matrix with aligned annotations and provenance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>X</strong> – Abundance matrix, samples as rows and features as columns. A
+<code class="docutils literal notranslate"><span class="pre">DataFrame</span></code> supplies both index and columns; a 2-D array requires
+<code class="docutils literal notranslate"><span class="pre">obs_names</span></code>/<code class="docutils literal notranslate"><span class="pre">var_names</span></code> or falls back to positional labels.</p></li>
+<li><p><strong>obs</strong> – Sample metadata, indexed by sample name. Reindexed onto the matrix
+rows; samples absent from <code class="docutils literal notranslate"><span class="pre">obs</span></code> get all-missing rows.</p></li>
+<li><p><strong>var</strong> – Feature metadata, indexed by feature name. Reindexed onto the matrix
+columns.</p></li>
+<li><p><strong>layers</strong> – Alternative representations of the same matrix (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;counts&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;relative&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;clr&quot;</span></code>), each samples x features.</p></li>
+<li><p><strong>obsm</strong> – Per-sample multidimensional annotations, e.g. PCoA coordinates.</p></li>
+<li><p><strong>varm</strong> – Per-feature multidimensional annotations, e.g. PCA loadings or
+feature embeddings. The first axis is aligned to <code class="docutils literal notranslate"><span class="pre">var_names</span></code>.</p></li>
+<li><p><strong>obsp</strong> – Sample-by-sample matrices, e.g. Bray-Curtis distances.</p></li>
+<li><p><strong>uns</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>Any</em><em>]</em>) – Unstructured results keyed by name, e.g. a differential-abundance table.</p></li>
+<li><p><strong>assay_type</strong> – What the features are: <code class="docutils literal notranslate"><span class="pre">&quot;taxonomy&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;gene&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;pathway&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;arg&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;vf&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;cazyme&quot;</span></code>, or any custom label.</p></li>
+<li><p><strong>name</strong> – Human-readable label for the ThetaData.</p></li>
+<li><p><strong>provenance</strong> – Existing provenance log to continue, or <code class="docutils literal notranslate"><span class="pre">None</span></code> to start a new one.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">X</span></span></dt>
+<dd><p>The active matrix.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pandas.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">layers,</span> <span class="pre">obsm,</span> <span class="pre">varm,</span> <span class="pre">obsp</span></span></dt>
+<dd><p>Axis-checked mappings; assigning a misaligned frame raises
+<a class="reference internal" href="thetaverse.core.ValidationError.html#thetaverse.core.ValidationError" title="thetaverse.core.exceptions.ValidationError"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValidationError</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="thetaverse.core.AlignedMapping.html#thetaverse.core.AlignedMapping" title="thetaverse.core.AlignedMapping">AlignedMapping</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">uns</span></span></dt>
+<dd><p>Free-form results store.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">provenance</span></span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="thetaverse.core.ProvenanceLog.html#thetaverse.core.ProvenanceLog" title="thetaverse.core.ProvenanceLog">ProvenanceLog</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">is_backed</span></span></dt>
+<dd><p>Whether the active matrix is read-only and mmap-backed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">thetaverse.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">ThetaData</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">X</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]],</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"s1"</span><span class="p">,</span> <span class="s2">"s2"</span><span class="p">],</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"f1"</span><span class="p">,</span> <span class="s2">"f2"</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tdata</span> <span class="o">=</span> <span class="n">ThetaData</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">assay_type</span><span class="o">=</span><span class="s2">"taxonomy"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tdata</span><span class="o">.</span><span class="n">shape</span>
+<span class="go">(2, 2)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tdata</span><span class="o">.</span><span class="n">n_obs</span><span class="p">,</span> <span class="n">tdata</span><span class="o">.</span><span class="n">n_vars</span>
+<span class="go">(2, 2)</span>
+</pre></div>
+</div>
+<p class="rubric">Methods</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">chunked_X</span></code></p></td>
+<td><p>Iterate over row chunks of <code class="docutils literal notranslate"><span class="pre">X</span></code> (or one named layer).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">chunked_vars</span></code></p></td>
+<td><p>Iterate over feature/column chunks of <code class="docutils literal notranslate"><span class="pre">X</span></code> or one named layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">close</span></code></p></td>
+<td><p>Logically close a backed object without invalidating live views.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">copy</span></code></p></td>
+<td><p>Return a deep copy of the ThetaData.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">from_dict</span></code></p></td>
+<td><p>Rebuild a <code class="xref py py-class docutils literal notranslate"><span class="pre">ThetaData</span></code> from <code class="xref py py-meth docutils literal notranslate"><span class="pre">to_dict()</span></code> output.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_matrix</span></code></p></td>
+<td><p>Return <code class="xref py py-attr docutils literal notranslate"><span class="pre">X</span></code>, or <code class="docutils literal notranslate"><span class="pre">layers[layer]</span></code> when <code class="docutils literal notranslate"><span class="pre">layer</span></code> is given.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">iter_obs_chunks</span></code></p></td>
+<td><p>Iterate over aligned dense sample blocks.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">record</span></code></p></td>
+<td><p>Append a provenance record describing <code class="docutils literal notranslate"><span class="pre">operation</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_layer</span></code></p></td>
+<td><p>Store <code class="docutils literal notranslate"><span class="pre">matrix</span></code> as a layer and return <code class="docutils literal notranslate"><span class="pre">self</span></code> for chaining.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">subset</span></code></p></td>
+<td><p>Return a new ThetaData restricted to the selected samples and features.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">to_dict</span></code></p></td>
+<td><p>Return a JSON-friendly nested mapping of the whole tdata.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">validate</span></code></p></td>
+<td><p>Check internal consistency and return <code class="docutils literal notranslate"><span class="pre">self</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Attributes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">layers</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">obsm</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">varm</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">obsp</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">uns</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">provenance</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">assay_type</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">X</span></code></p></td>
+<td><p>The active samples-by-features matrix.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">entity_type</span></code></p></td>
+<td><p>Declared observation entity; legacy undeclared axes remain unknown.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_backed</span></code></p></td>
+<td><p>Whether this object reads its active matrix from a mmap store.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">measurement_type</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">n_obs</span></code></p></td>
+<td><p>Number of samples.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">n_vars</span></code></p></td>
+<td><p>Number of features.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">obs</span></code></p></td>
+<td><p>Sample metadata, indexed by <code class="xref py py-attr docutils literal notranslate"><span class="pre">obs_names</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">obs_names</span></code></p></td>
+<td><p>Sample names (the matrix row index).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">schema_version</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">shape</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">(n_obs,</span> <span class="pre">n_vars)</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">unit</span></code></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">var</span></code></p></td>
+<td><p>Feature metadata, indexed by <code class="xref py py-attr docutils literal notranslate"><span class="pre">var_names</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">var_names</span></code></p></td>
+<td><p>Feature names (the matrix column index).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py property">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">entity_type</span></span></dt>
+<dd><p>Declared observation entity; legacy undeclared axes remain unknown.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">obs</span></span></dt>
+<dd><p>Sample metadata, indexed by <code class="xref py py-attr docutils literal notranslate"><span class="pre">obs_names</span></code>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">var</span></span></dt>
+<dd><p>Feature metadata, indexed by <code class="xref py py-attr docutils literal notranslate"><span class="pre">var_names</span></code>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">obs_names</span></span></dt>
+<dd><p>Sample names (the matrix row index).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">var_names</span></span></dt>
+<dd><p>Feature names (the matrix column index).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">n_obs</span></span></dt>
+<dd><p>Number of samples.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">n_vars</span></span></dt>
+<dd><p>Number of features.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">shape</span></span></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">(n_obs,</span> <span class="pre">n_vars)</span></code>.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_backed</span></span></dt>
+<dd><p>Whether this object reads its active matrix from a mmap store.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/core/thetadata.py#L854-L859"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Logically close a backed object without invalidating live views.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">chunked_X</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chunk_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10000</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/core/thetadata.py#L932-L950"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Iterate over row chunks of <code class="docutils literal notranslate"><span class="pre">X</span></code> (or one named layer).</p>
+<p>The iterator yields <code class="docutils literal notranslate"><span class="pre">(chunk,</span> <span class="pre">start,</span> <span class="pre">end)</span></code> tuples, matching the
+chunked access pattern used by AnnData while retaining ThetaVerse’s
+labelled pandas representation. <code class="docutils literal notranslate"><span class="pre">chunk</span></code> is a view-like slice with
+the original sample and feature labels; no full-table copy is made by
+the iterator.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">chunked_vars</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chunk_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10000</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/core/thetadata.py#L952-L970"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Iterate over feature/column chunks of <code class="docutils literal notranslate"><span class="pre">X</span></code> or one named layer.</p>
+<p>The iterator yields <code class="docutils literal notranslate"><span class="pre">(chunk,</span> <span class="pre">start,</span> <span class="pre">end)</span></code> tuples over the feature
+axis.  Dense backed matrices are sliced by columns without an eager
+full-table copy, making this useful for feature-wise summaries and
+transforms that cannot fit every feature in memory at once.  Use
+<code class="xref py py-meth docutils literal notranslate"><span class="pre">chunked_X()</span></code> for the corresponding sample-axis iteration.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">iter_obs_chunks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chunk_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10000</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/core/thetadata.py#L972-L987"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Iterate over aligned dense sample blocks.</p>
+<p>Each yielded object contains the corresponding <code class="docutils literal notranslate"><span class="pre">obs</span></code> rows, active
+matrix, all aligned layers/embeddings/distances and the original
+feature metadata. The block is materialised independently, so memory
+use is bounded by the requested observation window even when the
+source matrix is mmap-backed. Use <code class="xref py py-meth docutils literal notranslate"><span class="pre">chunked_X()</span></code> when only a matrix
+view is needed; use <a class="reference internal" href="thetaverse.core.SparseThetaData.html#thetaverse.core.SparseThetaData.iter_obs_chunks" title="thetaverse.core.SparseThetaData.iter_obs_chunks"><code class="xref py py-meth docutils literal notranslate"><span class="pre">SparseThetaData.iter_obs_chunks()</span></code></a> for CSR
+blocks that must remain sparse.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/core/thetadata.py#L991-L1004"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return <code class="xref py py-attr docutils literal notranslate"><span class="pre">X</span></code>, or <code class="docutils literal notranslate"><span class="pre">layers[layer]</span></code> when <code class="docutils literal notranslate"><span class="pre">layer</span></code> is given.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>KeyError</strong> – If <code class="docutils literal notranslate"><span class="pre">layer</span></code> is not present, with the available layers listed.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">set_layer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">matrix</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/core/thetadata.py#L1006-L1009"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Store <code class="docutils literal notranslate"><span class="pre">matrix</span></code> as a layer and return <code class="docutils literal notranslate"><span class="pre">self</span></code> for chaining.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">subset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">obs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">slice(None,</span> <span class="pre">None,</span> <span class="pre">None)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">var</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">slice(None,</span> <span class="pre">None,</span> <span class="pre">None)</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/core/thetadata.py#L1061-L1094"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return a new ThetaData restricted to the selected samples and features.</p>
+<p>Every aligned field is carried across: layers, <code class="docutils literal notranslate"><span class="pre">obsm</span></code>, <code class="docutils literal notranslate"><span class="pre">varm</span></code>, <code class="docutils literal notranslate"><span class="pre">obsp</span></code> (both
+axes), <code class="docutils literal notranslate"><span class="pre">obs</span></code>, <code class="docutils literal notranslate"><span class="pre">var</span></code>, <code class="docutils literal notranslate"><span class="pre">uns</span></code> (detached) and provenance.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">copy</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/core/thetadata.py#L1096-L1117"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return a deep copy of the ThetaData.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">record</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">operation</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">parameters</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/core/thetadata.py#L1121-L1127"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Append a provenance record describing <code class="docutils literal notranslate"><span class="pre">operation</span></code>.</p>
+<p>Returns <code class="docutils literal notranslate"><span class="pre">None</span></code> when <code class="xref py py-attr docutils literal notranslate"><span class="pre">thetaverse.settings.track_provenance</span></code> is
+false (see <a class="reference internal" href="thetaverse.core.ProvenanceLog.html#thetaverse.core.ProvenanceLog.record" title="thetaverse.core.ProvenanceLog.record"><code class="xref py py-meth docutils literal notranslate"><span class="pre">ProvenanceLog.record()</span></code></a>).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">validate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_negative</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow_nan</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/core/thetadata.py#L1131-L1176"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Check internal consistency and return <code class="docutils literal notranslate"><span class="pre">self</span></code>.</p>
+<p>Verifies that every aligned field matches the matrix axes, that the
+matrix is numeric, and optionally that it holds no negative or missing
+values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="thetaverse.core.ValidationError.html#thetaverse.core.ValidationError" title="thetaverse.core.ValidationError"><strong>ValidationError</strong></a> – On the first problem found, with a message naming the field.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/core/thetadata.py#L1180-L1217"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Return a JSON-friendly nested mapping of the whole tdata.</p>
+<p>Matrices become <code class="docutils literal notranslate"><span class="pre">{&quot;index&quot;:</span> <span class="pre">[...],</span> <span class="pre">&quot;columns&quot;:</span> <span class="pre">[...],</span> <span class="pre">&quot;data&quot;:</span> <span class="pre">[[...]]}</span></code>
+so the round trip preserves labels and ordering exactly.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/core/thetadata.py#L1219-L1256"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Rebuild a <code class="xref py py-class docutils literal notranslate"><span class="pre">ThetaData</span></code> from <code class="xref py py-meth docutils literal notranslate"><span class="pre">to_dict()</span></code> output.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../../core.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Core contracts</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="thetaverse.core.SparseThetaData.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">SparseThetaData</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By ThetaVerse developers
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, ThetaVerse developers.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer"><div class="tv-footer">
+  <div class="tv-footer__grid">
+    <div class="tv-footer__brand">
+      <a class="tv-footer__logo" href="../../../index.html"><img src="../../../_static/thetaverse-reference-lockup.png" alt="ThetaVerse" width="211" height="44"></a>
+      <p>Relation-aware, provenance-preserving MAG analysis on the dev line.</p>
+      <p class="tv-footer__meta"><span class="tv-badge">Dev channel</span> Python 3.12</p>
+    </div>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-learn">
+      <h2 id="tv-footer-learn">Learn</h2>
+      <a href="../../../install.html">Installation</a>
+      <a href="../../../tutorials/mag/index.html">MAG notebook tutorial</a>
+      <a href="../../../tutorials/index.html">All tutorials</a>
+      <a href="../../../usage/index.html">How-to guides</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-reference">
+      <h2 id="tv-footer-reference">Reference</h2>
+      <a href="../../index.html">API</a>
+      <a href="../../../usage/objects.html">Data objects</a>
+      <a href="../../../usage/thetaspec.html">ThetaSpec</a>
+      <a href="../../../troubleshooting/index.html">Troubleshooting</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-project">
+      <h2 id="tv-footer-project">Project</h2>
+      <a href="../../../developer/index.html">Development</a>
+      <a href="../../../changelog/index.html">Changelog</a>
+      <a href="../../../usage/evidence.html">Evidence limits</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse">source repository</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-community">
+      <h2 id="tv-footer-community">Community</h2>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/issues">Issues</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/discussions">Discussions</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/blob/main/CONTRIBUTING.md">Contributing</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
+    </nav>
+  </div>
+  <div class="tv-footer__bottom">
+    <span>© 2026 ThetaVerse developers</span>
+    <span>BSD 3-Clause</span>
+  </div>
+</div>
+  </footer>
+  </body>
+</html>

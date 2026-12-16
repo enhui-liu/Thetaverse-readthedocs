@@ -1,0 +1,2 @@
+genome_id	contig_id	element_id	mge_type	start	end	coordinate_system
+MAG-A	ctg-1	element-1	other	100	200	0-based-half-open

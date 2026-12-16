@@ -1,0 +1,1547 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Visualization grammar &#8212; ThetaVerse dev</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=1a7cc8ec" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=9453eeee"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'usage/visualization';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/site.js?v=d761f9e7"></script>
+    <link rel="canonical" href="https://thetaverse.readthedocs.io/en/latest/usage/visualization.html" />
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Reading and writing" href="io.html" />
+    <link rel="prev" title="The grammar: io / pp / pl plus task namespaces" href="grammar.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.4" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  <meta name="theme-color" content="#faf8f8">
+  <meta name="description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+  <link rel="canonical" href="https://thetaverse-readthedocs.readthedocs.io/en/latest/usage/visualization.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Visualization grammar">
+  <meta property="og:description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+  <meta property="og:url" content="https://thetaverse-readthedocs.readthedocs.io/en/latest/usage/visualization.html">
+  <meta property="og:image" content="https://thetaverse-readthedocs.readthedocs.io/en/latest/_static/thetaverse-reference-lockup.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Visualization grammar">
+  <meta name="twitter:description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item"><nav class="tv-nav-brand-nav" aria-label="ThetaVerse home navigation"><a class="tv-nav-brand" href="../index.html" aria-label="ThetaVerse home"><img src="../_static/thetaverse-reference-lockup.png" alt="ThetaVerse" width="211" height="44"></a></nav></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item"><nav aria-label="Primary navigation">
+  <ul class="tv-nav">
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../index.html">Overview</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../get_started/index.html">Getting started</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../tutorials/index.html">Tutorials</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="index.html" aria-current="page">How-to guides</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../api/index.html">API reference</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../developer/index.html">Development</a>
+      </li>
+    
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><a class="tv-nav-install" href="../install.html">Install dev</a></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item"><nav aria-label="Primary navigation">
+  <ul class="tv-nav">
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../index.html">Overview</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../get_started/index.html">Getting started</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../tutorials/index.html">Tutorials</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="index.html" aria-current="page">How-to guides</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../api/index.html">API reference</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../developer/index.html">Development</a>
+      </li>
+    
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><a class="tv-nav-install" href="../install.html">Install dev</a></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">ThetaVerse dev</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-links bd-docs-nav" aria-label="Main">
+  <div class="bd-toc-item navbar-nav active">
+    <ul class="nav bd-sidenav">
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../index.html">Overview</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../get_started/index.html">Getting started</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../tutorials/index.html">Tutorials</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1 current active">
+          
+            <a class="reference internal" href="index.html" aria-current="page">How-to guides</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../api/index.html">API reference</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../developer/index.html">Development</a>
+          
+        </li>
+      
+    </ul>
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/docs/usage/visualization.md?plain=1" target="_blank"
+   class="btn btn-sm btn-source-file-button"
+   title="Show source"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-code"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/usage/visualization.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Visualization grammar</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#palettes-and-themes">Palettes and themes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-high-level-composition-plot">A high-level composition plot</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspect-a-complete-diversity-profile">Inspect a complete diversity profile</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspect-alpha-rarefaction-uncertainty">Inspect alpha-rarefaction uncertainty</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compare-beta-diversity-group-evidence">Compare beta-diversity group evidence</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compare-alpha-diversity-group-evidence">Compare alpha-diversity group evidence</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prevalence-and-abundance-together">Prevalence and abundance together</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-the-ordination-dimensionality">Choose the ordination dimensionality</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspect-beta-rarefaction-stability">Inspect beta-rarefaction stability</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explain-marker-taxon-and-pathway-scores">Explain marker, taxon and pathway scores</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explain-a-portable-classifier">Explain a portable classifier</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#show-ranked-group-markers">Show ranked group markers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspect-a-hurdle-differential-screen">Inspect a hurdle differential screen</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#screen-mag-quality-with-checkm-checkm2-evidence">Screen MAG quality with CheckM/CheckM2 evidence</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preserve-every-subject-in-a-longitudinal-view">Preserve every subject in a longitudinal view</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspect-every-longitudinal-model-effect">Inspect every longitudinal model effect</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cross-cohort-prediction-without-a-flattering-average">Cross-cohort prediction without a flattering average</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#themes-and-publication-output">Themes and publication output</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#serializable-plot-specifications">Serializable plot specifications</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plot-sections">Plot sections</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scientific-safeguards">Scientific safeguards</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="visualization-grammar">
+<h1>Visualization grammar<a class="headerlink" href="#visualization-grammar" title="Link to this heading">#</a></h1>
+<p>Figures are another view of the same object. A composition bar, a PCoA or an
+alpha-group test should replay from the slots the analysis namespaces already
+filled — not a
+second, disconnected plotting script.</p>
+<p>Analysis results are written to <code class="docutils literal notranslate"><span class="pre">obs</span></code>, <code class="docutils literal notranslate"><span class="pre">obsm</span></code>, <code class="docutils literal notranslate"><span class="pre">varm</span></code>, <code class="docutils literal notranslate"><span class="pre">obsp</span></code> and <code class="docutils literal notranslate"><span class="pre">uns</span></code>;
+plotting functions read those slots, apply a shared theme, and return a
+matplotlib <code class="docutils literal notranslate"><span class="pre">Axes</span></code>. The same plot can later be rendered by an interactive
+backend without changing the analysis code.</p>
+<section id="palettes-and-themes">
+<h2>Palettes and themes<a class="headerlink" href="#palettes-and-themes" title="Link to this heading">#</a></h2>
+<p>Publication figures keep colour-blind Okabe–Ito (eight hues plus hatch).
+For many-taxon stacked bars, pass a named palette or the notebook theme,
+using public scientific palettes:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">thetaverse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tv</span>
+
+<span class="k">assert</span> <span class="s2">"sc"</span> <span class="ow">in</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">list_palettes</span><span class="p">()</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">get_palette</span><span class="p">(</span><span class="s2">"sc"</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">12</span><span class="p">))</span> <span class="o">==</span> <span class="mi">12</span>
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">palette=&quot;sc&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">theme=&quot;notebook&quot;</span></code> on composition plots; <code class="docutils literal notranslate"><span class="pre">tv.pl.style(&quot;notebook&quot;)</span></code>
+writes matplotlib rcParams when the plot extra is installed. <code class="docutils literal notranslate"><span class="pre">tv.pl.palplot(&quot;sc&quot;)</span></code>
+previews a strip. <code class="docutils literal notranslate"><span class="pre">theme=&quot;nature&quot;</span></code> uses Paul Tol’s bright/muted family.
+<code class="docutils literal notranslate"><span class="pre">phylum_colors</span></code> maps common GTDB/NCBI phylum labels (including
+Firmicutes/Bacillota synonyms) and greys <code class="docutils literal notranslate"><span class="pre">Other</span></code> / <code class="docutils literal notranslate"><span class="pre">Unclassified</span></code>.</p>
+</section>
+<section id="a-high-level-composition-plot">
+<h2>A high-level composition plot<a class="headerlink" href="#a-high-level-composition-plot" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">thetaverse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tv</span>
+
+<span class="n">tdata</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">toy_taxonomy</span><span class="p">()</span>
+<span class="n">tdata</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">relative_abundance</span><span class="p">(</span><span class="n">tdata</span><span class="p">)</span>
+
+<span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">composition</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">group_key</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="s2">"relative"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">composition</span></code> (implemented by <code class="docutils literal notranslate"><span class="pre">plot_composition</span></code>) ranks features globally, pools the remainder as <code class="docutils literal notranslate"><span class="pre">Other</span></code>, and
+uses one mean bar per group when <code class="docutils literal notranslate"><span class="pre">group_key</span></code> is supplied (<code class="docutils literal notranslate"><span class="pre">layout=&quot;group&quot;</span></code>,
+the default). Use <code class="docutils literal notranslate"><span class="pre">layout=&quot;sample&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">tv.pl.sample_proportion</span></code> for
+per-sample stacked bars ordered by group, with separators
+between groups. Default grouped mean bars stay unchanged so publication
+hashes do not move. Use <code class="docutils literal notranslate"><span class="pre">tv.pl.abundance_bar</span></code> when the figure should
+not normalise to relative abundance.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">sample_proportion</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">group_key</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="s2">"relative"</span><span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">plot_composition</span><span class="p">(</span>
+    <span class="n">tdata</span><span class="p">,</span> <span class="n">group_key</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"sample"</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="s2">"sc"</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>For rank-level taxonomy summaries, use <code class="docutils literal notranslate"><span class="pre">taxa_barplot</span></code> to collapse features
+at an explicit rank before ranking and plotting. A rank column in <code class="docutils literal notranslate"><span class="pre">tdata.var</span></code>
+is preferred; lineage strings in <code class="docutils literal notranslate"><span class="pre">tdata.var[&quot;taxonomy&quot;]</span></code> (or another
+<code class="docutils literal notranslate"><span class="pre">taxonomy_key</span></code>) are parsed when the rank is absent:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">taxa_barplot</span><span class="p">(</span>
+    <span class="n">tdata</span><span class="p">,</span>
+    <span class="n">rank</span><span class="o">=</span><span class="s2">"phylum"</span><span class="p">,</span>
+    <span class="n">group_key</span><span class="o">=</span><span class="s2">"treatment"</span><span class="p">,</span>
+    <span class="n">top_n</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span>
+    <span class="n">layer</span><span class="o">=</span><span class="s2">"relative"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Grouped bars are means of the already collapsed taxon abundances. Missing
+lineages are shown as <code class="docutils literal notranslate"><span class="pre">Unclassified</span></code>, and the remainder is retained as
+<code class="docutils literal notranslate"><span class="pre">Other</span></code>; no taxonomy is inferred from feature names. Pass <code class="docutils literal notranslate"><span class="pre">layout=&quot;sample&quot;</span></code>
+to keep one bar per sample (ordered by <code class="docutils literal notranslate"><span class="pre">group_key</span></code>) or <code class="docutils literal notranslate"><span class="pre">palette=&quot;phylum&quot;</span></code>
+for GTDB/NCBI phylum colours. The same scientific collapse is used by the
+Plotly backend, so the saved spec can be replayed as a self-contained
+interactive figure without selecting a different Top-N set:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">figure</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">spec</span><span class="p">(</span>
+    <span class="s2">"taxa_barplot"</span><span class="p">,</span> <span class="n">rank</span><span class="o">=</span><span class="s2">"phylum"</span><span class="p">,</span> <span class="n">group_key</span><span class="o">=</span><span class="s2">"treatment"</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">12</span>
+<span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"plotly"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="inspect-a-complete-diversity-profile">
+<h2>Inspect a complete diversity profile<a class="headerlink" href="#inspect-a-complete-diversity-profile" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">diversity.core_metrics</span></code> keeps its generated keys in a manifest, so one overview
+section can render the exact alpha and beta results from the same rarefied
+analysis:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">core</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">diversity</span><span class="o">.</span><span class="n">core_metrics</span><span class="p">(</span>
+    <span class="n">tv</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">toy_taxonomy</span><span class="p">(),</span>
+    <span class="n">alpha_metrics</span><span class="o">=</span><span class="p">[</span><span class="s2">"observed"</span><span class="p">,</span> <span class="s2">"shannon"</span><span class="p">,</span> <span class="s2">"pielou"</span><span class="p">],</span>
+    <span class="n">beta_metrics</span><span class="o">=</span><span class="p">[</span><span class="s2">"braycurtis"</span><span class="p">,</span> <span class="s2">"jaccard"</span><span class="p">],</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">axes</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">core_metrics</span><span class="p">(</span><span class="n">core</span><span class="p">,</span> <span class="n">group_key</span><span class="o">=</span><span class="s2">"group"</span><span class="p">)</span>
+<span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">spec</span><span class="p">(</span><span class="s2">"core_metrics"</span><span class="p">,</span> <span class="n">group_key</span><span class="o">=</span><span class="s2">"group"</span><span class="p">)</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span><span class="s2">"core-metrics.plot.json"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The panel count and PCoA keys come from <code class="docutils literal notranslate"><span class="pre">core.uns[&quot;core_metrics&quot;]</span></code>; a
+rank-deficient distance is retained as a zero-padded, explicitly labelled
+ordination rather than silently omitted.</p>
+<p>For a rooted phylogeny, the named <code class="docutils literal notranslate"><span class="pre">core_metrics_phylogenetic</span></code> section consumes
+the corresponding tree-aware manifest and keeps the two UniFrac ordinations
+visibly separate:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">phylo</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">phylogeny</span><span class="o">.</span><span class="n">core_metrics_phylogenetic</span><span class="p">(</span>
+    <span class="n">tv</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">toy_taxonomy</span><span class="p">(</span><span class="n">n_features</span><span class="o">=</span><span class="mi">6</span><span class="p">),</span>
+    <span class="s2">"((d__Bacteria;p__P0;c__C0;o__O0;f__F0;g__G000:1,"</span>
+    <span class="s2">"d__Bacteria;p__P1;c__C1;o__O1;f__F1;g__G001:1):1,"</span>
+    <span class="s2">"d__Bacteria;p__P2;c__C2;o__O2;f__F2;g__G002:1);"</span><span class="p">,</span>
+    <span class="n">sampling_depth</span><span class="o">=</span><span class="s2">"min"</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">axes</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">core_metrics_phylogenetic</span><span class="p">(</span><span class="n">phylo</span><span class="p">,</span> <span class="n">group_key</span><span class="o">=</span><span class="s2">"group"</span><span class="p">)</span>
+<span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">spec</span><span class="p">(</span><span class="s2">"core_metrics_phylogenetic"</span><span class="p">,</span> <span class="n">group_key</span><span class="o">=</span><span class="s2">"group"</span><span class="p">)</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span>
+    <span class="s2">"core-metrics-phylogenetic.plot.json"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>The same PlotSpec can be replayed with <code class="docutils literal notranslate"><span class="pre">backend=&quot;plotly&quot;</span></code> when the interactive
+extra is installed. It consumes stored coordinates and never recomputes a
+tree or substitutes an ordinary distance.</p>
+</section>
+<section id="inspect-alpha-rarefaction-uncertainty">
+<h2>Inspect alpha-rarefaction uncertainty<a class="headerlink" href="#inspect-alpha-rarefaction-uncertainty" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">diversity.rarefaction_curve</span></code> stores both its summary and every repeated draw. Select
+one metric explicitly when several were computed, then draw each sample or a
+group mean with standard-deviation or empirical central intervals:</p>
+<!-- docs-test: skip (expects a raw-count tdata with group metadata) -->
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tv</span><span class="o">.</span><span class="n">diversity</span><span class="o">.</span><span class="n">rarefaction_curve</span><span class="p">(</span>
+    <span class="n">tdata</span><span class="p">,</span>
+    <span class="n">metric</span><span class="o">=</span><span class="p">[</span><span class="s2">"observed"</span><span class="p">,</span> <span class="s2">"shannon"</span><span class="p">],</span>
+    <span class="n">n_depths</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">n_iter</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">rarefaction</span><span class="p">(</span>
+    <span class="n">tdata</span><span class="p">,</span>
+    <span class="n">metric</span><span class="o">=</span><span class="s2">"observed"</span><span class="p">,</span>
+    <span class="n">group_key</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span>
+    <span class="n">summary</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span>
+    <span class="n">error</span><span class="o">=</span><span class="s2">"confidence"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">figure</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">spec</span><span class="p">(</span>
+    <span class="s2">"rarefaction"</span><span class="p">,</span>
+    <span class="n">metric</span><span class="o">=</span><span class="s2">"observed"</span><span class="p">,</span>
+    <span class="n">group_key</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span>
+    <span class="n">summary</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span>
+    <span class="n">error</span><span class="o">=</span><span class="s2">"confidence"</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"plotly"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The default analysis is without replacement. Curves end when a sample no
+longer reaches the requested depth, and grouped bands summarize the samples
+still eligible at each point. Both renderers read the same stored values; the
+figure never substitutes a multinomial approximation or silently rounds a
+relative-abundance table.</p>
+</section>
+<section id="compare-beta-diversity-group-evidence">
+<h2>Compare beta-diversity group evidence<a class="headerlink" href="#compare-beta-diversity-group-evidence" title="Link to this heading">#</a></h2>
+<p>After <code class="docutils literal notranslate"><span class="pre">diversity.beta_group_significance</span></code>, render the global and pairwise evidence as
+an effect-stem section. Horizontal position preserves effect direction, line
+style and marker shape distinguish corrected significance, and q-values remain
+printed beside every comparison:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tv</span><span class="o">.</span><span class="n">diversity</span><span class="o">.</span><span class="n">beta_diversity</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="s2">"braycurtis"</span><span class="p">)</span>
+<span class="n">tv</span><span class="o">.</span><span class="n">diversity</span><span class="o">.</span><span class="n">beta_group_significance</span><span class="p">(</span>
+    <span class="n">tdata</span><span class="p">,</span> <span class="n">group_key</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span> <span class="n">distance_key</span><span class="o">=</span><span class="s2">"braycurtis"</span><span class="p">,</span> <span class="n">permutations</span><span class="o">=</span><span class="mi">999</span>
+<span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">beta_group_significance</span><span class="p">(</span><span class="n">tdata</span><span class="p">)</span>
+<span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">spec</span><span class="p">(</span><span class="s2">"beta_group_significance"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span>
+    <span class="s2">"beta-group-significance.plot.json"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>When a PERMANOVA interaction was tested, the saved result’s <code class="docutils literal notranslate"><span class="pre">tested_term</span></code> is
+included in the title and the same <code class="docutils literal notranslate"><span class="pre">PlotSpec</span></code> can be replayed from a persisted
+ThetaData object.</p>
+</section>
+<section id="compare-alpha-diversity-group-evidence">
+<h2>Compare alpha-diversity group evidence<a class="headerlink" href="#compare-alpha-diversity-group-evidence" title="Link to this heading">#</a></h2>
+<p>The alpha-group section exposes the global Kruskal-Wallis/ANOVA result and the
+corresponding pairwise tests from <code class="docutils literal notranslate"><span class="pre">diversity.alpha_group_significance</span></code>. Global
+eta-squared and pairwise rank-biserial (or mean-difference) effects are kept
+explicit in the row labels when their scales differ:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tv</span><span class="o">.</span><span class="n">diversity</span><span class="o">.</span><span class="n">alpha_group_significance</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">group_key</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="s2">"shannon"</span><span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">alpha_group_significance</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="s2">"qvalue"</span><span class="p">)</span>
+<span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">spec</span><span class="p">(</span><span class="s2">"alpha_group_significance"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span>
+    <span class="s2">"alpha-group-significance.plot.json"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>As with the beta section, marker shape, line style, fill and printed q-values
+remain available when the figure is printed without colour.</p>
+</section>
+<section id="prevalence-and-abundance-together">
+<h2>Prevalence and abundance together<a class="headerlink" href="#prevalence-and-abundance-together" title="Link to this heading">#</a></h2>
+<p>The dot plot exposes two quantities at once: dot size is the fraction of
+samples in a group where a feature is detected, while colour is the mean
+abundance.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">dotplot</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">group_key</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="s2">"relative"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This is often a better first view than a long table of means because rare,
+high-abundance features and common, low-abundance features are distinguishable.</p>
+</section>
+<section id="choose-the-ordination-dimensionality">
+<h2>Choose the ordination dimensionality<a class="headerlink" href="#choose-the-ordination-dimensionality" title="Link to this heading">#</a></h2>
+<p>After <code class="docutils literal notranslate"><span class="pre">tv.ordination.pca</span></code> (or <code class="docutils literal notranslate"><span class="pre">tv.ordination.pcoa</span></code>), inspect the stored variance series before
+deciding how many axes to carry into a downstream model or figure:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tv</span><span class="o">.</span><span class="n">ordination</span><span class="o">.</span><span class="n">pca</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">n_components</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">pca_variance_ratio</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">n_pcs</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Bars show each component’s contribution and the diamond line shows cumulative
+variance. The values come directly from <code class="docutils literal notranslate"><span class="pre">uns[&quot;pca_variance&quot;]</span></code> (or the matching
+ordination key), so the plot cannot silently recompute a different embedding.</p>
+<p>To explain what a component means biologically, rank its feature loadings from
+the aligned <code class="docutils literal notranslate"><span class="pre">varm</span></code> result produced by the same PCA run:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">pca_loadings</span><span class="p">(</span>
+    <span class="n">tdata</span><span class="p">,</span>
+    <span class="n">component</span><span class="o">=</span><span class="s2">"PC1"</span><span class="p">,</span>
+    <span class="n">n_top</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+    <span class="n">label_key</span><span class="o">=</span><span class="s2">"species"</span><span class="p">,</span>  <span class="c1"># optional column in tdata.var</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Bars are selected by absolute loading but retain their sign and a zero line.
+Features excluded by <code class="docutils literal notranslate"><span class="pre">use_highly_variable=True</span></code> remain missing in <code class="docutils literal notranslate"><span class="pre">varm</span></code> and
+are omitted explicitly; no hidden imputation or second PCA is performed. The
+section is also available as <code class="docutils literal notranslate"><span class="pre">tv.pl.spec(&quot;pca_loadings&quot;,</span> <span class="pre">...)</span></code> and through the
+Plotly backend.</p>
+<p>For a categorical sample annotation, the ordination section can also expose
+group spread and centroids without changing the stored coordinates:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">ordination</span><span class="p">(</span>
+    <span class="n">tdata</span><span class="p">,</span>
+    <span class="n">key</span><span class="o">=</span><span class="s2">"pcoa"</span><span class="p">,</span>
+    <span class="n">color</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span>
+    <span class="n">ellipse</span><span class="o">=</span><span class="s2">"confidence"</span><span class="p">,</span>
+    <span class="n">ellipse_level</span><span class="o">=</span><span class="mf">0.95</span><span class="p">,</span>
+    <span class="n">show_centroids</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">&quot;sd&quot;</span></code> draws one bivariate standard-deviation ellipse; <code class="docutils literal notranslate"><span class="pre">&quot;confidence&quot;</span></code> is a
+normal-theory visual guide at the requested level, not a permutation test or a
+claim that groups are normally distributed. At least three finite,
+non-collinear samples are required per group for an ellipse. Numeric colour
+columns and missing group labels are rejected when an overlay is requested.
+The same options are preserved by a JSON <code class="docutils literal notranslate"><span class="pre">PlotSpec</span></code> and the optional Plotly
+backend.</p>
+<p>Pass three distinct components for an Emperor-style 3D view. Matplotlib emits
+a static 3D projection, while Plotly produces a rotatable figure from the same
+specification:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">view</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">spec</span><span class="p">(</span>
+    <span class="s2">"ordination"</span><span class="p">,</span>
+    <span class="n">key</span><span class="o">=</span><span class="s2">"pcoa"</span><span class="p">,</span>
+    <span class="n">components</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+    <span class="n">color</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span>
+    <span class="n">ellipse</span><span class="o">=</span><span class="s2">"confidence"</span><span class="p">,</span>
+    <span class="n">show_centroids</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">figure</span> <span class="o">=</span> <span class="n">view</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"plotly"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>In three dimensions the group envelopes are covariance ellipsoids and require
+at least four finite, non-coplanar samples per group. Their confidence radius
+is a normal-theory geometric guide; apparent 3D separation still does not
+replace PERMANOVA or PERMDISP.</p>
+<p>To connect the same PCoA geometry back to the measured taxa or features, first
+derive feature scores from the exact relative-frequency table used to compute
+the distance matrix:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">relative</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">relative_abundance</span><span class="p">(</span><span class="n">tv</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">toy_taxonomy</span><span class="p">())</span>
+<span class="n">tv</span><span class="o">.</span><span class="n">diversity</span><span class="o">.</span><span class="n">beta_diversity</span><span class="p">(</span><span class="n">relative</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="s2">"braycurtis"</span><span class="p">)</span>
+<span class="n">tv</span><span class="o">.</span><span class="n">ordination</span><span class="o">.</span><span class="n">pcoa</span><span class="p">(</span><span class="n">relative</span><span class="p">,</span> <span class="n">distance_key</span><span class="o">=</span><span class="s2">"braycurtis"</span><span class="p">,</span> <span class="n">n_components</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">tv</span><span class="o">.</span><span class="n">ordination</span><span class="o">.</span><span class="n">pcoa_biplot</span><span class="p">(</span><span class="n">relative</span><span class="p">)</span>
+
+<span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">ordination_biplot</span><span class="p">(</span>
+    <span class="n">relative</span><span class="p">,</span>
+    <span class="n">color</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span>
+    <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">label_key</span><span class="o">=</span><span class="s2">"genus"</span><span class="p">,</span>  <span class="c1"># optional column in relative.var</span>
+<span class="p">)</span>
+<span class="n">figure</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">spec</span><span class="p">(</span>
+    <span class="s2">"ordination_biplot"</span><span class="p">,</span>
+    <span class="n">components</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+    <span class="n">color</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span>
+    <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="n">relative</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"plotly"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">ordination.pcoa_biplot</span></code> fails closed on counts, reordered samples, missing PCoA
+eigenvalues or non-closed compositions; it never performs hidden
+normalization. The feature vectors are stored in aligned
+<code class="docutils literal notranslate"><span class="pre">varm[&quot;pcoa_biplot&quot;]</span></code>, and both rendering backends choose the same strongest
+projected vectors from that evidence. Arrow direction and length describe the
+projection only: they are not a differential-abundance, significance or
+causal result.</p>
+</section>
+<section id="inspect-beta-rarefaction-stability">
+<h2>Inspect beta-rarefaction stability<a class="headerlink" href="#inspect-beta-rarefaction-stability" title="Link to this heading">#</a></h2>
+<p>After <a class="reference internal" href="../api/reference/diversity/thetaverse.diversity.beta_rarefaction.html#thetaverse.diversity.beta_rarefaction" title="thetaverse.diversity.beta_rarefaction"><code class="xref py py-func docutils literal notranslate"><span class="pre">beta_rarefaction()</span></code></a>, show sampling sensitivity as a
+single replayable three-panel section:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">view</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">spec</span><span class="p">(</span>
+    <span class="s2">"beta_rarefaction"</span><span class="p">,</span>
+    <span class="n">color</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span>
+    <span class="n">error</span><span class="o">=</span><span class="s2">"confidence"</span><span class="p">,</span>
+    <span class="n">max_clusters</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">axes</span> <span class="o">=</span> <span class="n">view</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="n">tdata</span><span class="p">)</span>
+<span class="n">interactive</span> <span class="o">=</span> <span class="n">view</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"plotly"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The left panel uses aligned mean PCoA coordinates and component-wise repeated-
+trial uncertainty; the centre panel contains all pairwise trial distance
+correlations; the right panel reports support for the first trial’s internal
+UPGMA clades or NJ splits. Grey/blank correlation cells mean the statistic was
+undefined for constant distances. The plot reads stored evidence only and
+does not rerun rarefaction, PCoA or clustering.</p>
+</section>
+<section id="explain-marker-taxon-and-pathway-scores">
+<h2>Explain marker, taxon and pathway scores<a class="headerlink" href="#explain-marker-taxon-and-pathway-scores" title="Link to this heading">#</a></h2>
+<p>After <code class="docutils literal notranslate"><span class="pre">tv.ml.score_features</span></code>, the feature-set score section keeps the score
+formula visible while showing the distribution for every sample. Explicit
+control sets are rendered as target-minus-control scores around a zero line;
+group colours, marker shapes and hatches are redundant encodings, so the
+comparison remains readable when printed without colour:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tv</span><span class="o">.</span><span class="n">ml</span><span class="o">.</span><span class="n">score_features</span><span class="p">(</span>
+    <span class="n">tdata</span><span class="p">,</span>
+    <span class="p">{</span><span class="s2">"butyrate_pathway"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"PWY-5022"</span><span class="p">,</span> <span class="s2">"PWY-5676"</span><span class="p">]},</span>
+    <span class="n">control_sets</span><span class="o">=</span><span class="p">{</span><span class="s2">"butyrate_pathway"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"PWY-5484"</span><span class="p">]},</span>
+    <span class="n">layer</span><span class="o">=</span><span class="s2">"relative"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">feature_scores</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">group_key</span><span class="o">=</span><span class="s2">"group"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">feature_scores</span></code> reads the sample-indexed <code class="docutils literal notranslate"><span class="pre">uns[&quot;feature_scores&quot;]</span></code> table and
+rejects misaligned or non-finite results rather than silently reordering them.
+Use <code class="docutils literal notranslate"><span class="pre">tv.pl.spec(&quot;feature_scores&quot;,</span> <span class="pre">group_key=&quot;group&quot;)</span></code> to save and replay the
+same rendering contract in a report.</p>
+</section>
+<section id="explain-a-portable-classifier">
+<h2>Explain a portable classifier<a class="headerlink" href="#explain-a-portable-classifier" title="Link to this heading">#</a></h2>
+<p>Portable Logistic models retain their selected features and signed coefficients;
+linear SVM models retain pairwise coefficients, while RBF, polynomial and
+sigmoid SVM models retain support-vector state (and therefore have no coefficient
+plot). RandomForest and
+GradientBoosting models retain validated tree arrays and
+feature importances in the
+JSON-safe <code class="docutils literal notranslate"><span class="pre">uns[&quot;classifier_model&quot;]</span></code> artifact. Plot the strongest model effects
+without loading estimator code:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tv</span><span class="o">.</span><span class="n">ml</span><span class="o">.</span><span class="n">fit_classifier</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">group_key</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">classifier_coefficients</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The section verifies the artifact hash before rendering. Positive/negative contributions are encoded by sign and hatch as well as colour.
+For multiclass Logistic models, pass <code class="docutils literal notranslate"><span class="pre">class_name</span></code> to inspect one class explicitly.
+RandomForest and GradientBoosting bars show non-negative mean-decrease-in-
+impurity importances; linear SVM bars show mean absolute pairwise
+coefficients.</p>
+<p>For nonlinear models, use the model-agnostic permutation section. It reruns
+the same portable prediction for each feature shuffle and reports the mean
+decrease in accuracy (or balanced accuracy) with repeat standard deviations:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tv</span><span class="o">.</span><span class="n">ml</span><span class="o">.</span><span class="n">classifier_permutation_importance</span><span class="p">(</span>
+    <span class="n">tdata</span><span class="p">,</span>
+    <span class="n">group_key</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span>
+    <span class="n">scoring</span><span class="o">=</span><span class="s2">"balanced_accuracy"</span><span class="p">,</span>
+    <span class="n">n_repeats</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">classifier_permutation_importance</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span>
+<span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">spec</span><span class="p">(</span><span class="s2">"classifier_permutation_importance"</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span>
+    <span class="s2">"classifier-permutation.plot.json"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Positive bars mean that shuffling harmed the observed score; negative bars
+are retained as an honest indication that a shuffle improved this finite
+sample. The computation never mutates the source assay and works for RBF,
+polynomial and sigmoid SVM, linear SVM, Logistic and tree artifacts.</p>
+<p>After storing labelled predictions, inspect probability calibration with a
+reliability diagram. Equal-width bins show mean predicted probability against
+the observed class frequency, with bin counts annotated for audit:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tv</span><span class="o">.</span><span class="n">ml</span><span class="o">.</span><span class="n">predict_classifier</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">group_key</span><span class="o">=</span><span class="s2">"group"</span><span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">classifier_calibration</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">n_bins</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For multiclass predictions, pass <code class="docutils literal notranslate"><span class="pre">class_name=&quot;target&quot;</span></code> to focus on one
+one-vs-rest curve. A dashed raw curve is drawn when the model artifact contains
+Platt or temperature calibration. This diagnostic does not replace held-out
+performance evaluation or clinical validation.</p>
+</section>
+<section id="show-ranked-group-markers">
+<h2>Show ranked group markers<a class="headerlink" href="#show-ranked-group-markers" title="Link to this heading">#</a></h2>
+<p>After <code class="docutils literal notranslate"><span class="pre">tv.ml.rank_features_groups</span></code>, the ranking section draws the strongest
+per-group scores and prints each feature’s FDR. Use <code class="docutils literal notranslate"><span class="pre">group</span></code> to focus on one
+contrast; omitting it keeps all groups visible with redundant labels, colour
+and hatch encodings:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tv</span><span class="o">.</span><span class="n">ml</span><span class="o">.</span><span class="n">rank_features_groups</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">group_key</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span> <span class="n">n_top_features</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">ranked_features</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">group</span><span class="o">=</span><span class="s2">"group_0"</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Feature heatmaps and enrichment dot plots use the same contract for functional
+profiles (KEGG/COG/ARG/CAZyme) and differential results:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">heatmap</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">group_key</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">layer</span><span class="o">=</span><span class="s2">"relative"</span><span class="p">)</span>
+<span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">enrichment_dotplot</span><span class="p">(</span><span class="n">enrichment_table</span><span class="p">,</span> <span class="n">term</span><span class="o">=</span><span class="s2">"pathway"</span><span class="p">,</span> <span class="n">effect</span><span class="o">=</span><span class="s2">"effect"</span><span class="p">,</span> <span class="n">pvalue</span><span class="o">=</span><span class="s2">"qvalue"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="inspect-a-hurdle-differential-screen">
+<h2>Inspect a hurdle differential screen<a class="headerlink" href="#inspect-a-hurdle-differential-screen" title="Link to this heading">#</a></h2>
+<p>The two-part count model keeps detection and positive abundance as separate
+pieces of evidence. Render both coefficients together after a hurdle fit; the
+figure title reports how many successful rows are shown and how many failed or
+incomplete fits were omitted from the plotted evidence:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tv</span><span class="o">.</span><span class="n">differential</span><span class="o">.</span><span class="n">differential_abundance</span><span class="p">(</span>
+    <span class="n">tdata</span><span class="p">,</span>
+    <span class="n">group_key</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span>
+    <span class="n">method</span><span class="o">=</span><span class="s2">"hurdle_glm"</span><span class="p">,</span>
+    <span class="n">layer</span><span class="o">=</span><span class="s2">"counts"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">axes</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">hurdle_components</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Filled circles mark features below the requested FDR threshold and <code class="docutils literal notranslate"><span class="pre">X</span></code> markers
+mark the remaining successful fits. Orange/blue indicate the sign of each
+component effect, while the full result table in <code class="docutils literal notranslate"><span class="pre">uns[&quot;differential_abundance&quot;]</span></code>
+retains every <code class="docutils literal notranslate"><span class="pre">fit_status</span></code> for audit and export.
+The same rendering can be saved and replayed as
+<code class="docutils literal notranslate"><span class="pre">tv.pl.spec(&quot;hurdle_components&quot;,</span> <span class="pre">top_n=12)</span></code>.</p>
+<p>For a profile created by <code class="xref py py-func docutils literal notranslate"><span class="pre">functional_profile()</span></code>, the
+dedicated pathway section keeps the functional meaning visible instead of
+presenting categories as anonymous features:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">pathways</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">enzyme</span><span class="o">.</span><span class="n">functional_profile</span><span class="p">(</span><span class="n">ko_counts</span><span class="p">,</span> <span class="n">ko_to_pathway</span><span class="p">,</span> <span class="n">inplace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">functional_profile</span><span class="p">(</span><span class="n">pathways</span><span class="p">,</span> <span class="n">group_key</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The heatmap uses group means when <code class="docutils literal notranslate"><span class="pre">group_key</span></code> is supplied, stable first-seen
+group ordering, optional per-sample normalization, and <code class="docutils literal notranslate"><span class="pre">(n=...)</span></code> labels from
+<code class="docutils literal notranslate"><span class="pre">var[&quot;n_source_features&quot;]</span></code>. Use <code class="docutils literal notranslate"><span class="pre">tv.pl.spec(&quot;functional_profile&quot;,</span> <span class="pre">...)</span></code> to
+save the same rendering contract for a report or later backend.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">pl</span></code> sections also include individual-sample abundance bars, distance
+heatmaps and cross-assay association matrices. Long-form enrichment and
+association inputs are checked for required finite numeric columns before
+rendering.</p>
+</section>
+<section id="screen-mag-quality-with-checkm-checkm2-evidence">
+<span id="screen-mag-quality-with-checkmcheckm2-evidence"></span><h2>Screen MAG quality with CheckM/CheckM2 evidence<a class="headerlink" href="#screen-mag-quality-with-checkm-checkm2-evidence" title="Link to this heading">#</a></h2>
+<p>Use the normalized MAG-quality reader to make completeness and contamination
+auditable in one panel. Every genome remains on the chart, including low-
+quality bins; marker shape and colour redundantly encode the screen tier.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">quality</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">mag</span><span class="o">.</span><span class="n">read_mag_quality</span><span class="p">(</span><span class="s2">"checkm2/quality_report.tsv"</span><span class="p">)</span>
+<span class="n">screen</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">mag</span><span class="o">.</span><span class="n">summarize_mag_quality</span><span class="p">(</span><span class="n">quality</span><span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">mag_quality</span><span class="p">(</span><span class="n">quality</span><span class="p">,</span> <span class="n">label_top</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For a worked example, see the
+<a class="reference external" href="https://github.com/chklovski/CheckM2">CheckM2 upstream repository</a>.</p>
+<p>The default high screen is ≥90% completeness and ≤5% contamination; the
+medium screen is ≥50% and ≤10%. These are configurable marker thresholds, not
+a full MIMAG-quality certification. Completeness/contamination alone cannot
+establish rRNA/tRNA, strain-heterogeneity or other required evidence. The
+serializable equivalent is <code class="docutils literal notranslate"><span class="pre">tv.pl.spec(&quot;mag_quality&quot;,</span> <span class="pre">label_top=5)</span></code>.</p>
+<p>When those marker columns are available, use the dedicated MIMAG evidence
+section:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">evidence</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">mag</span><span class="o">.</span><span class="n">summarize_mimag_quality</span><span class="p">(</span>
+    <span class="n">quality</span><span class="p">,</span>
+    <span class="n">rrna_5s_col</span><span class="o">=</span><span class="s2">"rrna_5s"</span><span class="p">,</span>
+    <span class="n">rrna_16s_col</span><span class="o">=</span><span class="s2">"rrna_16s"</span><span class="p">,</span>
+    <span class="n">rrna_23s_col</span><span class="o">=</span><span class="s2">"rrna_23s"</span><span class="p">,</span>
+    <span class="n">trna_count_col</span><span class="o">=</span><span class="s2">"trna_count"</span><span class="p">,</span>
+    <span class="n">strain_heterogeneity_col</span><span class="o">=</span><span class="s2">"strain_heterogeneity"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">mimag_quality</span><span class="p">(</span><span class="n">evidence</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The plot uses the explicit <code class="docutils literal notranslate"><span class="pre">high-quality-evidence</span></code>, <code class="docutils literal notranslate"><span class="pre">medium-screen</span></code> and
+<code class="docutils literal notranslate"><span class="pre">low-screen</span></code> tiers. Missing marker values stay visible as
+<code class="docutils literal notranslate"><span class="pre">insufficient_evidence</span></code>; the title and annotation deliberately avoid calling
+the output a MIMAG certification.</p>
+</section>
+<section id="preserve-every-subject-in-a-longitudinal-view">
+<h2>Preserve every subject in a longitudinal view<a class="headerlink" href="#preserve-every-subject-in-a-longitudinal-view" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">longitudinal_volatility</span><span class="p">(</span>
+    <span class="n">tdata</span><span class="p">,</span>
+    <span class="n">subject</span><span class="o">=</span><span class="s2">"participant_id"</span><span class="p">,</span>
+    <span class="n">time</span><span class="o">=</span><span class="s2">"day"</span><span class="p">,</span>
+    <span class="n">metric</span><span class="o">=</span><span class="s2">"shannon"</span><span class="p">,</span>
+    <span class="n">group</span><span class="o">=</span><span class="s2">"treatment"</span><span class="p">,</span>
+    <span class="n">aggregate</span><span class="o">=</span><span class="s2">"mean"</span><span class="p">,</span>
+    <span class="n">uncertainty</span><span class="o">=</span><span class="s2">"sem"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<!-- docs-test: skip (expects longitudinal tdata in the caller's session) -->
+<p>Thin spaghetti lines retain the individual trajectories; stronger group lines
+use marker and line-style identity in addition to colour. <code class="docutils literal notranslate"><span class="pre">uncertainty=&quot;iqr&quot;</span></code>
+provides a robust median-compatible band, while <code class="docutils literal notranslate"><span class="pre">None</span></code> disables it. A state
+with only one observation has no SEM band instead of a fabricated zero-width
+interval. The serialisable form is
+<code class="docutils literal notranslate"><span class="pre">tv.pl.spec(&quot;longitudinal_volatility&quot;,</span> <span class="pre">subject=...,</span> <span class="pre">time=...,</span> <span class="pre">metric=...)</span></code>.</p>
+</section>
+<section id="inspect-every-longitudinal-model-effect">
+<h2>Inspect every longitudinal model effect<a class="headerlink" href="#inspect-every-longitudinal-model-effect" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">longitudinal</span><span class="o">.</span><span class="n">linear_mixed_effects</span><span class="p">(</span>
+    <span class="n">tdata</span><span class="p">,</span>
+    <span class="n">subject</span><span class="o">=</span><span class="s2">"participant_id"</span><span class="p">,</span>
+    <span class="n">time</span><span class="o">=</span><span class="s2">"day"</span><span class="p">,</span>
+    <span class="n">metric</span><span class="o">=</span><span class="s2">"shannon"</span><span class="p">,</span>
+    <span class="n">covariates</span><span class="o">=</span><span class="p">(</span><span class="s2">"treatment"</span><span class="p">,),</span>
+<span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">longitudinal_effects</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+</pre></div>
+</div>
+<!-- docs-test: skip (expects a fitted longitudinal model) -->
+<p>The forest plot keeps every non-intercept term by default, shows its confidence
+interval against zero and pairs colour/fill with circle/diamond marker identity
+for the declared significance threshold. It also accepts the persisted
+ThetaData/AnnData result directly. Use
+<code class="docutils literal notranslate"><span class="pre">tv.pl.spec(&quot;longitudinal_effects&quot;,</span> <span class="pre">include_intercept=True)</span></code> for a serialisable
+rendering request.</p>
+<p>The same forest renderer accepts the auditable result from
+<code class="docutils literal notranslate"><span class="pre">tv.longitudinal.generalized_mixed_effects</span></code> (binomial detection or Poisson count
+screening), including its fixed-effect intervals and convergence-aware title:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">model</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">longitudinal</span><span class="o">.</span><span class="n">generalized_mixed_effects</span><span class="p">(</span>
+    <span class="n">tdata</span><span class="p">,</span>
+    <span class="n">subject</span><span class="o">=</span><span class="s2">"participant_id"</span><span class="p">,</span>
+    <span class="n">time</span><span class="o">=</span><span class="s2">"day"</span><span class="p">,</span>
+    <span class="n">metric</span><span class="o">=</span><span class="s2">"detected"</span><span class="p">,</span>
+    <span class="n">family</span><span class="o">=</span><span class="s2">"binomial"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">longitudinal_effects</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The generalized model’s fitted values and random-intercept scales remain in
+<code class="docutils literal notranslate"><span class="pre">model.observations</span></code> and <code class="docutils literal notranslate"><span class="pre">model.variance_components</span></code> for custom diagnostic
+figures; do not treat a non-converged fit as interpretable evidence.</p>
+<p>It also accepts <code class="docutils literal notranslate"><span class="pre">tv.longitudinal.time_varying_exposure_effects</span></code>; the resulting
+<code class="docutils literal notranslate"><span class="pre">exposure_within</span></code> and <code class="docutils literal notranslate"><span class="pre">exposure_between</span></code> terms are labelled directly in the
+forest plot, while the observation table remains available for trajectory or
+residual diagnostics.</p>
+<p>The same forest section accepts <code class="docutils literal notranslate"><span class="pre">tv.longitudinal.nonlinear_mixed_effects</span></code>, labelling the
+selected trajectory-family parameters (<code class="docutils literal notranslate"><span class="pre">baseline</span></code>, <code class="docutils literal notranslate"><span class="pre">amplitude</span></code>, <code class="docutils literal notranslate"><span class="pre">rate</span></code>, or
+their sigmoidal equivalents) with their local confidence intervals:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">trajectory</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">longitudinal</span><span class="o">.</span><span class="n">nonlinear_mixed_effects</span><span class="p">(</span>
+    <span class="n">tdata</span><span class="p">,</span> <span class="n">subject</span><span class="o">=</span><span class="s2">"participant_id"</span><span class="p">,</span> <span class="n">time</span><span class="o">=</span><span class="s2">"day"</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="s2">"shannon"</span><span class="p">,</span>
+    <span class="n">family</span><span class="o">=</span><span class="s2">"logistic"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">longitudinal_effects</span><span class="p">(</span><span class="n">trajectory</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For a feature-wise screen, the same forest section accepts the returned
+<code class="docutils literal notranslate"><span class="pre">GeneralizedMixedEffectsScreenResult</span></code>; pass <code class="docutils literal notranslate"><span class="pre">max_terms</span></code> or filter its
+<code class="docutils literal notranslate"><span class="pre">(feature,</span> <span class="pre">term)</span></code> coefficient table first when rendering a large assay. The
+screen’s <code class="docutils literal notranslate"><span class="pre">feature_summary</span></code> is the authoritative place to inspect failed and
+non-converged features.</p>
+</section>
+<section id="cross-cohort-prediction-without-a-flattering-average">
+<h2>Cross-cohort prediction without a flattering average<a class="headerlink" href="#cross-cohort-prediction-without-a-flattering-average" title="Link to this heading">#</a></h2>
+<p>Plot the result returned by <code class="docutils literal notranslate"><span class="pre">cross_cohort_classify</span></code> directly:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">ml</span><span class="o">.</span><span class="n">cross_cohort_classify</span><span class="p">(</span>
+    <span class="n">tdata</span><span class="p">,</span>
+    <span class="n">group_key</span><span class="o">=</span><span class="s2">"disease"</span><span class="p">,</span>
+    <span class="n">cohort_key</span><span class="o">=</span><span class="s2">"study"</span><span class="p">,</span>
+    <span class="n">positive_class</span><span class="o">=</span><span class="s2">"CRC"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">cross_cohort_performance</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="mf">0.70</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The lollipop chart retains every held-out cohort and separately marks chance,
+the target, macro mean and weakest fold. A circle denotes a cohort at or above
+the target; an <code class="docutils literal notranslate"><span class="pre">X</span></code> denotes one below it, so colour is not the only status cue.
+The function also accepts <code class="docutils literal notranslate"><span class="pre">result[&quot;folds&quot;]</span></code> and is serialisable as
+<code class="docutils literal notranslate"><span class="pre">tv.pl.spec(&quot;cross_cohort_performance&quot;,</span> <span class="pre">target=0.70)</span></code>.
+The same visualizer accepts a <code class="docutils literal notranslate"><span class="pre">predefined_split_classify</span></code> result directly and
+renders the declared train-to-test label, held-out score, baseline, target and
+test-sample count without inventing cohort folds.</p>
+</section>
+<section id="themes-and-publication-output">
+<h2>Themes and publication output<a class="headerlink" href="#themes-and-publication-output" title="Link to this heading">#</a></h2>
+<p>Themes are process-wide only when explicitly selected; a context manager keeps
+notebooks reproducible:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">theme_context</span><span class="p">(</span><span class="s2">"publication"</span><span class="p">):</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">ordination</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span> <span class="n">save</span><span class="o">=</span><span class="s2">"figures/pcoa.svg"</span><span class="p">)</span>
+    <span class="c1"># After ordination.umap(...), the plotting shortcut targets obsm["umap"].</span>
+    <span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">umap</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span> <span class="n">save</span><span class="o">=</span><span class="s2">"figures/umap.svg"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Available built-ins are <code class="docutils literal notranslate"><span class="pre">publication</span></code>, <code class="docutils literal notranslate"><span class="pre">presentation</span></code> and <code class="docutils literal notranslate"><span class="pre">colorblind</span></code>.
+<code class="docutils literal notranslate"><span class="pre">tv.pl.save_figure</span></code> validates common publication formats (<code class="docutils literal notranslate"><span class="pre">png</span></code>, <code class="docutils literal notranslate"><span class="pre">pdf</span></code>, <code class="docutils literal notranslate"><span class="pre">svg</span></code>)
+and applies tight bounding boxes.</p>
+<p>Categorical ordinations use both colour and marker shape, rarefaction groups
+use colour and line style, and stacked composition/abundance bars use colour
+and hatch patterns. Continuous heatmaps and dot plots retain labelled colour
+bars and can be exported with their complete underlying table. These
+choices follow WCAG’s rule that colour must not be the sole carrier of
+information; they do not turn a matplotlib figure into a WCAG-certified web
+page.</p>
+</section>
+<section id="serializable-plot-specifications">
+<h2>Serializable plot specifications<a class="headerlink" href="#serializable-plot-specifications" title="Link to this heading">#</a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">PlotSpec</span></code> records the plot kind and parameters independently of the
+matplotlib object. Save it beside a report or configuration file and render it
+again later:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plot</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">spec</span><span class="p">(</span><span class="s2">"ordination"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="s2">"pcoa"</span><span class="p">)</span>
+<span class="n">plot</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span><span class="s2">"figures/pcoa.plot.json"</span><span class="p">)</span>
+<span class="n">plot</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="n">tdata</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Specs are deliberately small and JSON-compatible, so the same definition can
+be replayed by a notebook, report or command-line job. The optional Plotly
+backend is available for the core ecology, functional-profile, classifier and evidence sections listed in
+<code class="docutils literal notranslate"><span class="pre">tv.pl.interactive.SUPPORTED_KINDS</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">interactive</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">spec</span><span class="p">(</span><span class="s2">"ordination"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"group"</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="s2">"pcoa"</span><span class="p">)</span>
+<span class="n">figure</span> <span class="o">=</span> <span class="n">interactive</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="s2">"plotly"</span><span class="p">)</span>
+<span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">interactive</span><span class="o">.</span><span class="n">write_figure</span><span class="p">(</span><span class="n">figure</span><span class="p">,</span> <span class="s2">"figures/pcoa.html"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>HTML output is self-contained (Plotly.js is embedded), so it can be opened
+offline or attached to a review bundle. JSON output is useful when a web
+application owns the final layout; PNG/PDF/SVG/WebP export uses the optional
+Kaleido dependency. Unsupported sections fail explicitly instead of silently
+falling back to a different figure, while all scientific selections (result
+keys, grouping columns, metrics and thresholds) remain the same as in the
+matplotlib spec. Taxonomic composition is part
+of this backend-neutral set rather than a matplotlib-only special case.</p>
+</section>
+<section id="plot-sections">
+<h2>Plot sections<a class="headerlink" href="#plot-sections" title="Link to this heading">#</a></h2>
+<p>The public plotting surface is organised by scientific task:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Section</p></th>
+<th class="head"><p>Examples</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pl.ecology</span></code></p></td>
+<td><p>composition, diversity, ordination, prevalence</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pl.functional</span></code></p></td>
+<td><p>ARG/CAZyme bubbles, enrichment, pathway profiles and pathway heatmaps</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pl.genome</span></code></p></td>
+<td><p>taxonomy trees, ANI/quality, circular genomes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pl.multimodal</span></code></p></td>
+<td><p>cross-assay heatmaps, associations, paired ordinations</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pl.qc</span></code></p></td>
+<td><p>library size, missingness, outliers and batch diagnostics</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pl.publication</span></code></p></td>
+<td><p>themes, panels, legends and vector export</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The current release exposes the first task-oriented functions through
+<code class="docutils literal notranslate"><span class="pre">thetaverse.pl.ecology</span></code>, <code class="docutils literal notranslate"><span class="pre">thetaverse.pl.qc</span></code>, <code class="docutils literal notranslate"><span class="pre">thetaverse.pl.multimodal</span></code> and
+<code class="docutils literal notranslate"><span class="pre">thetaverse.pl.publication</span></code> sections; per-tool adapters remain available and reuse the
+shared plotting primitives.</p>
+<p>For a reproducible figure, the same <code class="docutils literal notranslate"><span class="pre">PlotSpec</span></code> contract serialises kind and
+parameters to JSON and replays them against any compatible backend:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">spec</span><span class="p">(</span><span class="s2">"dotplot"</span><span class="p">,</span> <span class="n">group_key</span><span class="o">=</span><span class="s2">"treatment"</span><span class="p">,</span> <span class="n">top_n</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span>
+    <span class="s2">"figures/dotplot.plot.json"</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="scientific-safeguards">
+<h2>Scientific safeguards<a class="headerlink" href="#scientific-safeguards" title="Link to this heading">#</a></h2>
+<p>Before plotting, validate the matrix and choose the layer deliberately. Count
+and relative-abundance layers are appropriate for composition plots; a CLR
+layer is not. High-level plots should show sample counts, effect sizes and
+multiple-testing information where those results are available. Every report
+should retain the plot parameters and the provenance of the data used to draw
+it.</p>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="grammar.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">The grammar: <code class="docutils literal notranslate"><span class="pre">io</span></code> / <code class="docutils literal notranslate"><span class="pre">pp</span></code> / <code class="docutils literal notranslate"><span class="pre">pl</span></code> plus task namespaces</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="io.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Reading and writing</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#palettes-and-themes">Palettes and themes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-high-level-composition-plot">A high-level composition plot</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspect-a-complete-diversity-profile">Inspect a complete diversity profile</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspect-alpha-rarefaction-uncertainty">Inspect alpha-rarefaction uncertainty</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compare-beta-diversity-group-evidence">Compare beta-diversity group evidence</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compare-alpha-diversity-group-evidence">Compare alpha-diversity group evidence</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#prevalence-and-abundance-together">Prevalence and abundance together</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choose-the-ordination-dimensionality">Choose the ordination dimensionality</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspect-beta-rarefaction-stability">Inspect beta-rarefaction stability</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explain-marker-taxon-and-pathway-scores">Explain marker, taxon and pathway scores</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explain-a-portable-classifier">Explain a portable classifier</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#show-ranked-group-markers">Show ranked group markers</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspect-a-hurdle-differential-screen">Inspect a hurdle differential screen</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#screen-mag-quality-with-checkm-checkm2-evidence">Screen MAG quality with CheckM/CheckM2 evidence</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#preserve-every-subject-in-a-longitudinal-view">Preserve every subject in a longitudinal view</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspect-every-longitudinal-model-effect">Inspect every longitudinal model effect</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cross-cohort-prediction-without-a-flattering-average">Cross-cohort prediction without a flattering average</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#themes-and-publication-output">Themes and publication output</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#serializable-plot-specifications">Serializable plot specifications</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plot-sections">Plot sections</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scientific-safeguards">Scientific safeguards</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By ThetaVerse developers
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, ThetaVerse developers.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer"><div class="tv-footer">
+  <div class="tv-footer__grid">
+    <div class="tv-footer__brand">
+      <a class="tv-footer__logo" href="../index.html"><img src="../_static/thetaverse-reference-lockup.png" alt="ThetaVerse" width="211" height="44"></a>
+      <p>Relation-aware, provenance-preserving MAG analysis on the dev line.</p>
+      <p class="tv-footer__meta"><span class="tv-badge">Dev channel</span> Python 3.12</p>
+    </div>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-learn">
+      <h2 id="tv-footer-learn">Learn</h2>
+      <a href="../install.html">Installation</a>
+      <a href="../tutorials/mag/index.html">MAG notebook tutorial</a>
+      <a href="../tutorials/index.html">All tutorials</a>
+      <a href="index.html">How-to guides</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-reference">
+      <h2 id="tv-footer-reference">Reference</h2>
+      <a href="../api/index.html">API</a>
+      <a href="objects.html">Data objects</a>
+      <a href="thetaspec.html">ThetaSpec</a>
+      <a href="../troubleshooting/index.html">Troubleshooting</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-project">
+      <h2 id="tv-footer-project">Project</h2>
+      <a href="../developer/index.html">Development</a>
+      <a href="../changelog/index.html">Changelog</a>
+      <a href="evidence.html">Evidence limits</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse">source repository</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-community">
+      <h2 id="tv-footer-community">Community</h2>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/issues">Issues</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/discussions">Discussions</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/blob/main/CONTRIBUTING.md">Contributing</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
+    </nav>
+  </div>
+  <div class="tv-footer__bottom">
+    <span>© 2026 ThetaVerse developers</span>
+    <span>BSD 3-Clause</span>
+  </div>
+</div>
+  </footer>
+  </body>
+</html>

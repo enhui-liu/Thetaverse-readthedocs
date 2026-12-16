@@ -1,0 +1,14 @@
+{
+  "authority": "docs/design/ThetaVerse_Framework_Complete_Plan_CN.md",
+  "stage": "S2",
+  "scope": "Framework-only",
+  "semantic_schema": "1.0-draft.2",
+  "frozen_1_0": false,
+  "supported_prior_draft": "1.0-draft.1",
+  "local_only": true,
+  "remote_operations_authorized": false,
+  "new_model_training": false,
+  "new_biological_tool_execution": false,
+  "retained_extensions": true,
+  "next_stage": "S3 remains pending user review"
+}

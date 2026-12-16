@@ -1,0 +1,40 @@
+{
+  "resources": {
+    "host_reference": "/mnt/d/ThetaVerse_local_resources/databases/host/GRCh38.p14/host.fna",
+    "checkm2_db": "/root/.local/share/thetaverse-validation/references/checkm2-14897628/CheckM2_database/uniref100.KO.1.dmnd",
+    "gunc_db": "/mnt/d/ThetaVerse_local_resources/databases/gunc/progenomes_2.1/gunc_db_progenomes2.1.dmnd",
+    "gtdb_db": "/mnt/d/ThetaVerse_local_resources/databases/gtdb/r226",
+    "amrfinder_db": "/root/.local/share/thetaverse-validation/references/amrfinder-local-20261105/2026-10-29.1",
+    "genomad_db": "/mnt/d/ThetaVerse_local_resources/databases/genomad/1.9/genomad_db",
+    "dbcan_db": "/mnt/d/ThetaVerse_local_resources/databases/dbcan/4.1.4_snapshot",
+    "das_db": "/mnt/d/ThetaVerse_local_resources/databases/das_tool/1.1.7/db"
+  },
+  "parameters": {
+    "fastp": {
+      "--qualified_quality_phred": 30,
+      "--cut_tail": true
+    },
+    "versions": {}
+  },
+  "executables": {
+    "fastp": "/root/.local/share/thetaverse-validation/reads/bin/fastp",
+    "bowtie2": "/root/.local/share/thetaverse-validation/reads/bin/bowtie2",
+    "bowtie2-build": "/root/.local/share/thetaverse-validation/reads/bin/bowtie2-build",
+    "samtools": "/root/.local/share/thetaverse-validation/reads/bin/samtools",
+    "megahit": "/root/.local/share/thetaverse-validation/reads/bin/megahit",
+    "quast": "/root/.local/share/thetaverse-validation/reads/bin/quast",
+    "metabat2": "/root/.local/share/thetaverse-validation/mag/bin/metabat2",
+    "jgi_summarize_bam_contig_depths": "/root/.local/share/thetaverse-validation/mag/bin/jgi_summarize_bam_contig_depths",
+    "checkm2": "/root/.local/share/thetaverse-validation/mag/bin/checkm2",
+    "prodigal": "/root/.local/share/thetaverse-validation/mag/bin/prodigal",
+    "amrfinder": "/root/.local/share/thetaverse-validation/mamba/pkgs/ncbi-amrfinderplus-4.2.7-hf69ffd2_0/bin/amrfinder"
+  },
+  "sample_metadata": "/mnt/d/ThetaVerse_local_resources/manifests/sample_metadata.tsv",
+  "notes": [
+    "Template only. Missing paths are not installed resources.",
+    "Set actual executable paths and verified version declarations after installation.",
+    "Q30 and cut_tail are explicit A/B pilot choices, not a claim that the whole profile equals an external reference workflow.",
+    "Use an ASCII output directory outside input/database directories.",
+    "Manifest and metadata must describe exactly the same selected samples."
+  ]
+}

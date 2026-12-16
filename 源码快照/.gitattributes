@@ -1,0 +1,13 @@
+# Preserve checksummed tutorial fixtures across Windows and Unix checkouts.
+tutorials/** text eol=lf
+# Binary tutorial assets must not be normalized as text.
+tutorials/**/*.png binary
+tutorials/**/*.jpg binary
+tutorials/**/*.jpeg binary
+tutorials/**/*.gif binary
+tutorials/**/*.mp4 binary
+tutorials/**/*.pdf binary
+*.docx binary
+*.pdf binary
+# A final tab in a TSV is an empty field, not removable whitespace.
+*.tsv whitespace=-blank-at-eol

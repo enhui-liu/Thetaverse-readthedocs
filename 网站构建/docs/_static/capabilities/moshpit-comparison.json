@@ -1,0 +1,974 @@
+{
+  "audit_date": "2026-11-10",
+  "moshpit_reference_version": "2026.7.0",
+  "sources": {
+    "paper_methods": "https://doi.org/10.1016/j.xgen.2026.101366",
+    "fondue": "https://moshpit.qiime2.org/en/stable/refs/plugins/fondue/",
+    "fastp": "https://moshpit.qiime2.org/en/stable/refs/plugins/fastp/",
+    "quality_control": "https://moshpit.qiime2.org/en/stable/refs/plugins/quality-control/",
+    "artifact_types": "https://moshpit.qiime2.org/en/stable/refs/artifacts/classes/",
+    "annotate": "https://moshpit.qiime2.org/en/stable/refs/plugins/annotate/",
+    "assembly": "https://moshpit.qiime2.org/en/stable/refs/plugins/assembly/",
+    "mag": "https://moshpit.qiime2.org/en/stable/refs/plugins/mag/",
+    "plugins": "https://moshpit.qiime2.org/en/stable/refs/plugins/",
+    "ecosystem": "https://moshpit.qiime2.org/en/stable/",
+    "humann": "https://moshpit.qiime2.org/en/stable/chapters/tutorials/end-to-end-short/functional-profiling/",
+    "workflows": "https://moshpit.qiime2.org/en/stable/chapters/workflows/",
+    "features": "https://moshpit.qiime2.org/en/stable/refs/plugins/feature-table/",
+    "longitudinal": "https://library.qiime2.org/plugins/qiime2/q2-longitudinal",
+    "classifier": "https://library.qiime2.org/plugins/qiime2/q2-sample-classifier",
+    "diversity": "https://library.qiime2.org/plugins/qiime2/q2-diversity",
+    "composition": "https://library.qiime2.org/plugins/qiime2/q2-composition"
+  },
+  "capabilities": [
+    {
+      "id": "sra",
+      "category": "Data acquisition & preprocessing",
+      "capability": "SRA retrieval",
+      "moshpit": "q2-fondue",
+      "thetaverse": "SRA Toolkit prefetch/fasterq-dump adapters and run-to-FASTQ recipe; live download not verified",
+      "apis": [
+        "thetaverse.workflows.build_workflow",
+        "thetaverse.external.SraPrefetchRunner",
+        "thetaverse.external.FasterqDumpRunner"
+      ],
+      "runners": [
+        "prefetch",
+        "fasterq_dump"
+      ],
+      "bridges": [],
+      "sources": [
+        "fondue"
+      ],
+      "tests": [
+        "test_external_sra.py"
+      ],
+      "external_validation": "environment-dependent; real smoke required"
+    },
+    {
+      "id": "read_qc",
+      "category": "Data acquisition & preprocessing",
+      "capability": "Read QC & trimming",
+      "moshpit": "fastp (q2-fastp)",
+      "thetaverse": "fastp adapter for single/paired reads; HTML/JSON reports and content-verified resume",
+      "apis": [
+        "thetaverse.external.FastpRunner"
+      ],
+      "runners": [
+        "fastp"
+      ],
+      "bridges": [],
+      "sources": [
+        "fastp"
+      ],
+      "tests": [
+        "test_external_fastp.py",
+        "test_external.py"
+      ],
+      "external_validation": "environment-dependent; real smoke required"
+    },
+    {
+      "id": "host_removal",
+      "category": "Data acquisition & preprocessing",
+      "capability": "Host read removal",
+      "moshpit": "Bowtie 2/samtools; human pangenome construction and filtering actions",
+      "thetaverse": "Bowtie 2/samtools host-removal recipe with caller-supplied reference; SortMeRNA adapter for separate rRNA depletion",
+      "apis": [
+        "thetaverse.workflows.build_workflow",
+        "thetaverse.external.Bowtie2Runner",
+        "thetaverse.external.SamtoolsRunner",
+        "thetaverse.external.SortmernaRunner"
+      ],
+      "runners": [
+        "bowtie2",
+        "samtools",
+        "sortmerna"
+      ],
+      "bridges": [],
+      "sources": [
+        "quality_control"
+      ],
+      "tests": [
+        "test_host_removal.py",
+        "test_external.py"
+      ],
+      "external_validation": "environment-dependent; real smoke required"
+    },
+    {
+      "id": "input_interop",
+      "category": "Data acquisition & preprocessing",
+      "capability": "Input interoperability",
+      "moshpit": "QIIME 2 semantic types and artifact formats",
+      "thetaverse": "QZA BIOM-backed feature tables; BIOM/h5ad/Zarr/CAMI/HUMAnN/MetaPhlAn readers",
+      "apis": [
+        "thetaverse.io.read_qza",
+        "thetaverse.io.read_biom",
+        "thetaverse.io.read_h5ad",
+        "thetaverse.io.read_zarr",
+        "thetaverse.taxonomy.read_cami_profile",
+        "thetaverse.enzyme.read_humann",
+        "thetaverse.taxonomy.read_metaphlan"
+      ],
+      "runners": [],
+      "bridges": [],
+      "sources": [
+        "artifact_types"
+      ],
+      "tests": [
+        "test_io_qza.py",
+        "test_compositional_biom_mtdata.py",
+        "test_io_anndata.py",
+        "test_io_cami.py",
+        "test_io_humann.py",
+        "test_io_profiling.py"
+      ],
+      "external_validation": "not applicable"
+    },
+    {
+      "id": "read_taxonomy",
+      "category": "Taxonomic profiling",
+      "capability": "Read-based classification",
+      "moshpit": "Kraken 2/Kaiju/Bracken; MetaPhlAn via optional HUMAnN plugin",
+      "thetaverse": "MetaPhlAn adapter and profile reader",
+      "apis": [
+        "thetaverse.taxonomy.read_metaphlan"
+      ],
+      "runners": [
+        "metaphlan"
+      ],
+      "bridges": [],
+      "sources": [
+        "annotate",
+        "humann"
+      ],
+      "tests": [
+        "test_external.py",
+        "test_io_profiling.py"
+      ],
+      "external_validation": "environment-dependent; real smoke required"
+    },
+    {
+      "id": "mag_taxonomy",
+      "category": "Taxonomic profiling",
+      "capability": "MAG classification",
+      "moshpit": "Kraken 2",
+      "thetaverse": "GTDB-Tk adapter and reader",
+      "apis": [
+        "thetaverse.taxonomy.read_gtdbtk"
+      ],
+      "runners": [
+        "gtdbtk"
+      ],
+      "bridges": [],
+      "sources": [
+        "annotate"
+      ],
+      "tests": [
+        "test_external_gtdbtk.py"
+      ],
+      "external_validation": "environment-dependent; real smoke required"
+    },
+    {
+      "id": "databases",
+      "category": "Taxonomic profiling",
+      "capability": "Database fetch and build",
+      "moshpit": "Kraken 2/Kaiju/eggNOG/DIAMOND database actions",
+      "thetaverse": "Explicit SHA256-verified download; BLAST/DIAMOND database builders",
+      "apis": [
+        "thetaverse.external.fetch_reference"
+      ],
+      "runners": [
+        "makeblastdb",
+        "diamond"
+      ],
+      "bridges": [],
+      "sources": [
+        "annotate"
+      ],
+      "tests": [
+        "test_workflow_engine.py",
+        "test_external.py"
+      ],
+      "external_validation": "environment-dependent; real smoke required"
+    },
+    {
+      "id": "feature_tables",
+      "category": "Taxonomic profiling",
+      "capability": "Feature table operations",
+      "moshpit": "Filter/merge/group/relative-frequency actions",
+      "thetaverse": "Filter/collapse/aggregate/merge and scaling",
+      "apis": [
+        "thetaverse.pp.filter_features",
+        "thetaverse.taxonomy.collapse_features",
+        "thetaverse.integrate.aggregate_samples",
+        "thetaverse.integrate.merge_tdata"
+      ],
+      "runners": [],
+      "bridges": [],
+      "sources": [
+        "features"
+      ],
+      "tests": [
+        "test_integrate_aggregate.py",
+        "test_integrate.py"
+      ],
+      "external_validation": "not applicable"
+    },
+    {
+      "id": "assembly",
+      "category": "Assembly and MAGs",
+      "capability": "Genome assembly",
+      "moshpit": "MEGAHIT/SPAdes",
+      "thetaverse": "MEGAHIT/metaSPAdes adapters and assembly recipe",
+      "apis": [
+        "thetaverse.workflows.build_workflow"
+      ],
+      "runners": [
+        "megahit",
+        "spades"
+      ],
+      "bridges": [],
+      "sources": [
+        "assembly"
+      ],
+      "tests": [
+        "test_external_assembly_outputs.py"
+      ],
+      "external_validation": "environment-dependent; real smoke required"
+    },
+    {
+      "id": "mapping",
+      "category": "Assembly and MAGs",
+      "capability": "Read mapping and abundance",
+      "moshpit": "Bowtie 2/sorted alignments; abundance estimation",
+      "thetaverse": "Bowtie 2/samtools/CoverM/Salmon; TPM aggregation",
+      "apis": [
+        "thetaverse.mag.read_coverm",
+        "thetaverse.mag.aggregate_tpm_by_key"
+      ],
+      "runners": [
+        "bowtie2",
+        "samtools",
+        "coverm",
+        "salmon"
+      ],
+      "bridges": [],
+      "sources": [
+        "assembly",
+        "mag"
+      ],
+      "tests": [
+        "test_external_coverm.py",
+        "test_external_expression.py"
+      ],
+      "external_validation": "environment-dependent; real smoke required"
+    },
+    {
+      "id": "binning",
+      "category": "Assembly and MAGs",
+      "capability": "Contig binning",
+      "moshpit": "MetaBAT 2/SemiBin2",
+      "thetaverse": "MetaBAT 2/MaxBin 2 adapters; FASTA-bin interchange",
+      "apis": [
+        "thetaverse.mag.read_fasta_bins",
+        "thetaverse.mag.write_fasta_bins"
+      ],
+      "runners": [
+        "metabat2",
+        "maxbin"
+      ],
+      "bridges": [],
+      "sources": [
+        "mag"
+      ],
+      "tests": [
+        "test_external_assembly_outputs.py",
+        "test_mag_fasta_bins.py"
+      ],
+      "external_validation": "environment-dependent; real smoke required"
+    },
+    {
+      "id": "mag_qc",
+      "category": "Assembly and MAGs",
+      "capability": "Assembly and MAG QC",
+      "moshpit": "QUAST/BUSCO; CheckM via ecosystem",
+      "thetaverse": "QUAST/BUSCO/CheckM/CheckM2 adapters and quality readers",
+      "apis": [
+        "thetaverse.mag.read_mag_quality",
+        "thetaverse.mag.read_mimag_quality"
+      ],
+      "runners": [
+        "quast",
+        "busco",
+        "checkm",
+        "checkm2"
+      ],
+      "bridges": [],
+      "sources": [
+        "assembly",
+        "mag",
+        "ecosystem"
+      ],
+      "tests": [
+        "test_external_mag_quality.py",
+        "test_external_busco.py"
+      ],
+      "external_validation": "environment-dependent; real smoke required"
+    },
+    {
+      "id": "mag_filter",
+      "category": "Assembly and MAGs",
+      "capability": "MAG chimerism and filtering",
+      "moshpit": "MAG filtering; GUNC via ecosystem",
+      "thetaverse": "GUNC adapter; completeness/contamination and MIMAG criteria",
+      "apis": [
+        "thetaverse.mag.filter_mags_by_quality",
+        "thetaverse.mag.summarize_mimag_quality",
+        "thetaverse.mag.screen_ani_hits"
+      ],
+      "runners": [
+        "gunc"
+      ],
+      "bridges": [],
+      "sources": [
+        "mag",
+        "ecosystem"
+      ],
+      "tests": [
+        "test_external_gunc.py",
+        "test_mag_quality.py",
+        "test_anammox_parity.py"
+      ],
+      "external_validation": "environment-dependent; real smoke required"
+    },
+    {
+      "id": "dereplication",
+      "category": "Assembly and MAGs",
+      "capability": "MAG dereplication and relatedness",
+      "moshpit": "Distance-based dereplication/sourmash; skani via ecosystem",
+      "thetaverse": "dRep dereplication; skani/pyFastANI ANI; pySylph sketching",
+      "apis": [
+        "thetaverse.mag.read_ani_table"
+      ],
+      "runners": [
+        "drep",
+        "skani"
+      ],
+      "bridges": [
+        "pyskani",
+        "pyfastani",
+        "pysylph"
+      ],
+      "sources": [
+        "mag",
+        "ecosystem"
+      ],
+      "tests": [
+        "test_external_drep.py",
+        "test_external_skani.py",
+        "test_pyeco.py"
+      ],
+      "external_validation": "environment-dependent; real smoke required"
+    },
+    {
+      "id": "read_function",
+      "category": "Functional annotation",
+      "capability": "Read functional profiling",
+      "moshpit": "HUMAnN 3 via optional plugin",
+      "thetaverse": "HUMAnN adapter and reader",
+      "apis": [
+        "thetaverse.enzyme.read_humann"
+      ],
+      "runners": [
+        "humann"
+      ],
+      "bridges": [],
+      "sources": [
+        "humann"
+      ],
+      "tests": [
+        "test_external_humann.py"
+      ],
+      "external_validation": "environment-dependent; real smoke required"
+    },
+    {
+      "id": "annotation",
+      "category": "Functional annotation",
+      "capability": "Gene and contig annotation",
+      "moshpit": "eggNOG/DIAMOND/HMMER",
+      "thetaverse": "eggNOG-mapper; MMseqs2 reference search and clustering",
+      "apis": [
+        "thetaverse.enzyme.read_emapper"
+      ],
+      "runners": [
+        "emapper",
+        "mmseqs"
+      ],
+      "bridges": [],
+      "sources": [
+        "annotate"
+      ],
+      "tests": [
+        "test_external_annotators.py",
+        "test_workflow_engine.py"
+      ],
+      "external_validation": "environment-dependent; real smoke required"
+    },
+    {
+      "id": "ko",
+      "category": "Functional annotation",
+      "capability": "KEGG KO profiling",
+      "moshpit": "eggNOG-derived annotations",
+      "thetaverse": "KofamScan adapter; KEGG hit/KO readers and profiles",
+      "apis": [
+        "thetaverse.enzyme.read_kofamscan",
+        "thetaverse.enzyme.read_kegg_hits",
+        "thetaverse.enzyme.functional_profile"
+      ],
+      "runners": [
+        "kofamscan"
+      ],
+      "bridges": [],
+      "sources": [
+        "annotate"
+      ],
+      "tests": [
+        "test_external_annotators.py",
+        "test_io_mag_contracts.py"
+      ],
+      "external_validation": "environment-dependent; real smoke required"
+    },
+    {
+      "id": "cazy",
+      "category": "Functional annotation",
+      "capability": "CAZymes",
+      "moshpit": "eggNOG-derived CAZyme annotations in the cocoa case (extract-annotations; max_evalue=0.0001); not a dbCAN ensemble claim",
+      "thetaverse": "dbCAN adapter, native HMM-domain reader and family summaries; CGC/substrate readers are separate components",
+      "apis": [
+        "thetaverse.enzyme.read_dbcan",
+        "thetaverse.cazyme.read_hmmsearch_domains"
+      ],
+      "runners": [
+        "dbcan"
+      ],
+      "bridges": [],
+      "sources": [
+        "paper_methods",
+        "annotate"
+      ],
+      "tests": [
+        "test_external_annotators.py",
+        "test_io_dbcan.py",
+        "test_cazyme_hmmsearch.py"
+      ],
+      "external_validation": "environment-dependent; real smoke required"
+    },
+    {
+      "id": "virulence",
+      "category": "Functional annotation",
+      "capability": "Virulence factor annotation",
+      "moshpit": "Not documented in audited core/plugin sources",
+      "thetaverse": "Extension reader: VFDB result reader; caller-supplied reference search via BLAST/DIAMOND",
+      "apis": [
+        "thetaverse.arg.read_vfdb"
+      ],
+      "runners": [
+        "blastp",
+        "diamond"
+      ],
+      "bridges": [],
+      "sources": [
+        "plugins"
+      ],
+      "tests": [
+        "test_io_vfdb.py",
+        "test_external.py"
+      ],
+      "external_validation": "environment-dependent; real smoke required"
+    },
+    {
+      "id": "gene_prediction",
+      "category": "Functional annotation",
+      "capability": "Gene prediction and profile annotation",
+      "moshpit": "Prodigal; HMMER ortholog search",
+      "thetaverse": "Prodigal/pyrodigal/Prokka/Bakta; pyhmmer profile search (not a gene caller)",
+      "apis": [
+        "thetaverse.mag.read_bakta"
+      ],
+      "runners": [
+        "prodigal",
+        "pyrodigal",
+        "prokka",
+        "bakta",
+        "hmmsearch"
+      ],
+      "bridges": [
+        "pyrodigal",
+        "pyhmmer"
+      ],
+      "sources": [
+        "annotate"
+      ],
+      "tests": [
+        "test_external_assembly.py",
+        "test_pyeco.py"
+      ],
+      "external_validation": "environment-dependent; real smoke required"
+    },
+    {
+      "id": "differential",
+      "category": "Differential and statistics",
+      "capability": "Differential abundance",
+      "moshpit": "DESeq2 via ecosystem; QIIME 2 composition methods",
+      "thetaverse": "Wilcoxon/t/Welch/Kruskal/CLR-GLM/NB-GLM/ZINB/hurdle/ANCOM/ANCOM-BC/DirMult",
+      "apis": [
+        "thetaverse.differential.differential_abundance",
+        "thetaverse.differential.ancom",
+        "thetaverse.differential.ancombc",
+        "thetaverse.differential.dirmult_ttest"
+      ],
+      "runners": [],
+      "bridges": [],
+      "sources": [
+        "ecosystem",
+        "composition"
+      ],
+      "tests": [
+        "test_differential.py"
+      ],
+      "external_validation": "not applicable"
+    },
+    {
+      "id": "association",
+      "category": "Differential and statistics",
+      "capability": "Group association tests",
+      "moshpit": "QIIME 2 diversity ecosystem",
+      "thetaverse": "PERMANOVA/ANOSIM/PERMDISP/Mantel/Procrustes",
+      "apis": [
+        "thetaverse.diversity.permanova",
+        "thetaverse.diversity.anosim",
+        "thetaverse.diversity.permdisp",
+        "thetaverse.integrate.mantel",
+        "thetaverse.integrate.procrustes"
+      ],
+      "runners": [],
+      "bridges": [],
+      "sources": [
+        "diversity"
+      ],
+      "tests": [
+        "test_diversity_beta_group.py",
+        "test_integrate_cross.py"
+      ],
+      "external_validation": "not applicable"
+    },
+    {
+      "id": "longitudinal",
+      "category": "Differential and statistics",
+      "capability": "Longitudinal modelling",
+      "moshpit": "q2-longitudinal ecosystem; install compatibility is version-specific",
+      "thetaverse": "Extension: LME/GLMM/nonlinear mixed/exposure screen",
+      "apis": [
+        "thetaverse.longitudinal.linear_mixed_effects",
+        "thetaverse.longitudinal.generalized_mixed_effects",
+        "thetaverse.longitudinal.nonlinear_mixed_effects",
+        "thetaverse.longitudinal.time_varying_exposure_effects"
+      ],
+      "runners": [],
+      "bridges": [],
+      "sources": [
+        "longitudinal"
+      ],
+      "tests": [
+        "test_longitudinal.py"
+      ],
+      "external_validation": "not applicable"
+    },
+    {
+      "id": "ml",
+      "category": "Differential and statistics",
+      "capability": "ML biomarkers",
+      "moshpit": "q2-sample-classifier ecosystem",
+      "thetaverse": "Extension: RF/LogReg/GBM/SVM and held-out cross-cohort validation",
+      "apis": [
+        "thetaverse.ml.classify",
+        "thetaverse.ml.cross_cohort_classify",
+        "thetaverse.ml.nested_cross_cohort_classify"
+      ],
+      "runners": [],
+      "bridges": [],
+      "sources": [
+        "classifier"
+      ],
+      "tests": [
+        "test_ml.py"
+      ],
+      "external_validation": "not applicable"
+    },
+    {
+      "id": "viruses",
+      "category": "Viromics AMR and strains",
+      "capability": "Virus identification",
+      "moshpit": "q2-viromics optional ecosystem",
+      "thetaverse": "geNomad adapter and result reader",
+      "apis": [
+        "thetaverse.plasmid.read_genomad"
+      ],
+      "runners": [
+        "genomad"
+      ],
+      "bridges": [],
+      "sources": [
+        "ecosystem"
+      ],
+      "tests": [
+        "test_io_profiling.py",
+        "test_external_annotators.py"
+      ],
+      "external_validation": "environment-dependent; real smoke required"
+    },
+    {
+      "id": "plasmids",
+      "category": "Viromics AMR and strains",
+      "capability": "Plasmid detection",
+      "moshpit": "Not documented in audited core/plugin sources",
+      "thetaverse": "PlasmidFinder/geNomad adapters and readers",
+      "apis": [
+        "thetaverse.plasmid.read_plasmidfinder"
+      ],
+      "runners": [
+        "plasmidfinder",
+        "genomad"
+      ],
+      "bridges": [],
+      "sources": [
+        "plugins"
+      ],
+      "tests": [
+        "test_io_plasmidfinder.py",
+        "test_external.py"
+      ],
+      "external_validation": "environment-dependent; real smoke required"
+    },
+    {
+      "id": "amr",
+      "category": "Viromics AMR and strains",
+      "capability": "AMR genes",
+      "moshpit": "AMRFinderPlus/RGI optional ecosystem",
+      "thetaverse": "ABRicate/AMRFinderPlus/RGI/DeepARG/fARGene/hAMRonization/ARGNorm adapters; report harmonization",
+      "apis": [
+        "thetaverse.arg.read_arg_reports",
+        "thetaverse.arg.harmonize_arg"
+      ],
+      "runners": [
+        "abricate",
+        "amrfinderplus",
+        "rgi",
+        "deeparg",
+        "fargene",
+        "hamronize",
+        "argnorm"
+      ],
+      "bridges": [],
+      "sources": [
+        "ecosystem"
+      ],
+      "tests": [
+        "test_io_argtools.py",
+        "test_external_annotators.py"
+      ],
+      "external_validation": "environment-dependent; real smoke required"
+    },
+    {
+      "id": "strains",
+      "category": "Viromics AMR and strains",
+      "capability": "Strain-level analysis",
+      "moshpit": "Not documented in audited core/plugin sources",
+      "thetaverse": "Extension: inStrain/StrainScan adapters and readers",
+      "apis": [
+        "thetaverse.strain.read_instrain",
+        "thetaverse.strain.read_strainscan"
+      ],
+      "runners": [
+        "instrain",
+        "strainscan"
+      ],
+      "bridges": [],
+      "sources": [
+        "plugins"
+      ],
+      "tests": [
+        "test_strain.py",
+        "test_external.py"
+      ],
+      "external_validation": "environment-dependent; real smoke required"
+    },
+    {
+      "id": "diversity",
+      "category": "Downstream and visualization",
+      "capability": "Diversity profiling",
+      "moshpit": "QIIME 2 diversity ecosystem/core metrics",
+      "thetaverse": "Alpha/beta metrics, phylogenetic metrics and rarefaction",
+      "apis": [
+        "thetaverse.diversity.core_metrics",
+        "thetaverse.diversity.beta_rarefaction",
+        "thetaverse.phylogeny.core_metrics_phylogenetic"
+      ],
+      "runners": [],
+      "bridges": [],
+      "sources": [
+        "diversity"
+      ],
+      "tests": [
+        "test_diversity.py"
+      ],
+      "external_validation": "not applicable"
+    },
+    {
+      "id": "ordination",
+      "category": "Downstream and visualization",
+      "capability": "Ordination",
+      "moshpit": "QIIME 2 diversity/visualization ecosystem",
+      "thetaverse": "PCoA/PCA/NMDS/UMAP",
+      "apis": [
+        "thetaverse.ordination.pcoa",
+        "thetaverse.ordination.pca",
+        "thetaverse.ordination.nmds",
+        "thetaverse.ordination.umap"
+      ],
+      "runners": [],
+      "bridges": [],
+      "sources": [
+        "diversity"
+      ],
+      "tests": [
+        "test_ordination.py"
+      ],
+      "external_validation": "not applicable"
+    },
+    {
+      "id": "phylogeny",
+      "category": "Downstream and visualization",
+      "capability": "Phylogenetics",
+      "moshpit": "Phylogenetic diversity via QIIME 2 ecosystem; R ape claim not confirmed here",
+      "thetaverse": "IQ-TREE adapter; UniFrac/Faith PD/iTOL export",
+      "apis": [
+        "thetaverse.phylogeny.unifrac",
+        "thetaverse.phylogeny.faith_pd",
+        "thetaverse.phylogeny.write_itol_annotation"
+      ],
+      "runners": [
+        "iqtree"
+      ],
+      "bridges": [],
+      "sources": [
+        "diversity"
+      ],
+      "tests": [
+        "test_external_expression.py",
+        "test_phylogeny.py"
+      ],
+      "external_validation": "environment-dependent; real smoke required"
+    },
+    {
+      "id": "networks",
+      "category": "Downstream and visualization",
+      "capability": "Co-occurrence networks",
+      "moshpit": "Not documented in audited core/plugin sources",
+      "thetaverse": "Spearman correlation networks with explicit thresholds",
+      "apis": [
+        "thetaverse.network.cooccurrence_network_tdata"
+      ],
+      "runners": [],
+      "bridges": [],
+      "sources": [
+        "plugins"
+      ],
+      "tests": [
+        "test_network.py"
+      ],
+      "external_validation": "not applicable"
+    },
+    {
+      "id": "integration",
+      "category": "Downstream and visualization",
+      "capability": "Multi-cohort integration",
+      "moshpit": "Feature-table merge; no dedicated cross-cohort AUC documented here",
+      "thetaverse": "Merge, location/scale batch adjustment, held-out cross-cohort AUC",
+      "apis": [
+        "thetaverse.integrate.merge_tdata",
+        "thetaverse.integrate.correct_batch_effect",
+        "thetaverse.integrate.batch_summary",
+        "thetaverse.integrate.build_project",
+        "thetaverse.integrate.query_relations",
+        "thetaverse.integrate.mag_feature_context",
+        "thetaverse.ml.cross_cohort_classify"
+      ],
+      "runners": [],
+      "bridges": [],
+      "sources": [
+        "features",
+        "plugins"
+      ],
+      "tests": [
+        "test_integrate.py",
+        "test_ml.py",
+        "test_s2_relational_project.py",
+        "test_thetaspec_relations.py"
+      ],
+      "external_validation": "not applicable"
+    },
+    {
+      "id": "visualization",
+      "category": "Downstream and visualization",
+      "capability": "Visualization",
+      "moshpit": "Interactive QIIME 2 visualizations and QC checkpoints",
+      "thetaverse": "Plotting functions, interactive backends and PlotSpec replay",
+      "apis": [
+        "thetaverse.pl.PlotSpec"
+      ],
+      "runners": [],
+      "bridges": [],
+      "sources": [
+        "workflows"
+      ],
+      "tests": [
+        "test_plotting.py",
+        "test_plotting.py"
+      ],
+      "external_validation": "not applicable"
+    },
+    {
+      "id": "container",
+      "category": "Infrastructure",
+      "capability": "Data container",
+      "moshpit": "QIIME 2 artifacts/cache",
+      "thetaverse": "ThetaData/SparseThetaData/MuThetaData and AnnData/MuData interchange",
+      "apis": [
+        "thetaverse.data.ThetaData",
+        "thetaverse.data.MuThetaData",
+        "thetaverse.io.to_anndata"
+      ],
+      "runners": [],
+      "bridges": [],
+      "sources": [
+        "workflows"
+      ],
+      "tests": [
+        "test_core_thetadata.py",
+        "test_io_anndata.py"
+      ],
+      "external_validation": "not applicable"
+    },
+    {
+      "id": "execution",
+      "category": "Infrastructure",
+      "capability": "Parallelism and resume",
+      "moshpit": "Parsl-enabled action workflows and QIIME 2 cache",
+      "thetaverse": "Bounded parallel DAGs; content-verified resume; chunked matrix I/O; reference profile planning",
+      "apis": [
+        "thetaverse.workflows.Workflow",
+        "thetaverse.workflow.build_reference_workflow",
+        "thetaverse.workflow.validate_paired_manifest"
+      ],
+      "runners": [],
+      "bridges": [],
+      "sources": [
+        "workflows"
+      ],
+      "tests": [
+        "test_workflow_engine.py",
+        "test_external.py",
+        "test_docs.py"
+      ],
+      "external_validation": "not applicable"
+    },
+    {
+      "id": "provenance",
+      "category": "Infrastructure",
+      "capability": "Provenance",
+      "moshpit": "QIIME 2 provenance tracking; ecosystem replay",
+      "thetaverse": "Per-operation and command provenance; execution manifests; portable project bundles",
+      "apis": [
+        "thetaverse.core.ProvenanceRecord",
+        "thetaverse.io.write_project_bundle",
+        "thetaverse.io.read_project_bundle"
+      ],
+      "runners": [],
+      "bridges": [],
+      "sources": [
+        "ecosystem",
+        "workflows"
+      ],
+      "tests": [
+        "test_core_thetadata.py",
+        "test_external.py",
+        "test_bundle_portability.py"
+      ],
+      "external_validation": "not applicable"
+    },
+    {
+      "id": "deployment",
+      "category": "Infrastructure",
+      "capability": "Deployment",
+      "moshpit": "QIIME 2/MOSHPIT distribution and optional plugins",
+      "thetaverse": "Local-checkout pip install (public PyPI unavailable); existing Pixi/conda environment; 14 optional workflow recipes",
+      "apis": [
+        "thetaverse.workflows.build_workflow"
+      ],
+      "runners": [],
+      "bridges": [],
+      "sources": [
+        "ecosystem"
+      ],
+      "tests": [
+        "test_workflow_engine.py",
+        "test_docs.py"
+      ],
+      "external_validation": "not applicable"
+    },
+    {
+      "id": "acceleration",
+      "category": "Infrastructure",
+      "capability": "Acceleration",
+      "moshpit": "Artifact cache; no numerical GPU parity claim in audited sources",
+      "thetaverse": "Optional extension: Cython/CuPy numerical kernels; parity regression tests; no target-hardware performance claim",
+      "apis": [
+        "thetaverse.core.Settings"
+      ],
+      "runners": [],
+      "bridges": [],
+      "sources": [
+        "workflows"
+      ],
+      "tests": [
+        "test_accel.py",
+        "test_gpu.py"
+      ],
+      "external_validation": "not applicable"
+    },
+    {
+      "id": "agent",
+      "category": "Agent readiness",
+      "capability": "Agent interface",
+      "moshpit": "No dedicated agent interface documented in audited sources",
+      "thetaverse": "Extension: machine-readable capability/operation catalog, versioned capability contracts and dry-run planning; no autonomous agent",
+      "apis": [
+        "thetaverse.capabilities.agent_catalog",
+        "thetaverse.capabilities.capability_contracts",
+        "thetaverse.capabilities.get_capability_contract",
+        "thetaverse.capabilities.plan_tool"
+      ],
+      "runners": [],
+      "bridges": [],
+      "sources": [
+        "plugins"
+      ],
+      "tests": [
+        "test_capabilities.py",
+        "test_mag_pilot.py"
+      ],
+      "external_validation": "not applicable"
+    }
+  ]
+}

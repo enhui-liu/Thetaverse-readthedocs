@@ -1,0 +1,16 @@
+{
+  "historical_snapshot": true,
+  "superseded_by": "docs/developer/validation-evidence-register.json",
+  "note": "This S0/S1 record is retained for traceability. Current E4/E5/E9 status, P1a preflight and public-case evidence are maintained in the superseding register.",
+  "E1": "entity types and samples union checks; source and external IDs retained; no new relations inferred",
+  "E2": "golden matrix and local serialized project roundtrip; not complete multi-format conformance",
+  "E3": "one PCoA centered-Gram reference; full statistical conformance deferred to S3",
+  "E4": "no new direct biological CLI equivalence claim",
+  "E5": "not executed; raw CAMI inputs unavailable",
+  "E6": "no scale/performance claim; streaming hashes add I/O cost",
+  "E7_E8": "local Python process and explicitly mocked adapter/binary fault injections; exact scope recorded in tests",
+  "E9": "user review pending; no external usability experiment",
+  "historical_results": "previous direct MAG experiments are independent historical records and not rerun here",
+  "acceptance_command_file": "../ThetaVerse_S0_S1_本地实施_20261106/run_checks.py",
+  "pending_review": true
+}

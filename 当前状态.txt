@@ -1,0 +1,48 @@
+ThetaVerse yuan display-layer delivery, 2026-12-16
+baseline_commit=fb2aec6 (was the head of main and yuan)
+this_round_commit=e554757c1b31d956ac0d077f8887ae8a0f1d3b7e (on yuan, pushed)
+this_round_push=origin/yuan fb2aec6..e554757 fast-forward, no force
+tag_release_deploy_dns=not_performed
+source_snapshot_files=1049
+snapshot_tool_state_files=0
+landing_guard_scope=five section landings; the Overview children are the five landings themselves and stay reachable from the always-visible sidebar and topbar
+landing_first_entry_top_1280=Getting started 478, Tutorials 663, How-to 614, API 597, Development 645, Overview 806
+website_files=1661
+website_tree_sha256=6042f248c58f1ddde82cfbf139148ccc08537dff11a5bea397650ab1ce9e486c
+patch_bytes=24490
+patch_sha256=df02977aabadd50b51ecd070a2eb8d3b7b6e47319d4b7f252551eda8d4716822
+changed_files_vs_base=9
+untracked_source_files=0
+landing_children_linked Getting started before 4/4 after 4/4（补齐标题区骨架）
+landing_children_linked Tutorials before 20/21 after 21/21
+landing_children_linked How-to guides before 19/23 after 23/23
+landing_children_linked API reference before 24/24 after 24/24（补齐分组标题）
+landing_children_linked Development before 2/29 after 29/29
+navigation_top_level=6
+docs_sidebar_links=6
+built_pages_reachable=561
+orphaned_pages=0
+static_links_checked=46315
+static_issues=0
+notebooks_total=57
+notebooks_with_problems=0
+readme_hash_match=true
+framework_image_hash_match=true
+package_src_changed=false
+navigation_and_docs_tests=311 passed, 19 deselected in 71.82s (0:01:11)
+brand_capability_tests=1422 passed in 16.02s
+strict_docs_build_exit=0
+strict_tutorials_build_exit=0
+strict_build_isolation=tempfile.TemporaryDirectory no build artefacts in evidence dir
+axe_violations_on_six_landings=0
+axe_color_contrast=incomplete on hero pages, resolved by manual ratio computation, not counted as axe pass
+dark_theme=not tested this round
+browser 1280x800 六个页面可见 H1 均为 1 个，横向溢出 0
+browser 1280x800 Development 第一个入口块在 645 像素处（改前正文没有入口），分组卡片两列五张，卡内套卡 0
+browser 1280x800 Getting started 第一个入口块在 478 像素处（改前 279）
+browser 1280x800 API reference 第一个入口块在 597 像素处（改前 950）
+browser 1280x800 Tutorials 第一个入口块在 663 像素处（改前 788）
+browser 1280x800 How-to guides 614 像素处，Overview 806 像素处（两页本轮未动位置）
+browser 1280x800 移位后的状态段仍在页面上，Tutorials 在 1192 像素处、API 在 3274 像素处，带 2.4px 的警示色左边框
+browser 768x1024 Development 入口块 587 像素，分组卡片两列；Getting started 420，API 539，Tutorials 606，How-to 527，Overview 807；横向溢出 0
+browser 320x800 Development 入口块 813 像素，分组卡片单列；Getting started 586，API 761，Tutorials 816，How-to 699，Overview 778；横向溢出 0

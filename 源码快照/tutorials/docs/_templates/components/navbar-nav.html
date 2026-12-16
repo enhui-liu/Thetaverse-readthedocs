@@ -1,0 +1,18 @@
+{% set prefix = '../' * (pagename.count('/') + 1) %}
+<nav aria-label="Primary navigation">
+  <ul class="tv-nav">
+    {% for item in thetaverse_nav %}
+      {# On this sub-site the only current section is Tutorials; the docs section
+         prefixes must not be matched against advanced pagenames (index collides
+         with the Overview landing), so is_current is set directly here. #}
+      {% set is_current = item.docname == 'tutorials/index' %}
+      <li>
+        {% if item.docname == 'tutorials/index' %}
+        <a href="{{ pathto('index') }}"{% if is_current %} aria-current="page"{% endif %}>{{ item.label }}</a>
+        {% else %}
+        <a href="{{ prefix }}docs/{{ item.docname }}.html"{% if is_current %} aria-current="page"{% endif %}>{{ item.label }}</a>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</nav>

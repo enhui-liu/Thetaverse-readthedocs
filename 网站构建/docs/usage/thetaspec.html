@@ -1,0 +1,971 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>ThetaSpec 1.0: entities, relations, evidence and lineage &#8212; ThetaVerse dev</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=1a7cc8ec" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=9453eeee"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'usage/thetaspec';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/site.js?v=d761f9e7"></script>
+    <link rel="canonical" href="https://thetaverse.readthedocs.io/en/latest/usage/thetaspec.html" />
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Evidence and claiming limits" href="evidence.html" />
+    <link rel="prev" title="Objects (tdata / mtdata)" href="objects.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.4" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  <meta name="theme-color" content="#faf8f8">
+  <meta name="description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+  <link rel="canonical" href="https://thetaverse-readthedocs.readthedocs.io/en/latest/usage/thetaspec.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ThetaSpec 1.0: entities, relations, evidence and lineage">
+  <meta property="og:description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+  <meta property="og:url" content="https://thetaverse-readthedocs.readthedocs.io/en/latest/usage/thetaspec.html">
+  <meta property="og:image" content="https://thetaverse-readthedocs.readthedocs.io/en/latest/_static/thetaverse-reference-lockup.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ThetaSpec 1.0: entities, relations, evidence and lineage">
+  <meta name="twitter:description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item"><nav class="tv-nav-brand-nav" aria-label="ThetaVerse home navigation"><a class="tv-nav-brand" href="../index.html" aria-label="ThetaVerse home"><img src="../_static/thetaverse-reference-lockup.png" alt="ThetaVerse" width="211" height="44"></a></nav></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item"><nav aria-label="Primary navigation">
+  <ul class="tv-nav">
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../index.html">Overview</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../get_started/index.html">Getting started</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../tutorials/index.html">Tutorials</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="index.html" aria-current="page">How-to guides</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../api/index.html">API reference</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../developer/index.html">Development</a>
+      </li>
+    
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><a class="tv-nav-install" href="../install.html">Install dev</a></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item"><nav aria-label="Primary navigation">
+  <ul class="tv-nav">
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../index.html">Overview</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../get_started/index.html">Getting started</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../tutorials/index.html">Tutorials</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="index.html" aria-current="page">How-to guides</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../api/index.html">API reference</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../developer/index.html">Development</a>
+      </li>
+    
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><a class="tv-nav-install" href="../install.html">Install dev</a></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">ThetaVerse dev</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-links bd-docs-nav" aria-label="Main">
+  <div class="bd-toc-item navbar-nav active">
+    <ul class="nav bd-sidenav">
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../index.html">Overview</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../get_started/index.html">Getting started</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../tutorials/index.html">Tutorials</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1 current active">
+          
+            <a class="reference internal" href="index.html" aria-current="page">How-to guides</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../api/index.html">API reference</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../developer/index.html">Development</a>
+          
+        </li>
+      
+    </ul>
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/docs/usage/thetaspec.md?plain=1" target="_blank"
+   class="btn btn-sm btn-source-file-button"
+   title="Show source"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-code"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/usage/thetaspec.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>ThetaSpec 1.0: entities, relations, evidence and lineage</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#observations-and-measurements">Observations and measurements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stores-and-dependency-graph">Stores and dependency graph</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#queries-and-restricted-interpretation">Queries and restricted interpretation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#subset-and-merge">Subset and merge</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#persistence-and-exchange-boundary">Persistence and exchange boundary</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="thetaspec-1-0-entities-relations-evidence-and-lineage">
+<span id="thetaspec-10-entities-relations-evidence-and-lineage"></span><h1>ThetaSpec 1.0: entities, relations, evidence and lineage<a class="headerlink" href="#thetaspec-1-0-entities-relations-evidence-and-lineage" title="Link to this heading">#</a></h1>
+<p>ThetaSpec was frozen at 1.0 on 2026-11-26. The decision record is
+<a class="reference internal" href="../developer/thetaspec-freeze-decision.html"><span class="doc">ThetaSpec 1.0 freeze decision package</span></a>. <code class="docutils literal notranslate"><span class="pre">THETASPEC_VERSION</span></code> is <code class="docutils literal notranslate"><span class="pre">1.0</span></code>.
+Known draft.1 and draft.2 artifacts migrate through an explicit chain. Vocabulary
+changes after the freeze require registered migrations and lineage events.</p>
+<p>Arbitrary historical or future schema migration, lazy/backed relation queries,
+automatic workflow lineage and exact replay are not yet delivered.</p>
+<section id="observations-and-measurements">
+<h2>Observations and measurements<a class="headerlink" href="#observations-and-measurements" title="Link to this heading">#</a></h2>
+<p>Observed entities such as Sample and MAG are explicit; matrix rows are not all
+treated as biological samples.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">thetaverse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tv</span>
+
+<span class="n">mag_content</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">ThetaData</span><span class="p">(</span>
+    <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([[</span><span class="mi">2</span><span class="p">]],</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"MAG_A"</span><span class="p">],</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"ARG_family_A"</span><span class="p">]),</span>
+    <span class="n">entity_type</span><span class="o">=</span><span class="s2">"MAG"</span><span class="p">,</span>
+    <span class="n">measurement_type</span><span class="o">=</span><span class="s2">"genomic_content"</span><span class="p">,</span>
+    <span class="n">unit</span><span class="o">=</span><span class="s2">"gene_copies"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">assert</span> <span class="n">mag_content</span><span class="o">.</span><span class="n">entity_type</span> <span class="o">==</span> <span class="s2">"MAG"</span>
+<span class="k">assert</span> <span class="n">mag_content</span><span class="o">.</span><span class="n">unit</span> <span class="o">==</span> <span class="s2">"gene_copies"</span>
+</pre></div>
+</div>
+<p>New declarations must provide <code class="docutils literal notranslate"><span class="pre">entity_type</span></code>, <code class="docutils literal notranslate"><span class="pre">measurement_type</span></code> and <code class="docutils literal notranslate"><span class="pre">unit</span></code>
+together. Existing undeclared objects remain readable, but they are not
+implicitly certified as strict ThetaSpec conformant. Common <code class="docutils literal notranslate"><span class="pre">pp</span></code> transforms
+update typed units, layer measurements and conversion history. Reading a layer
+with an undeclared unit fails explicitly. Semantic propagation across every
+legacy statistical or exchange interface has not been fully audited.</p>
+</section>
+<section id="stores-and-dependency-graph">
+<h2>Stores and dependency graph<a class="headerlink" href="#stores-and-dependency-graph" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">MuThetaData(...,</span> <span class="pre">entities=...,</span> <span class="pre">relations=...,</span> <span class="pre">evidence=...,</span> <span class="pre">provenance_graph=...)</span></code>
+composes these objects without requiring MuData inheritance:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">EntityStore</span></code> — unique <code class="docutils literal notranslate"><span class="pre">(entity_type,</span> <span class="pre">entity_id)</span></code> with external IDs and
+sample/assembly/contig scope.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RelationStore</span></code> — explicit source and target types/IDs, relation type, scope,
+evidence, status and provenance.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">EvidenceStore</span></code> — raw assay, tool/database version, score and evidence type.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ProvenanceGraph</span></code> — explicit dependency nodes and edges. <code class="docutils literal notranslate"><span class="pre">project.provenance</span></code>
+remains the compatible historical event log.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">LossReport</span></code> — unnormalised fields, unknown versions and relations or units
+that cannot be inferred safely.</p></li>
+</ul>
+<p>Use canonical namespaces such as <code class="docutils literal notranslate"><span class="pre">assembly_A:gene1</span></code> and <code class="docutils literal notranslate"><span class="pre">assembly_B:gene1</span></code>.
+ThetaVerse does not infer that identical bare strings such as <code class="docutils literal notranslate"><span class="pre">gene1</span></code> denote the
+same entity. <code class="docutils literal notranslate"><span class="pre">GeneLocus</span></code>, <code class="docutils literal notranslate"><span class="pre">ARGLocus</span></code>, <code class="docutils literal notranslate"><span class="pre">CAZymeLocus</span></code> and <code class="docutils literal notranslate"><span class="pre">MGERegion</span></code> use explicit
+contig and 0-based half-open coordinates. Native inclusive or protein-domain
+coordinates must be converted explicitly rather than presented as contig
+coordinates.</p>
+<p>Structural validation rejects duplicate IDs, dangling endpoints, evidence or
+provenance references, out-of-range coordinates, contradictory contigs,
+cross-assembly links and promotion of imported host predictions to observed
+hosts. <code class="docutils literal notranslate"><span class="pre">validate_semantics(strict=False)</span></code> returns unresolved context;
+<code class="docutils literal notranslate"><span class="pre">strict=True</span></code> rejects unknown annotation databases or versions, undeclared assays
+and unresolved loss reports.</p>
+</section>
+<section id="queries-and-restricted-interpretation">
+<h2>Queries and restricted interpretation<a class="headerlink" href="#queries-and-restricted-interpretation" title="Link to this heading">#</a></h2>
+<p>The following interfaces accept an explicitly constructed relational project.
+They do not recover all biological relations from raw hits.</p>
+<!-- docs-test: skip requires an explicitly constructed relational project -->
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">edges</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">integrate</span><span class="o">.</span><span class="n">query_relations</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">evidence_type</span><span class="o">=</span><span class="s2">"external_host_prediction"</span><span class="p">)</span>
+<span class="n">context</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">integrate</span><span class="o">.</span><span class="n">mag_feature_context</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">feature_type</span><span class="o">=</span><span class="s2">"ARGConcept"</span><span class="p">)</span>
+<span class="n">trace</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">integrate</span><span class="o">.</span><span class="n">trace_entity</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="s2">"ARGLocus"</span><span class="p">,</span> <span class="n">locus_id</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>MAG context follows locus → contig → bin membership → MAG and annotation paths.
+It does not construct a dense MAG × all-genes tensor. Every evidence ID is
+retained. The result implies inferred MAG membership, not confirmed host,
+actual transfer or HGT.</p>
+</section>
+<section id="subset-and-merge">
+<h2>Subset and merge<a class="headerlink" href="#subset-and-merge" title="Link to this heading">#</a></h2>
+<!-- docs-test: skip requires typed project inputs -->
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">samples</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">subset_samples</span><span class="p">([</span><span class="s2">"sample_A"</span><span class="p">])</span>
+<span class="n">mags</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">subset_entities</span><span class="p">({</span><span class="s2">"MAG"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"MAG_A"</span><span class="p">]})</span>
+<span class="n">combined</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">integrate</span><span class="o">.</span><span class="n">merge_projects</span><span class="p">({</span><span class="s2">"cohort_A"</span><span class="p">:</span> <span class="n">left</span><span class="p">,</span> <span class="s2">"cohort_B"</span><span class="p">:</span> <span class="n">right</span><span class="p">})</span>
+</pre></div>
+</div>
+<p>Subset updates canonical stores, explicitly owned child entities, relations,
+evidence and typed assay axes. All contributing samples of a shared coassembly
+remain as context-only entities; unselected contributors are not recounted as
+samples. Subset does not claim that assembly was re-executed. Current tables
+with explicit <code class="docutils literal notranslate"><span class="pre">table_contracts</span></code> are cropped by foreign key. Undeclared ordinary
+tables and archival inputs retain their original content; active relations are
+queried through stores or current tables.</p>
+<p><code class="docutils literal notranslate"><span class="pre">merge_projects</span></code> namespaces each source explicitly and preserves independent
+assays, original IDs, units, versions, artifacts, parent metadata, all project
+tables and inherited conflicts. Only declared current foreign keys are rewritten
+with the namespace; original local IDs are not changed. Identical strings from
+different sources are not forced into one biological concept.</p>
+<p><code class="docutils literal notranslate"><span class="pre">merge_tdata</span></code> is limited to compatible numerical matrices. Conflicting typed
+units/types or feature database versions are rejected. Cross-version quantitative
+harmonisation requires a later explicit mapping.</p>
+</section>
+<section id="persistence-and-exchange-boundary">
+<h2>Persistence and exchange boundary<a class="headerlink" href="#persistence-and-exchange-boundary" title="Link to this heading">#</a></h2>
+<p>Native <code class="docutils literal notranslate"><span class="pre">.tvmtdata</span></code> and project JSON round trips preserve stores, loss reports,
+scores and the DAG. Native sparse saves remain CSR. JSON convenience export
+materialises matrices and is not intended for large-scale exchange. Legacy
+<code class="docutils literal notranslate"><span class="pre">.tvmtdata</span></code> files without a relational section load as legacy data; relations are
+not inferred from strings.</p>
+<p><code class="docutils literal notranslate"><span class="pre">project.provenance_graph.to_ro_crate()</span></code> provides contextual JSON-LD following the
+<a class="reference external" href="https://www.researchobject.org/ro-crate/specification/1.1/structure.html">RO-Crate 1.1 structure</a>.
+Raw payload files remain references. The output is not certified as a complete
+Workflow Run RO-Crate profile and does not provide executable replay. The legacy
+event log is not upgraded into a dependency graph from chronological order.</p>
+<p><code class="docutils literal notranslate"><span class="pre">tv.integrate.build_project</span></code> accepts explicit contig, gene, MAG, membership and
+annotation tables. Duplicate local IDs are disambiguated by <code class="docutils literal notranslate"><span class="pre">assembly_id</span></code>;
+ambiguous scope is rejected. Coordinates accept explicit 0-based half-open or
+1-based inclusive conventions. Raw tables and unknown fields are retained as
+archival input.</p>
+<p><code class="docutils literal notranslate"><span class="pre">tv.io.write_project_bundle</span></code> and <code class="docutils literal notranslate"><span class="pre">tv.io.read_project_bundle</span></code> use the bundle extra
+to save Parquet tables, Zarr matrices, explicit JSON metadata and a file
+integrity index. Unknown Python objects fail by default; explicit report mode
+records omissions field by field. Artifacts remain external references by default
+and can be included explicitly. Matrices load in memory; the bundle does not
+claim lazy/backed relation access or executable replay.</p>
+<p>Relevant tests include <code class="docutils literal notranslate"><span class="pre">tests/test_thetaspec_relations.py</span></code> and
+<code class="docutils literal notranslate"><span class="pre">tests/test_s2_relational_project.py</span></code>. The full research boundary is in
+<a class="reference internal" href="../developer/framework-alignment-review.html"><span class="doc">Framework 方案对齐审查与返工记录</span></a>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="objects.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Objects (<code class="docutils literal notranslate"><span class="pre">tdata</span></code> / <code class="docutils literal notranslate"><span class="pre">mtdata</span></code>)</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="evidence.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Evidence and claiming limits</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#observations-and-measurements">Observations and measurements</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#stores-and-dependency-graph">Stores and dependency graph</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#queries-and-restricted-interpretation">Queries and restricted interpretation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#subset-and-merge">Subset and merge</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#persistence-and-exchange-boundary">Persistence and exchange boundary</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By ThetaVerse developers
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, ThetaVerse developers.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer"><div class="tv-footer">
+  <div class="tv-footer__grid">
+    <div class="tv-footer__brand">
+      <a class="tv-footer__logo" href="../index.html"><img src="../_static/thetaverse-reference-lockup.png" alt="ThetaVerse" width="211" height="44"></a>
+      <p>Relation-aware, provenance-preserving MAG analysis on the dev line.</p>
+      <p class="tv-footer__meta"><span class="tv-badge">Dev channel</span> Python 3.12</p>
+    </div>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-learn">
+      <h2 id="tv-footer-learn">Learn</h2>
+      <a href="../install.html">Installation</a>
+      <a href="../tutorials/mag/index.html">MAG notebook tutorial</a>
+      <a href="../tutorials/index.html">All tutorials</a>
+      <a href="index.html">How-to guides</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-reference">
+      <h2 id="tv-footer-reference">Reference</h2>
+      <a href="../api/index.html">API</a>
+      <a href="objects.html">Data objects</a>
+      <a href="#">ThetaSpec</a>
+      <a href="../troubleshooting/index.html">Troubleshooting</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-project">
+      <h2 id="tv-footer-project">Project</h2>
+      <a href="../developer/index.html">Development</a>
+      <a href="../changelog/index.html">Changelog</a>
+      <a href="evidence.html">Evidence limits</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse">source repository</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-community">
+      <h2 id="tv-footer-community">Community</h2>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/issues">Issues</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/discussions">Discussions</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/blob/main/CONTRIBUTING.md">Contributing</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
+    </nav>
+  </div>
+  <div class="tv-footer__bottom">
+    <span>© 2026 ThetaVerse developers</span>
+    <span>BSD 3-Clause</span>
+  </div>
+</div>
+  </footer>
+  </body>
+</html>

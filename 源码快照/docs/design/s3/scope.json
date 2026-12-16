@@ -1,0 +1,14 @@
+{
+  "authority": "docs/design/ThetaVerse_Framework_Complete_Plan_CN.md",
+  "implementation_plan": "../ThetaVerse_源码核查与实施计划_20261106/分阶段实施计划.txt",
+  "stage": "S3",
+  "scope": "Framework-only",
+  "schema": "1.0-draft.2",
+  "local_only": true,
+  "remote_operations": false,
+  "new_predictive_models": false,
+  "S4_started": false,
+  "full_stage_biological_gate_passed": false,
+  "acceptance_policy": "software/numerical contracts can be accepted individually; missing biological evidence remains open",
+  "real_data_use": "historical native MAG outputs reanalysis only"
+}

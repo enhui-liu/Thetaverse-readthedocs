@@ -1,0 +1,18 @@
+sample	category	count
+s1	Adherence	2
+s2	Adherence	1
+s4	Adherence	1
+s6	Adherence	1
+s4	Biofilm	1
+s6	Biofilm	1
+s1	Exotoxin	1
+s2	Exotoxin	1
+s3	Exotoxin	1
+s4	Exotoxin	1
+s5	Exotoxin	1
+s6	Exotoxin	1
+s3	Motility	1
+s5	Motility	1
+s1	Nutritional/Metabolic factor	1
+s3	Nutritional/Metabolic factor	1
+s6	Nutritional/Metabolic factor	1

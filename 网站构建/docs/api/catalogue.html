@@ -1,0 +1,1267 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Genome catalogues and annotation extensions &#8212; ThetaVerse dev</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=1a7cc8ec" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=9453eeee"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/catalogue';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/site.js?v=d761f9e7"></script>
+    <link rel="canonical" href="https://thetaverse.readthedocs.io/en/latest/api/catalogue.html" />
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="MAG task" href="mag.html" />
+    <link rel="prev" title="Enzyme task" href="enzyme.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.4" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  <meta name="theme-color" content="#faf8f8">
+  <meta name="description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+  <link rel="canonical" href="https://thetaverse-readthedocs.readthedocs.io/en/latest/api/catalogue.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Genome catalogues and annotation extensions">
+  <meta property="og:description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+  <meta property="og:url" content="https://thetaverse-readthedocs.readthedocs.io/en/latest/api/catalogue.html">
+  <meta property="og:image" content="https://thetaverse-readthedocs.readthedocs.io/en/latest/_static/thetaverse-reference-lockup.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Genome catalogues and annotation extensions">
+  <meta name="twitter:description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item"><nav class="tv-nav-brand-nav" aria-label="ThetaVerse home navigation"><a class="tv-nav-brand" href="../index.html" aria-label="ThetaVerse home"><img src="../_static/thetaverse-reference-lockup.png" alt="ThetaVerse" width="211" height="44"></a></nav></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item"><nav aria-label="Primary navigation">
+  <ul class="tv-nav">
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../index.html">Overview</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../get_started/index.html">Getting started</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../tutorials/index.html">Tutorials</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../usage/index.html">How-to guides</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="index.html" aria-current="page">API reference</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../developer/index.html">Development</a>
+      </li>
+    
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><a class="tv-nav-install" href="../install.html">Install dev</a></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item"><nav aria-label="Primary navigation">
+  <ul class="tv-nav">
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../index.html">Overview</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../get_started/index.html">Getting started</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../tutorials/index.html">Tutorials</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../usage/index.html">How-to guides</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="index.html" aria-current="page">API reference</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../developer/index.html">Development</a>
+      </li>
+    
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><a class="tv-nav-install" href="../install.html">Install dev</a></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">ThetaVerse dev</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-links bd-docs-nav" aria-label="Main">
+  <div class="bd-toc-item navbar-nav active">
+    <ul class="nav bd-sidenav">
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../index.html">Overview</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../get_started/index.html">Getting started</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../tutorials/index.html">Tutorials</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../usage/index.html">How-to guides</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1 current active">
+          
+            <a class="reference internal" href="index.html" aria-current="page">API reference</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../developer/index.html">Development</a>
+          
+        </li>
+      
+    </ul>
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/docs/api/catalogue.md?plain=1" target="_blank"
+   class="btn btn-sm btn-source-file-button"
+   title="Show source"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-code"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/api/catalogue.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Genome catalogues and annotation extensions</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#catalogue-input-and-comparisons">Catalogue input and comparisons</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.Catalogue"><code class="docutils literal notranslate"><span class="pre">Catalogue</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.Catalogue.add_annotations"><code class="docutils literal notranslate"><span class="pre">Catalogue.add_annotations()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.Catalogue.add_gene_clusters"><code class="docutils literal notranslate"><span class="pre">Catalogue.add_gene_clusters()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.Catalogue.annotation_status"><code class="docutils literal notranslate"><span class="pre">Catalogue.annotation_status()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.Catalogue.profile"><code class="docutils literal notranslate"><span class="pre">Catalogue.profile()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.Catalogue.to_mtdata"><code class="docutils literal notranslate"><span class="pre">Catalogue.to_mtdata()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.Catalogue.from_mtdata"><code class="docutils literal notranslate"><span class="pre">Catalogue.from_mtdata()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.CatalogueComparison"><code class="docutils literal notranslate"><span class="pre">CatalogueComparison</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.from_gcmeta"><code class="docutils literal notranslate"><span class="pre">from_gcmeta()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.compare_biomes"><code class="docutils literal notranslate"><span class="pre">compare_biomes()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.core_genes"><code class="docutils literal notranslate"><span class="pre">core_genes()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.core_prevalent_genes"><code class="docutils literal notranslate"><span class="pre">core_prevalent_genes()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.functional_enrichment"><code class="docutils literal notranslate"><span class="pre">functional_enrichment()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.taxonomy_function_distribution"><code class="docutils literal notranslate"><span class="pre">taxonomy_function_distribution()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#environmental-metadata">Environmental metadata</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.metadata.normalize_gcmeta"><code class="docutils literal notranslate"><span class="pre">normalize_gcmeta()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.metadata.align_metadata"><code class="docutils literal notranslate"><span class="pre">align_metadata()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.metadata.validate_environment"><code class="docutils literal notranslate"><span class="pre">validate_environment()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#native-annotation-evidence">Native annotation evidence</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.bgc.read_antismash"><code class="docutils literal notranslate"><span class="pre">read_antismash()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.bgc.read_gecco"><code class="docutils literal notranslate"><span class="pre">read_gecco()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.defense.read_defensefinder"><code class="docutils literal notranslate"><span class="pre">read_defensefinder()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.defense.read_padloc"><code class="docutils literal notranslate"><span class="pre">read_padloc()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.cazyme.read_dbcan_annotations"><code class="docutils literal notranslate"><span class="pre">read_dbcan_annotations()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.cazyme.read_cgc"><code class="docutils literal notranslate"><span class="pre">read_cgc()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.cazyme.read_substrates"><code class="docutils literal notranslate"><span class="pre">read_substrates()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.cazyme.read_dbcan_chunked"><code class="docutils literal notranslate"><span class="pre">read_dbcan_chunked()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.cazyme.read_hmmsearch_domains"><code class="docutils literal notranslate"><span class="pre">read_hmmsearch_domains()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.cazyme.cgc_substrate_context"><code class="docutils literal notranslate"><span class="pre">cgc_substrate_context()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.cazyme.summarize_cazyme_evidence"><code class="docutils literal notranslate"><span class="pre">summarize_cazyme_evidence()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.mge.read_mobile_elements"><code class="docutils literal notranslate"><span class="pre">read_mobile_elements()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.mge.read_integronfinder"><code class="docutils literal notranslate"><span class="pre">read_integronfinder()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.mge.link_gene_elements"><code class="docutils literal notranslate"><span class="pre">link_gene_elements()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.mge.normalize_element_intervals"><code class="docutils literal notranslate"><span class="pre">normalize_element_intervals()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.vf.read_vfdb_chunked"><code class="docutils literal notranslate"><span class="pre">read_vfdb_chunked()</span></code></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="genome-catalogues-and-annotation-extensions">
+<h1>Genome catalogues and annotation extensions<a class="headerlink" href="#genome-catalogues-and-annotation-extensions" title="Link to this heading">#</a></h1>
+<p>Guide and limits: <a class="reference internal" href="../usage/gcmeta-catalogues.html"><span class="doc">Genome catalogues and GCMeta</span></a>.
+<code class="docutils literal notranslate"><span class="pre">tv.taxon</span></code> and <code class="docutils literal notranslate"><span class="pre">tv.function</span></code> provide aliases of the existing taxonomy and enzyme
+APIs. New annotation namespaces expose readers; their presence does not imply a
+complete executable pipeline or validated biological performance.</p>
+<section id="catalogue-input-and-comparisons">
+<h2>Catalogue input and comparisons<a class="headerlink" href="#catalogue-input-and-comparisons" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="thetaverse.catalogue.Catalogue">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">thetaverse.catalogue.</span></span><span class="sig-name descname"><span class="pre">Catalogue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">metadata</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'genome</span> <span class="pre">catalogue'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">conflicts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'error'</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/catalogue/_catalogue.py#L37-L396"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.catalogue.Catalogue" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Unique genomes plus many-to-many catalogue membership and evidence.</p>
+<p><code class="docutils literal notranslate"><span class="pre">metadata</span></code> has <code class="docutils literal notranslate"><span class="pre">genome_id</span></code> and <code class="docutils literal notranslate"><span class="pre">catalogue_name</span></code>. A genome may occur in
+multiple catalogues; shared metadata must agree by default. With
+<code class="docutils literal notranslate"><span class="pre">conflicts='preserve'</span></code>, source rows and disagreements are retained while
+disputed shared fields become missing. Annotation tables
+have <code class="docutils literal notranslate"><span class="pre">genome_id</span></code>, <code class="docutils literal notranslate"><span class="pre">feature_id</span></code> and <code class="docutils literal notranslate"><span class="pre">entity_id</span></code> (a scoped gene, BGC or
+defense-system ID). Multiple tools can supply evidence for one entity;
+profiles count each entity/feature pair once, not once per tool.</p>
+<p>Complete negative measurements are declared with <code class="docutils literal notranslate"><span class="pre">complete_genomes</span></code>.
+Positive evidence alone never establishes that unreported features are zero.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="thetaverse.catalogue.Catalogue.add_annotations">
+<span class="sig-name descname"><span class="pre">add_annotations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">annotations</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">complete_genomes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overwrite</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/catalogue/_catalogue.py#L122-L176"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.catalogue.Catalogue.add_annotations" title="Link to this definition">#</a></dt>
+<dd><p>Attach entity-level evidence and explicit annotation coverage.</p>
+<p>Rows are retained as evidence. Quantification deduplicates an entity’s
+repeated calls; prediction callers are not silently treated as consensus.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="thetaverse.catalogue.Catalogue.add_gene_clusters">
+<span class="sig-name descname"><span class="pre">add_gene_clusters</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">membership</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">complete_genomes</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/catalogue/_catalogue.py#L178-L200"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.catalogue.Catalogue.add_gene_clusters" title="Link to this definition">#</a></dt>
+<dd><p>Attach supplied gene-cluster membership, not perform clustering.</p>
+<p>Each scoped gene has exactly one cluster in this version. Cluster IDs
+must be global across the compared catalogues, from a stated clustering
+method/reference; local IDs need explicit namespace mapping first.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="thetaverse.catalogue.Catalogue.annotation_status">
+<span class="sig-name descname"><span class="pre">annotation_status</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/catalogue/_catalogue.py#L202-L216"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.catalogue.Catalogue.annotation_status" title="Link to this definition">#</a></dt>
+<dd><p>Report complete, positive-only partial and unmeasured genome/layers.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="thetaverse.catalogue.Catalogue.profile">
+<span class="sig-name descname"><span class="pre">profile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">presence</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/catalogue/_catalogue.py#L218-L267"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.catalogue.Catalogue.profile" title="Link to this definition">#</a></dt>
+<dd><p>Genome × feature counts/presence for explicitly complete genomes only.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="thetaverse.catalogue.Catalogue.to_mtdata">
+<span class="sig-name descname"><span class="pre">to_mtdata</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/catalogue/_catalogue.py#L269-L337"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.catalogue.Catalogue.to_mtdata" title="Link to this definition">#</a></dt>
+<dd><p>Persist genome observations and axis-free relations using MuThetaData.</p>
+<p>Only complete annotation subsets become assays. Evidence and coverage
+remain project tables, including unmeasured genomes. Artifact paths are
+references; saving does not bundle sequence files.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="thetaverse.catalogue.Catalogue.from_mtdata">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_mtdata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">project</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/catalogue/_catalogue.py#L339-L396"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.catalogue.Catalogue.from_mtdata" title="Link to this definition">#</a></dt>
+<dd><p>Restore a saved catalogue without treating assay absence as zero.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="thetaverse.catalogue.CatalogueComparison">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">thetaverse.catalogue.</span></span><span class="sig-name descname"><span class="pre">CatalogueComparison</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">presence</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">summary</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pairwise</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shared</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unique</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shared_mags</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unique_mags</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/catalogue/_catalogue.py#L399-L409"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.catalogue.CatalogueComparison" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Descriptive cluster sets; counts are not environmental abundance.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.io.</span></span><span class="sig-name descname"><span class="pre">read_gcmeta_catalogue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">metadata</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">fasta</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">archives</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">md5</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">require_checksums</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">archive_genomes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">column_map</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_url</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">release</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gcMeta</span> <span class="pre">catalogue'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">conflicts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'error'</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/io/_gcmeta.py#L145-L273"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Read local official downloads into a genome-level <code class="docutils literal notranslate"><span class="pre">Catalogue</span></code>.</p>
+<p>Metadata alone is useful for descriptive species-set comparisons; it does
+not imply any genome sequence or functional annotation was imported.
+<code class="docutils literal notranslate"><span class="pre">fasta</span></code> explicitly maps genome IDs to individual FASTA(.gz) paths.
+<code class="docutils literal notranslate"><span class="pre">archives</span></code> maps published archive filenames to tar(.gz) paths. Archives
+are streamed and NEVER extracted. Member basenames must exactly match MAG
+IDs, or be supplied in <code class="docutils literal notranslate"><span class="pre">archive_genomes</span></code>. Repeated contig names in
+different genomes remain scoped by genome_id.</p>
+<p>When MD5 manifests are supplied, every supplied sequence file/archive must
+match an exact entry. A tar checksum does not authenticate separate metadata;
+metadata and manifests also receive local SHA256 provenance fingerprints.
+Unknown release and source are recorded as unknown, not guessed.
+<code class="docutils literal notranslate"><span class="pre">conflicts='preserve'</span></code> retains inconsistent source snapshots and masks
+disputed shared metadata; the default rejects conflicts.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.io.</span></span><span class="sig-name descname"><span class="pre">verify_gcmeta_files</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">files</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">md5</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/io/_gcmeta.py#L59-L101"><span class="viewcode-link"><span class="pre">[source]</span></span></a></dt>
+<dd><p>Verify only explicitly supplied files against published MD5 entries.</p>
+<p>Keys are exact manifest filenames (relative prefixes may be included).
+A digest-only sidecar is accepted for one supplied file. Checksums refer to
+the downloaded compressed bytes, not the decompressed sequence stream.
+Failure raises before a catalogue is returned. MD5 checks integrity, not
+cryptographic authenticity of a remote source.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="thetaverse.catalogue.from_gcmeta">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.catalogue.</span></span><span class="sig-name descname"><span class="pre">from_gcmeta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/catalogue/__init__.py#L28-L32"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.catalogue.from_gcmeta" title="Link to this definition">#</a></dt>
+<dd><p>Read documented local gcMeta downloads; see <code class="docutils literal notranslate"><span class="pre">io.read_gcmeta_catalogue</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="thetaverse.catalogue.compare_biomes">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.catalogue.</span></span><span class="sig-name descname"><span class="pre">compare_biomes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">catalogue</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">groupby</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'catalogue_name'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cluster_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'global_species_cluster'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">missing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'error'</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/catalogue/_catalogue.py#L425-L514"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.catalogue.compare_biomes" title="Link to this definition">#</a></dt>
+<dd><p>Compare supplied global species clusters across catalogue memberships.</p>
+<p>Catalogue-local cluster labels cannot be used as global species identities.
+No sequence identity or de novo species clustering is calculated.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="thetaverse.catalogue.core_genes">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.catalogue.</span></span><span class="sig-name descname"><span class="pre">core_genes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">catalogue</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">groupby</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'catalogue_name'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">core_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prevalent_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.9</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reference_clusters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/catalogue/_catalogue.py#L517-L589"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.catalogue.core_genes" title="Link to this definition">#</a></dt>
+<dd><p>Observed gene-cluster prevalence among completely assessed genomes.</p>
+<p><code class="docutils literal notranslate"><span class="pre">novel_to_reference</span></code> is only defined with an explicit reference set. A
+cluster unique to a biome is not automatically a novel gene. This describes
+the imported genome set, not the prevalence in environmental communities.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="thetaverse.catalogue.core_prevalent_genes">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.catalogue.</span></span><span class="sig-name descname"><span class="pre">core_prevalent_genes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/catalogue/__init__.py#L35-L37"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.catalogue.core_prevalent_genes" title="Link to this definition">#</a></dt>
+<dd><p>Plan-compatible name for supplied-cluster prevalence; see core_genes.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="thetaverse.catalogue.functional_enrichment">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.catalogue.</span></span><span class="sig-name descname"><span class="pre">functional_enrichment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">catalogue</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group_a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group_b</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">groupby</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'catalogue_name'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'genome_id'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">independent_units</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/catalogue/_catalogue.py#L592-L695"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.catalogue.functional_enrichment" title="Link to this definition">#</a></dt>
+<dd><p>Compare genomic feature prevalence; optional Fisher test with BH correction.</p>
+<p>Descriptive by default. Fisher requires an explicit independence assumption
+and disjoint units. Catalogue genomes or species are not biological sample
+replicates merely because they occupy separate rows. Features from incomplete
+annotation runs do not enter either denominator.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="thetaverse.catalogue.taxonomy_function_distribution">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.catalogue.</span></span><span class="sig-name descname"><span class="pre">taxonomy_function_distribution</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">catalogue</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">rank</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'genus'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groupby</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'catalogue_name'</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/catalogue/_catalogue.py#L698-L755"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.catalogue.taxonomy_function_distribution" title="Link to this definition">#</a></dt>
+<dd><p>Descriptive carrier counts linked to supplied GTDB taxonomy, not abundance.</p>
+</dd></dl>
+
+</section>
+<section id="environmental-metadata">
+<h2>Environmental metadata<a class="headerlink" href="#environmental-metadata" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="thetaverse.metadata.normalize_gcmeta">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.metadata.</span></span><span class="sig-name descname"><span class="pre">normalize_gcmeta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">metadata</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">column_map</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/metadata/_metadata.py#L45-L92"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.metadata.normalize_gcmeta" title="Link to this definition">#</a></dt>
+<dd><p>Normalize documented gcMeta export headers without inventing values.</p>
+<p>Local <code class="docutils literal notranslate"><span class="pre">Catalogue_OTU_id</span></code> and global <code class="docutils literal notranslate"><span class="pre">Total_OTU_id</span></code> remain different
+columns. A repeated genome in different catalogues is valid here; the
+catalogue object validates its shared genome attributes separately.
+Unknown columns are retained. Percentage fields stay in their source units.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="thetaverse.metadata.align_metadata">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.metadata.</span></span><span class="sig-name descname"><span class="pre">align_metadata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">metadata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ids</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">id_column</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mapping</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/metadata/_metadata.py#L95-L128"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.metadata.align_metadata" title="Link to this definition">#</a></dt>
+<dd><p>Align actual observation IDs to metadata; unknown IDs fail, never zero-fill.</p>
+<p><code class="docutils literal notranslate"><span class="pre">mapping</span></code> maps each analysis ID to a metadata ID. It must be injective
+over the requested observations; combining runs needs a separate policy.
+Extra metadata rows are allowed because assays can cover different subsets.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="thetaverse.metadata.validate_environment">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.metadata.</span></span><span class="sig-name descname"><span class="pre">validate_environment</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">metadata</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/metadata/_metadata.py#L131-L164"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.metadata.validate_environment" title="Link to this definition">#</a></dt>
+<dd><p>Validate explicitly measured covariates and return their coverage summary.</p>
+<p>Recognized units are pH (<code class="docutils literal notranslate"><span class="pre">pH</span></code>), temperature (<code class="docutils literal notranslate"><span class="pre">degC</span></code>), salinity
+(<code class="docutils literal notranslate"><span class="pre">g/L</span></code> or <code class="docutils literal notranslate"><span class="pre">PSU</span></code>), and pressure (<code class="docutils literal notranslate"><span class="pre">MPa</span></code>). No conversions or label-based
+imputations are performed. Missing measurements remain missing.</p>
+</dd></dl>
+
+</section>
+<section id="native-annotation-evidence">
+<h2>Native annotation evidence<a class="headerlink" href="#native-annotation-evidence" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="thetaverse.bgc.read_antismash">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.bgc.</span></span><span class="sig-name descname"><span class="pre">read_antismash</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">genome_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">database_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/bgc/_readers.py#L14-L68"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.bgc.read_antismash" title="Link to this definition">#</a></dt>
+<dd><p>Read region products from antiSMASH’s <code class="docutils literal notranslate"><span class="pre">records[].areas</span></code> JSON layout.</p>
+<p>One region with multiple products has multiple evidence rows, but is still
+one region. Protoclusters and candidate clusters are not additional counts.
+Coordinates retain antiSMASH/Biopython’s zero-based, half-open convention;
+circular origin-spanning intervals are marked and not silently linearized.
+This is not the separate antiSMASH sideloading JSON format.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="thetaverse.bgc.read_gecco">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.bgc.</span></span><span class="sig-name descname"><span class="pre">read_gecco</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">genome_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tool_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">database_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/bgc/_readers.py#L71-L106"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.bgc.read_gecco" title="Link to this definition">#</a></dt>
+<dd><p>Read native GECCO clusters.tsv; count regions, not its protein list.</p>
+<p>Native coordinates are retained and labelled GECCO-native rather than
+silently converted for interval joins. Semicolon-separated class labels
+become multiple labels of one cluster. Probabilities are not abundances.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="thetaverse.defense.read_defensefinder">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.defense.</span></span><span class="sig-name descname"><span class="pre">read_defensefinder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">genome_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'subtype'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tool_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">database_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/defense/_readers.py#L7-L27"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.defense.read_defensefinder" title="Link to this definition">#</a></dt>
+<dd><p>Read <code class="docutils literal notranslate"><span class="pre">*_defense_finder_systems.tsv</span></code>, retaining protein-ID endpoints.</p>
+<p><code class="docutils literal notranslate"><span class="pre">sys_beg</span></code> and <code class="docutils literal notranslate"><span class="pre">sys_end</span></code> are protein IDs, not genomic base coordinates.
+The sorted profile names are not zipped to the independently sorted protein
+names. Each row is a system, regardless of genes_count.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="thetaverse.defense.read_padloc">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.defense.</span></span><span class="sig-name descname"><span class="pre">read_padloc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">genome_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tool_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">database_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/defense/_readers.py#L30-L46"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.defense.read_padloc" title="Link to this definition">#</a></dt>
+<dd><p>Read native <code class="docutils literal notranslate"><span class="pre">*_padloc.csv</span></code> using system.number, seqid and system.</p>
+<p>PADLOC rows describe component genes. entity_id combines the contig and
+system number, so catalogue.profile counts a system once across those rows.
+protein.name is the model name; target.name identifies the input protein.
+PADLOC and PADLOC-DB versions must be recorded separately by the caller.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="thetaverse.cazyme.read_dbcan_annotations">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.cazyme.</span></span><span class="sig-name descname"><span class="pre">read_dbcan_annotations</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">genome_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tool_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">database_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/cazyme/_readers.py#L13-L74"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.cazyme.read_dbcan_annotations" title="Link to this definition">#</a></dt>
+<dd><p>Read legacy dbCAN 2/3 overview verdicts into gene/domain evidence rows.</p>
+<p>Accepted tool columns are HMMER, dbCAN_sub, DIAMOND, Hotpep and eCAMI.
+Family, subfamily and native domain coordinates are stored separately.
+No majority-vote or minimum-tool threshold is silently imposed. A domain
+interval is in protein coordinates and cannot be used as a genomic interval.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="thetaverse.cazyme.read_cgc">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.cazyme.</span></span><span class="sig-name descname"><span class="pre">read_cgc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">genome_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tool_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">database_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/cazyme/_readers.py#L87-L113"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.cazyme.read_cgc" title="Link to this definition">#</a></dt>
+<dd><p>Read cgc_standard.out as gene-to-CGC relations, not sample abundance.</p>
+<p>Preserve native genomic coordinates and create contig|CGC keys compatible
+with substrate.out. Normalize coordinates explicitly before interval joins.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="thetaverse.cazyme.read_substrates">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.cazyme.</span></span><span class="sig-name descname"><span class="pre">read_substrates</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">genome_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tool_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">database_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/cazyme/_readers.py#L116-L149"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.cazyme.read_substrates" title="Link to this definition">#</a></dt>
+<dd><p>Read legacy substrate.out, retaining separate PUL and subfamily predictions.</p>
+<p>Conflicting method predictions remain evidence rows. They are not enzyme
+activity measurements, and a voting score is not a calibrated probability.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="thetaverse.cazyme.read_dbcan_chunked">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.cazyme.</span></span><span class="sig-name descname"><span class="pre">read_dbcan_chunked</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">chunksize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'family'</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/enzyme/_dbcan.py#L439-L527"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.cazyme.read_dbcan_chunked" title="Link to this definition">#</a></dt>
+<dd><p>Stream dbCAN hit rows as canonical <code class="docutils literal notranslate"><span class="pre">sample</span></code>/<code class="docutils literal notranslate"><span class="pre">feature</span></code>/<code class="docutils literal notranslate"><span class="pre">count</span></code> blocks.</p>
+<p>The potentially large <code class="docutils literal notranslate"><span class="pre">*_hits.tsv</span></code> output is parsed with pandas chunking
+and never pivoted into a complete matrix. Each row represents one hit (or
+an explicit numeric <code class="docutils literal notranslate"><span class="pre">count</span></code> column when present); repeated sample-feature
+pairs across blocks are expected and must be aggregated by the caller.
+<code class="docutils literal notranslate"><span class="pre">level=&quot;family&quot;</span></code> derives a CAZy class column when the hit table does not
+carry one, while <code class="docutils literal notranslate"><span class="pre">level=&quot;class&quot;</span></code> uses the supplied class labels.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="thetaverse.cazyme.read_hmmsearch_domains">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.cazyme.</span></span><span class="sig-name descname"><span class="pre">read_hmmsearch_domains</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">genome_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tool_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">database_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_evalue</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-15</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_hmm_coverage</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.35</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter_hits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/cazyme/_hmmer.py#L39-L160"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.cazyme.read_hmmsearch_domains" title="Link to this definition">#</a></dt>
+<dd><p>Read hmmsearch –domtblout without inventing dbCAN ensemble consensus.</p>
+<p>Target is the protein, query is the HMM. hmmscan is deliberately rejected.
+Inclusive HMM coverage is (hmm_to - hmm_from + 1) / model_length. Default
+filtering uses strict independent E-value &lt; threshold and coverage &gt; cutoff.
+Coordinates are protein-domain, never contig coordinates. Every native field
+and raw row is retained; filtered-out rows remain in the native-table payload.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="thetaverse.cazyme.cgc_substrate_context">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.cazyme.</span></span><span class="sig-name descname"><span class="pre">cgc_substrate_context</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cgc</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">substrates</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/cazyme/_summary.py#L92-L124"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.cazyme.cgc_substrate_context" title="Link to this definition">#</a></dt>
+<dd><p>Join explicit genome/cluster keys while retaining conflicting methods.</p>
+<p>cgc uses genome_id/cluster_id/gene_id. substrates uses genome_id/entity_id/
+feature_id/evidence_method from read_substrates. Unknown cluster references
+fail. Missing predictions remain missing, rather than being a negative assay.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="thetaverse.cazyme.summarize_cazyme_evidence">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.cazyme.</span></span><span class="sig-name descname"><span class="pre">summarize_cazyme_evidence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">evidence</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_methods</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/cazyme/_summary.py#L10-L89"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.cazyme.summarize_cazyme_evidence" title="Link to this definition">#</a></dt>
+<dd><p>Count gene-family pairs after an explicit distinct-method threshold.</p>
+<p>Input is overview/domain evidence, not abundance. Repeated domain hits and
+independent methods do not each become additional genes. Domain coordinates
+are protein intervals; absent intervals remain unknown. A retained family
+is a prediction, not an enzyme-activity measurement.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="thetaverse.mge.read_mobile_elements">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.mge.</span></span><span class="sig-name descname"><span class="pre">read_mobile_elements</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">tool</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tool_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">database_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/mge/_elements.py#L45-L63"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.mge.read_mobile_elements" title="Link to this definition">#</a></dt>
+<dd><p>Read a canonical element TSV, including IS/ICE/transposon evidence.</p>
+<p>Required columns: genome_id, contig_id, element_id, mge_type, start, end.
+Coordinates MUST already be zero-based half-open; a coordinate_system column
+with this exact value is required. This is a data interchange reader, not an
+IS/ICE/transposon prediction algorithm or a parser for every native caller.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="thetaverse.mge.read_integronfinder">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.mge.</span></span><span class="sig-name descname"><span class="pre">read_integronfinder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">genome_id</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tool_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">database_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/mge/_elements.py#L66-L82"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.mge.read_integronfinder" title="Link to this definition">#</a></dt>
+<dd><p>Read IntegronFinder .integrons element rows; preserve complete/CALIN/In0.</p>
+<p>The input is for one genome. pos_beg/pos_end remain native inclusive
+coordinates; they are not accepted by link_gene_elements until explicitly
+normalized. CALIN is not relabelled as a complete integron.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="thetaverse.mge.link_gene_elements">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.mge.</span></span><span class="sig-name descname"><span class="pre">link_gene_elements</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">genes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">elements</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_overlap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/mge/_elements.py#L85-L169"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.mge.link_gene_elements" title="Link to this definition">#</a></dt>
+<dd><p>Link a gene to elements on the same explicitly assigned genome/contig.</p>
+<p>Both inputs require coordinate_system=’0-based-half-open’. Return the
+fraction of each gene covered by each element. No long-range host, Hi-C,
+horizontal transfer or causal inference is performed.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="thetaverse.mge.normalize_element_intervals">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.mge.</span></span><span class="sig-name descname"><span class="pre">normalize_element_intervals</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">elements</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">coordinate_system</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/mge/_elements.py#L13-L42"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.mge.normalize_element_intervals" title="Link to this definition">#</a></dt>
+<dd><p>Explicitly normalize element start/end; archive native input in attrs.</p>
+<p>coordinate_system must be 1-based-inclusive or 0-based-half-open. A native
+producer label alone is not sufficient. This does not discover elements or
+infer the origin convention of IntegronFinder/CGC native coordinates.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="thetaverse.vf.read_vfdb_chunked">
+<span class="sig-prename descclassname"><span class="pre">thetaverse.vf.</span></span><span class="sig-name descname"><span class="pre">read_vfdb_chunked</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">chunksize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">table</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'raw'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_identity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_evalue</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sep</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'\t'</span></span></em><span class="sig-paren">)</span><a class="reference external" href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/src/thetaverse/arg/_vfdb.py#L246-L409"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#thetaverse.vf.read_vfdb_chunked" title="Link to this definition">#</a></dt>
+<dd><p>Stream VFDB raw <code class="docutils literal notranslate"><span class="pre">.m8</span></code> or long-hit rows without materialising a table.</p>
+<p>Raw DIAMOND/BLAST output is parsed line by line and deduplicated per query
+exactly like <code class="xref py py-func docutils literal notranslate"><span class="pre">read_vfdb()</span></code>; each block contains canonical query,
+identity/e-value and VFDB category fields. <code class="docutils literal notranslate"><span class="pre">table=&quot;hits&quot;</span></code> streams the
+workflow’s already-harmonised hit table with pandas chunking. Count
+matrices are intentionally rejected because they are compact and carry no
+per-hit information. Repeated rows in different blocks remain visible for
+explicit downstream aggregation.</p>
+</dd></dl>
+
+<p><code class="docutils literal notranslate"><span class="pre">tv.vf.read_vfdb</span></code> reuses the established VFDB reader; it does not introduce a
+new VF caller or an automatically complete gene-to-MAG relation.</p>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="enzyme.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Enzyme task</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="mag.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">MAG task</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#catalogue-input-and-comparisons">Catalogue input and comparisons</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.Catalogue"><code class="docutils literal notranslate"><span class="pre">Catalogue</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.Catalogue.add_annotations"><code class="docutils literal notranslate"><span class="pre">Catalogue.add_annotations()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.Catalogue.add_gene_clusters"><code class="docutils literal notranslate"><span class="pre">Catalogue.add_gene_clusters()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.Catalogue.annotation_status"><code class="docutils literal notranslate"><span class="pre">Catalogue.annotation_status()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.Catalogue.profile"><code class="docutils literal notranslate"><span class="pre">Catalogue.profile()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.Catalogue.to_mtdata"><code class="docutils literal notranslate"><span class="pre">Catalogue.to_mtdata()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.Catalogue.from_mtdata"><code class="docutils literal notranslate"><span class="pre">Catalogue.from_mtdata()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.CatalogueComparison"><code class="docutils literal notranslate"><span class="pre">CatalogueComparison</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.from_gcmeta"><code class="docutils literal notranslate"><span class="pre">from_gcmeta()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.compare_biomes"><code class="docutils literal notranslate"><span class="pre">compare_biomes()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.core_genes"><code class="docutils literal notranslate"><span class="pre">core_genes()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.core_prevalent_genes"><code class="docutils literal notranslate"><span class="pre">core_prevalent_genes()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.functional_enrichment"><code class="docutils literal notranslate"><span class="pre">functional_enrichment()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.catalogue.taxonomy_function_distribution"><code class="docutils literal notranslate"><span class="pre">taxonomy_function_distribution()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#environmental-metadata">Environmental metadata</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.metadata.normalize_gcmeta"><code class="docutils literal notranslate"><span class="pre">normalize_gcmeta()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.metadata.align_metadata"><code class="docutils literal notranslate"><span class="pre">align_metadata()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.metadata.validate_environment"><code class="docutils literal notranslate"><span class="pre">validate_environment()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#native-annotation-evidence">Native annotation evidence</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.bgc.read_antismash"><code class="docutils literal notranslate"><span class="pre">read_antismash()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.bgc.read_gecco"><code class="docutils literal notranslate"><span class="pre">read_gecco()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.defense.read_defensefinder"><code class="docutils literal notranslate"><span class="pre">read_defensefinder()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.defense.read_padloc"><code class="docutils literal notranslate"><span class="pre">read_padloc()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.cazyme.read_dbcan_annotations"><code class="docutils literal notranslate"><span class="pre">read_dbcan_annotations()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.cazyme.read_cgc"><code class="docutils literal notranslate"><span class="pre">read_cgc()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.cazyme.read_substrates"><code class="docutils literal notranslate"><span class="pre">read_substrates()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.cazyme.read_dbcan_chunked"><code class="docutils literal notranslate"><span class="pre">read_dbcan_chunked()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.cazyme.read_hmmsearch_domains"><code class="docutils literal notranslate"><span class="pre">read_hmmsearch_domains()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.cazyme.cgc_substrate_context"><code class="docutils literal notranslate"><span class="pre">cgc_substrate_context()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.cazyme.summarize_cazyme_evidence"><code class="docutils literal notranslate"><span class="pre">summarize_cazyme_evidence()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.mge.read_mobile_elements"><code class="docutils literal notranslate"><span class="pre">read_mobile_elements()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.mge.read_integronfinder"><code class="docutils literal notranslate"><span class="pre">read_integronfinder()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.mge.link_gene_elements"><code class="docutils literal notranslate"><span class="pre">link_gene_elements()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.mge.normalize_element_intervals"><code class="docutils literal notranslate"><span class="pre">normalize_element_intervals()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thetaverse.vf.read_vfdb_chunked"><code class="docutils literal notranslate"><span class="pre">read_vfdb_chunked()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By ThetaVerse developers
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, ThetaVerse developers.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer"><div class="tv-footer">
+  <div class="tv-footer__grid">
+    <div class="tv-footer__brand">
+      <a class="tv-footer__logo" href="../index.html"><img src="../_static/thetaverse-reference-lockup.png" alt="ThetaVerse" width="211" height="44"></a>
+      <p>Relation-aware, provenance-preserving MAG analysis on the dev line.</p>
+      <p class="tv-footer__meta"><span class="tv-badge">Dev channel</span> Python 3.12</p>
+    </div>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-learn">
+      <h2 id="tv-footer-learn">Learn</h2>
+      <a href="../install.html">Installation</a>
+      <a href="../tutorials/mag/index.html">MAG notebook tutorial</a>
+      <a href="../tutorials/index.html">All tutorials</a>
+      <a href="../usage/index.html">How-to guides</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-reference">
+      <h2 id="tv-footer-reference">Reference</h2>
+      <a href="index.html">API</a>
+      <a href="../usage/objects.html">Data objects</a>
+      <a href="../usage/thetaspec.html">ThetaSpec</a>
+      <a href="../troubleshooting/index.html">Troubleshooting</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-project">
+      <h2 id="tv-footer-project">Project</h2>
+      <a href="../developer/index.html">Development</a>
+      <a href="../changelog/index.html">Changelog</a>
+      <a href="../usage/evidence.html">Evidence limits</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse">source repository</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-community">
+      <h2 id="tv-footer-community">Community</h2>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/issues">Issues</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/discussions">Discussions</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/blob/main/CONTRIBUTING.md">Contributing</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
+    </nav>
+  </div>
+  <div class="tv-footer__bottom">
+    <span>© 2026 ThetaVerse developers</span>
+    <span>BSD 3-Clause</span>
+  </div>
+</div>
+  </footer>
+  </body>
+</html>

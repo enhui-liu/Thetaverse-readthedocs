@@ -1,0 +1,42 @@
+{
+  "golden_fixtures": [
+    {
+      "path": "tests\\data\\s0_s1\\expected.json",
+      "sha256": "fd7ee78022ba9eccfb92a7c57eb401276d4d8b2ea80d80f3c6cfe8fb32230a25",
+      "bytes": 113,
+      "origin": "constructed golden fixture; no biological claim"
+    },
+    {
+      "path": "tests\\data\\s0_s1\\gtdbtk.bac120.summary.tsv",
+      "sha256": "035def045f9f7b453d50c321257f2e12d31ac8f19c2fcb2e2274bcd4d56ae125",
+      "bytes": 146,
+      "origin": "constructed golden fixture; no biological claim"
+    },
+    {
+      "path": "tests\\data\\s0_s1\\merged_metaphlan.tsv",
+      "sha256": "dc38673eaca552c616d6de0e9d819e78592c5d662454a249d010636f4031db4f",
+      "bytes": 79,
+      "origin": "constructed golden fixture; no biological claim"
+    },
+    {
+      "path": "tests\\data\\s0_s1\\native_metaphlan.tsv",
+      "sha256": "0e8af2141a7c9acb3bf27fa57729574e44dc89ab2b9583958f8be45696e6c526",
+      "bytes": 182,
+      "origin": "constructed golden fixture; no biological claim"
+    }
+  ],
+  "numerical_reference": "independent Gower centered Gram matrix for Euclidean coordinates; no sign-sensitive axis comparison",
+  "historical_evidence_root": "../ThetaVerse_基准与注释实验_20261105",
+  "raw_CAMI_49_samples": {
+    "status": "not prepared, confirmed by user",
+    "new_run": false
+  },
+  "datasets_pending": [
+    "two independent mock communities",
+    "three CAMI complexity settings with reads and truth",
+    "at least 30 independent wastewater and receiving-water samples with covariates",
+    "GCMeta official annotation plus performed-assay coverage"
+  ],
+  "download_rule": "no automatic large data downloads or remote execution in S0/S1",
+  "tool_database_lock": "historical snapshots retained as references; new tool/DB versions must be supplied explicitly and content hashed for verified caching"
+}

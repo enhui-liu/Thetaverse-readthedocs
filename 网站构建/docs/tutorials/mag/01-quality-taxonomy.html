@@ -1,0 +1,1436 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Check quality, taxonomy and pairwise ANI/AF &#8212; ThetaVerse dev</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=1a7cc8ec" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=9453eeee"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'tutorials/mag/01-quality-taxonomy';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/site.js?v=d761f9e7"></script>
+    <link rel="canonical" href="https://thetaverse.readthedocs.io/en/latest/tutorials/mag/01-quality-taxonomy.html" />
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Compare four retained MAGs across eight samples" href="02-abundance-comparison.html" />
+    <link rel="prev" title="Screen six MAGs for a first quality decision" href="00-start-here.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.4" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  <meta name="theme-color" content="#faf8f8">
+  <meta name="description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+  <link rel="canonical" href="https://thetaverse-readthedocs.readthedocs.io/en/latest/tutorials/mag/01-quality-taxonomy.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Check quality, taxonomy and pairwise ANI/AF">
+  <meta property="og:description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+  <meta property="og:url" content="https://thetaverse-readthedocs.readthedocs.io/en/latest/tutorials/mag/01-quality-taxonomy.html">
+  <meta property="og:image" content="https://thetaverse-readthedocs.readthedocs.io/en/latest/_static/thetaverse-reference-lockup.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Check quality, taxonomy and pairwise ANI/AF">
+  <meta name="twitter:description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item"><nav class="tv-nav-brand-nav" aria-label="ThetaVerse home navigation"><a class="tv-nav-brand" href="../../index.html" aria-label="ThetaVerse home"><img src="../../_static/thetaverse-reference-lockup.png" alt="ThetaVerse" width="211" height="44"></a></nav></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item"><nav aria-label="Primary navigation">
+  <ul class="tv-nav">
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../../index.html">Overview</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../../get_started/index.html">Getting started</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../index.html" aria-current="page">Tutorials</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../../usage/index.html">How-to guides</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../../api/index.html">API reference</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../../developer/index.html">Development</a>
+      </li>
+    
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><a class="tv-nav-install" href="../../install.html">Install dev</a></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item"><nav aria-label="Primary navigation">
+  <ul class="tv-nav">
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../../index.html">Overview</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../../get_started/index.html">Getting started</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../index.html" aria-current="page">Tutorials</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../../usage/index.html">How-to guides</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../../api/index.html">API reference</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../../developer/index.html">Development</a>
+      </li>
+    
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><a class="tv-nav-install" href="../../install.html">Install dev</a></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">ThetaVerse dev</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-links bd-docs-nav" aria-label="Main">
+  <div class="bd-toc-item navbar-nav active">
+    <ul class="nav bd-sidenav">
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../../index.html">Overview</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../../get_started/index.html">Getting started</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1 current active">
+          
+            <a class="reference internal" href="../index.html" aria-current="page">Tutorials</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../../usage/index.html">How-to guides</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../../api/index.html">API reference</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../../developer/index.html">Development</a>
+          
+        </li>
+      
+    </ul>
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/docs/tutorials/mag/01-quality-taxonomy.ipynb?plain=1" target="_blank"
+   class="btn btn-sm btn-source-file-button"
+   title="Show source"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-code"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/tutorials/mag/01-quality-taxonomy.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Check quality, taxonomy and pairwise ANI/AF</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#load-quality-and-taxonomy-reports">Load quality and taxonomy reports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#apply-the-score-and-high-quality-screens">Apply the score and high-quality screens</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check-which-mimag-fields-are-missing">Check which MIMAG fields are missing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#join-quality-and-taxonomy-by-mag-id">Join quality and taxonomy by MAG ID</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#screen-ani-af-among-retained-mags">Screen ANI/AF among retained MAGs</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="check-quality-taxonomy-and-pairwise-ani-af">
+<span id="check-quality-taxonomy-and-pairwise-aniaf"></span><h1>Check quality, taxonomy and pairwise ANI/AF<a class="headerlink" href="#check-quality-taxonomy-and-pairwise-ani-af" title="Link to this heading">#</a></h1>
+<p>Six synthetic MAG records let you inspect what each report contributes before choosing a retained set. You will apply the quality-score cutoff, join taxonomy by MAG identifier, expose missing MIMAG marker fields and screen ANI/AF among the retained genomes. The result is a review table and screening plots, not a dereplication or genome-certification procedure.</p>
+<p>The quality, taxonomy and pairwise-identity rows were generated for teaching. They were not produced by those tools.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">thetaverse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTML</span><span class="p">,</span> <span class="n">display</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">show_table</span><span class="p">(</span><span class="n">frame</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Display deterministic text and HTML tables without an empty index header."""</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">):</span>
+        <span class="n">frame</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">to_frame</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">):</span>
+        <span class="n">frame</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">RangeIndex</span><span class="p">):</span>
+        <span class="n">frame</span> <span class="o">=</span> <span class="n">frame</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+    <span class="n">frame</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">to_string</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">HTML</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">to_html</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)))</span>
+
+<span class="c1"># The package loader is the only fixture loader. These tiny temporary TSV files</span>
+<span class="c1"># adapt its in-memory tables to the public readers, which currently accept paths.</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">mag_tutorial</span><span class="p">()</span>
+<span class="n">_materialized</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"thetaverse-mag-tutorial-"</span><span class="p">)</span>
+<span class="n">DATA</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">_materialized</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<span class="n">_TABLE_FILES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"samples"</span><span class="p">:</span> <span class="s2">"samples.tsv"</span><span class="p">,</span>
+    <span class="s2">"assemblies"</span><span class="p">:</span> <span class="s2">"assemblies.tsv"</span><span class="p">,</span>
+    <span class="s2">"assembly_samples"</span><span class="p">:</span> <span class="s2">"assembly_samples.tsv"</span><span class="p">,</span>
+    <span class="s2">"mag_quality"</span><span class="p">:</span> <span class="s2">"mag_quality.tsv"</span><span class="p">,</span>
+    <span class="s2">"coverm_wide"</span><span class="p">:</span> <span class="s2">"coverm_wide.tsv"</span><span class="p">,</span>
+    <span class="s2">"taxonomy"</span><span class="p">:</span> <span class="s2">"gtdbtk.bac120.summary.tsv"</span><span class="p">,</span>
+    <span class="s2">"ani"</span><span class="p">:</span> <span class="s2">"ani.tsv"</span><span class="p">,</span>
+    <span class="s2">"contigs"</span><span class="p">:</span> <span class="s2">"contigs.tsv"</span><span class="p">,</span>
+    <span class="s2">"genes"</span><span class="p">:</span> <span class="s2">"genes.tsv"</span><span class="p">,</span>
+    <span class="s2">"membership"</span><span class="p">:</span> <span class="s2">"membership.tsv"</span><span class="p">,</span>
+    <span class="s2">"bakta"</span><span class="p">:</span> <span class="s2">"bakta_merged.tsv"</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="k">for</span> <span class="n">attribute</span><span class="p">,</span> <span class="n">filename</span> <span class="ow">in</span> <span class="n">_TABLE_FILES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="nb">getattr</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">attribute</span><span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span>
+        <span class="n">DATA</span> <span class="o">/</span> <span class="n">filename</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">lineterminator</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
+    <span class="p">)</span>
+<span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="s2">"dbcan"</span><span class="p">)</span><span class="o">.</span><span class="n">mkdir</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">mag</span><span class="p">,</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">dbcan</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">frame</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span>
+        <span class="n">DATA</span> <span class="o">/</span> <span class="s2">"dbcan"</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">mag</span><span class="si">}</span><span class="s2">.overview.tsv"</span><span class="p">,</span>
+        <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span>
+        <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">lineterminator</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">tutorial_output_dir</span><span class="p">(</span><span class="n">slug</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Keep CI's inventory location while allowing installed-wheel use elsewhere."""</span>
+    <span class="n">cwd</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="p">(</span><span class="n">cwd</span><span class="p">,</span> <span class="o">*</span><span class="n">cwd</span><span class="o">.</span><span class="n">parents</span><span class="p">):</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">candidate</span> <span class="o">/</span> <span class="s2">"docs"</span> <span class="o">/</span> <span class="s2">"tutorials"</span> <span class="o">/</span> <span class="s2">"mag"</span><span class="p">)</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+            <span class="k">return</span> <span class="n">candidate</span> <span class="o">/</span> <span class="s2">"docs"</span> <span class="o">/</span> <span class="s2">"tutorials"</span> <span class="o">/</span> <span class="s2">"output"</span> <span class="o">/</span> <span class="s2">"mag"</span> <span class="o">/</span> <span class="n">slug</span>
+    <span class="k">return</span> <span class="n">cwd</span> <span class="o">/</span> <span class="s2">"output"</span> <span class="o">/</span> <span class="n">slug</span>
+
+
+<span class="n">OUT</span> <span class="o">=</span> <span class="n">tutorial_output_dir</span><span class="p">(</span><span class="s2">"01-quality-taxonomy"</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">OUT</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">OUT</span><span class="p">)</span>
+<span class="n">OUT</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"figure.dpi"</span><span class="p">:</span> <span class="mi">120</span><span class="p">,</span>
+        <span class="s2">"savefig.dpi"</span><span class="p">:</span> <span class="mi">180</span><span class="p">,</span>
+        <span class="s2">"axes.spines.top"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"axes.spines.right"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"axes.titleweight"</span><span class="p">:</span> <span class="s2">"bold"</span><span class="p">,</span>
+        <span class="s2">"font.size"</span><span class="p">:</span> <span class="mi">10</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="load-quality-and-taxonomy-reports">
+<h2>Load quality and taxonomy reports<a class="headerlink" href="#load-quality-and-taxonomy-reports" title="Link to this heading">#</a></h2>
+<p>The quality reader normalizes common genome-quality column names. The taxonomy
+reader keeps MAGs as rows and taxonomic assignments as presence/absence
+features. Neither reader turns a MAG row into a sample replicate. Sample-level
+inference will wait until the abundance notebook, where the rows really are
+samples.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">samples</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="s2">"samples.tsv"</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"sample_id"</span><span class="p">)</span>
+<span class="n">quality</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">mag</span><span class="o">.</span><span class="n">read_mag_quality</span><span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="s2">"mag_quality.tsv"</span><span class="p">)</span>
+<span class="n">taxonomy</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">taxonomy</span><span class="o">.</span><span class="n">read_gtdbtk</span><span class="p">(</span>
+    <span class="n">DATA</span> <span class="o">/</span> <span class="s2">"gtdbtk.bac120.summary.tsv"</span><span class="p">,</span>
+    <span class="n">rank</span><span class="o">=</span><span class="s2">"phylum"</span><span class="p">,</span>
+    <span class="n">drop_unclassified</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+    <span class="n">tool_version</span><span class="o">=</span><span class="s2">"synthetic-fixture"</span><span class="p">,</span>
+    <span class="n">database_version</span><span class="o">=</span><span class="s2">"synthetic-gtdb-1"</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"samples=</span><span class="si">{</span><span class="n">samples</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">, quality=</span><span class="si">{</span><span class="n">quality</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">, taxonomy=</span><span class="si">{</span><span class="n">taxonomy</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">show_table</span><span class="p">(</span><span class="n">quality</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>samples=(8, 3), quality=(6, 4), taxonomy=(6, 4)
+genome  completeness  contamination  genome_size
+ MAG01          96.0            1.2      2100000
+ MAG02          92.0            2.5      1850000
+ MAG03          88.0            4.0      2400000
+ MAG04          76.0            6.5      1550000
+ MAG05          42.0           13.5       850000
+ MAG06          98.0            0.7      2250000
+</pre></div>
+</div>
+<div class="output text_html"><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>genome</th>
+      <th>completeness</th>
+      <th>contamination</th>
+      <th>genome_size</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>MAG01</td>
+      <td>96.0</td>
+      <td>1.2</td>
+      <td>2100000</td>
+    </tr>
+    <tr>
+      <td>MAG02</td>
+      <td>92.0</td>
+      <td>2.5</td>
+      <td>1850000</td>
+    </tr>
+    <tr>
+      <td>MAG03</td>
+      <td>88.0</td>
+      <td>4.0</td>
+      <td>2400000</td>
+    </tr>
+    <tr>
+      <td>MAG04</td>
+      <td>76.0</td>
+      <td>6.5</td>
+      <td>1550000</td>
+    </tr>
+    <tr>
+      <td>MAG05</td>
+      <td>42.0</td>
+      <td>13.5</td>
+      <td>850000</td>
+    </tr>
+    <tr>
+      <td>MAG06</td>
+      <td>98.0</td>
+      <td>0.7</td>
+      <td>2250000</td>
+    </tr>
+  </tbody>
+</table></div></div>
+</div>
+<p>The six quality rows and six taxonomy rows share the same MAG identifiers.
+That alignment is a prerequisite for every later join. If a real project has
+<code class="docutils literal notranslate"><span class="pre">bin.1</span></code> in one report and <code class="docutils literal notranslate"><span class="pre">MAG01</span></code> in another, the mismatch must be resolved with
+an explicit mapping. Guessing from row order would silently attach evidence to
+the wrong genome.</p>
+</section>
+<section id="apply-the-score-and-high-quality-screens">
+<h2>Apply the score and high-quality screens<a class="headerlink" href="#apply-the-score-and-high-quality-screens" title="Link to this heading">#</a></h2>
+<p>The historical quality score is completeness minus five times contamination.
+It is useful for ranking and screening, but it is not the same as the high-quality
+screen. The default high screen requires at least 90 percent completeness and at
+most 5 percent contamination. The score filter uses a separate threshold of 50.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">summary</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">mag</span><span class="o">.</span><span class="n">summarize_mag_quality</span><span class="p">(</span>
+    <span class="n">quality</span><span class="p">,</span>
+    <span class="n">high_completeness</span><span class="o">=</span><span class="mf">90.0</span><span class="p">,</span>
+    <span class="n">high_contamination</span><span class="o">=</span><span class="mf">5.0</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">retained</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">mag</span><span class="o">.</span><span class="n">filter_mags_by_quality</span><span class="p">(</span><span class="n">quality</span><span class="p">,</span> <span class="n">min_score</span><span class="o">=</span><span class="mf">50.0</span><span class="p">)</span>
+<span class="n">retained_ids</span> <span class="o">=</span> <span class="n">retained</span><span class="p">[</span><span class="s2">"genome"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+
+<span class="n">show_table</span><span class="p">(</span><span class="n">summary</span><span class="p">[[</span><span class="s2">"genome"</span><span class="p">,</span> <span class="s2">"completeness"</span><span class="p">,</span> <span class="s2">"contamination"</span><span class="p">,</span> <span class="s2">"quality_score"</span><span class="p">,</span> <span class="s2">"quality_tier"</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"retained by score &gt;= 50:"</span><span class="p">,</span> <span class="n">retained_ids</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">retained_ids</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"MAG01"</span><span class="p">,</span> <span class="s2">"MAG02"</span><span class="p">,</span> <span class="s2">"MAG03"</span><span class="p">,</span> <span class="s2">"MAG06"</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>genome  completeness  contamination  quality_score  quality_tier
+ MAG01          96.0            1.2           90.0   high-screen
+ MAG02          92.0            2.5           79.5   high-screen
+ MAG03          88.0            4.0           68.0 medium-screen
+ MAG04          76.0            6.5           43.5 medium-screen
+ MAG05          42.0           13.5          -25.5    low-screen
+ MAG06          98.0            0.7           94.5   high-screen
+retained by score &gt;= 50: ['MAG01', 'MAG02', 'MAG03', 'MAG06']
+</pre></div>
+</div>
+<div class="output text_html"><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>genome</th>
+      <th>completeness</th>
+      <th>contamination</th>
+      <th>quality_score</th>
+      <th>quality_tier</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>MAG01</td>
+      <td>96.0</td>
+      <td>1.2</td>
+      <td>90.0</td>
+      <td>high-screen</td>
+    </tr>
+    <tr>
+      <td>MAG02</td>
+      <td>92.0</td>
+      <td>2.5</td>
+      <td>79.5</td>
+      <td>high-screen</td>
+    </tr>
+    <tr>
+      <td>MAG03</td>
+      <td>88.0</td>
+      <td>4.0</td>
+      <td>68.0</td>
+      <td>medium-screen</td>
+    </tr>
+    <tr>
+      <td>MAG04</td>
+      <td>76.0</td>
+      <td>6.5</td>
+      <td>43.5</td>
+      <td>medium-screen</td>
+    </tr>
+    <tr>
+      <td>MAG05</td>
+      <td>42.0</td>
+      <td>13.5</td>
+      <td>-25.5</td>
+      <td>low-screen</td>
+    </tr>
+    <tr>
+      <td>MAG06</td>
+      <td>98.0</td>
+      <td>0.7</td>
+      <td>94.5</td>
+      <td>high-screen</td>
+    </tr>
+  </tbody>
+</table></div></div>
+</div>
+<p>Four MAGs pass the score filter. MAG04 and MAG05 remain in the source reports but
+are excluded from the downstream abundance view. MAG04 illustrates an important
+distinction: it passes the medium completeness and contamination screen but its
+weighted quality score is below 50. This is a deliberate analysis choice, not a
+deletion of inconvenient evidence. A sensitivity analysis can put either MAG back
+and show how the result changes.</p>
+<p>Changing <code class="docutils literal notranslate"><span class="pre">min_score</span></code> changes the feature universe before normalization. That can
+change both the relative abundances and the number of features tested later, so
+the threshold belongs in the run manifest.</p>
+</section>
+<section id="check-which-mimag-fields-are-missing">
+<h2>Check which MIMAG fields are missing<a class="headerlink" href="#check-which-mimag-fields-are-missing" title="Link to this heading">#</a></h2>
+<p>MIMAG high-quality evidence requires more than completeness and contamination.
+The implementation also asks for 5S, 16S and 23S rRNA evidence, tRNA count and
+strain heterogeneity. The canonical quality reader does not invent those fields.
+The honest result here is <code class="docutils literal notranslate"><span class="pre">insufficient_evidence</span></code>, even for MAGs that pass the
+cheaper high screen.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">mimag</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">mag</span><span class="o">.</span><span class="n">summarize_mimag_quality</span><span class="p">(</span><span class="n">quality</span><span class="p">)</span>
+<span class="n">show_table</span><span class="p">(</span><span class="n">mimag</span><span class="p">[[</span><span class="s2">"genome"</span><span class="p">,</span> <span class="s2">"mimag_high_status"</span><span class="p">,</span> <span class="s2">"mimag_quality_tier"</span><span class="p">]])</span>
+<span class="k">assert</span> <span class="n">mimag</span><span class="p">[</span><span class="s2">"mimag_high_status"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"insufficient_evidence"</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>genome     mimag_high_status mimag_quality_tier
+ MAG01 insufficient_evidence      medium-screen
+ MAG02 insufficient_evidence      medium-screen
+ MAG03 insufficient_evidence      medium-screen
+ MAG04 insufficient_evidence      medium-screen
+ MAG05 insufficient_evidence         low-screen
+ MAG06 insufficient_evidence      medium-screen
+</pre></div>
+</div>
+<div class="output text_html"><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>genome</th>
+      <th>mimag_high_status</th>
+      <th>mimag_quality_tier</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>MAG01</td>
+      <td>insufficient_evidence</td>
+      <td>medium-screen</td>
+    </tr>
+    <tr>
+      <td>MAG02</td>
+      <td>insufficient_evidence</td>
+      <td>medium-screen</td>
+    </tr>
+    <tr>
+      <td>MAG03</td>
+      <td>insufficient_evidence</td>
+      <td>medium-screen</td>
+    </tr>
+    <tr>
+      <td>MAG04</td>
+      <td>insufficient_evidence</td>
+      <td>medium-screen</td>
+    </tr>
+    <tr>
+      <td>MAG05</td>
+      <td>insufficient_evidence</td>
+      <td>low-screen</td>
+    </tr>
+    <tr>
+      <td>MAG06</td>
+      <td>insufficient_evidence</td>
+      <td>medium-screen</td>
+    </tr>
+  </tbody>
+</table></div></div>
+</div>
+<p>This is a useful result, not a failed tutorial. A real high-quality claim needs
+the underlying marker report and database context. Supplying completeness and
+contamination alone cannot certify a MAG, and a missing column must not be
+silently filled with a passing value.</p>
+</section>
+<section id="join-quality-and-taxonomy-by-mag-id">
+<h2>Join quality and taxonomy by MAG ID<a class="headerlink" href="#join-quality-and-taxonomy-by-mag-id" title="Link to this heading">#</a></h2>
+<p>The next table joins the normalized quality summary to the full taxonomic
+lineage on the MAG identifier. The plot makes the two screening axes visible.
+Points above the horizontal line have too much contamination for the high
+screen; points left of the vertical line have too little completeness.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lineage</span> <span class="o">=</span> <span class="n">taxonomy</span><span class="o">.</span><span class="n">obs</span><span class="p">[[</span><span class="s2">"classification"</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">lineage</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s2">"genome"</span>
+<span class="n">review</span> <span class="o">=</span> <span class="n">summary</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">lineage</span><span class="p">,</span> <span class="n">left_on</span><span class="o">=</span><span class="s2">"genome"</span><span class="p">,</span> <span class="n">right_index</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="s2">"one_to_one"</span><span class="p">)</span>
+<span class="n">review</span><span class="p">[</span><span class="s2">"retained"</span><span class="p">]</span> <span class="o">=</span> <span class="n">review</span><span class="p">[</span><span class="s2">"genome"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">retained_ids</span><span class="p">)</span>
+<span class="n">show_table</span><span class="p">(</span><span class="n">review</span><span class="p">[[</span><span class="s2">"genome"</span><span class="p">,</span> <span class="s2">"quality_tier"</span><span class="p">,</span> <span class="s2">"retained"</span><span class="p">,</span> <span class="s2">"classification"</span><span class="p">]])</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">7.8</span><span class="p">,</span> <span class="mf">4.8</span><span class="p">))</span>
+<span class="n">colors</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"high-screen"</span><span class="p">:</span> <span class="s2">"#711e24"</span><span class="p">,</span> <span class="s2">"medium-screen"</span><span class="p">:</span> <span class="s2">"#b35a63"</span><span class="p">,</span> <span class="s2">"low-screen"</span><span class="p">:</span> <span class="s2">"#8d8588"</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">tier</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">summary</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"quality_tier"</span><span class="p">):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span>
+        <span class="n">group</span><span class="p">[</span><span class="s2">"completeness"</span><span class="p">],</span>
+        <span class="n">group</span><span class="p">[</span><span class="s2">"contamination"</span><span class="p">],</span>
+        <span class="n">s</span><span class="o">=</span><span class="mi">70</span><span class="p">,</span>
+        <span class="n">color</span><span class="o">=</span><span class="n">colors</span><span class="p">[</span><span class="n">tier</span><span class="p">],</span>
+        <span class="n">label</span><span class="o">=</span><span class="n">tier</span><span class="p">,</span>
+        <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span>
+        <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
+    <span class="p">)</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">summary</span><span class="o">.</span><span class="n">itertuples</span><span class="p">():</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">genome</span><span class="p">,</span> <span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">completeness</span><span class="p">,</span> <span class="n">row</span><span class="o">.</span><span class="n">contamination</span><span class="p">),</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">textcoords</span><span class="o">=</span><span class="s2">"offset points"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#711e24"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#711e24"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Completeness (%)"</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Contamination (%)"</span><span class="p">,</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"Completeness and contamination high screen"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"mag_quality_screen.png"</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">"tight"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="n">review</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"quality_taxonomy_review.tsv"</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>genome  quality_tier  retained                                                                                                                        classification
+ MAG01   high-screen      True                  d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Bacteroidales;f__Bacteroidaceae;g__Bacteroides;s__Bacteroides fragilis
+ MAG02   high-screen      True d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Pseudomonadaceae;g__Pseudomonas;s__Pseudomonas aeruginosa
+ MAG03 medium-screen      True                                     d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus subtilis
+ MAG04 medium-screen     False  d__Bacteria;p__Actinomycetota;c__Actinomycetia;o__Mycobacteriales;f__Mycobacteriaceae;g__Mycobacterium;s__Mycobacterium tuberculosis
+ MAG05    low-screen     False        d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Pseudomonadaceae;g__Pseudomonas;s__Pseudomonas sp.
+ MAG06   high-screen      True                       d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Bacteroidales;f__Prevotellaceae;g__Prevotella;s__Prevotella copri
+</pre></div>
+</div>
+<div class="output text_html"><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>genome</th>
+      <th>quality_tier</th>
+      <th>retained</th>
+      <th>classification</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>MAG01</td>
+      <td>high-screen</td>
+      <td>True</td>
+      <td>d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Bacteroidales;f__Bacteroidaceae;g__Bacteroides;s__Bacteroides fragilis</td>
+    </tr>
+    <tr>
+      <td>MAG02</td>
+      <td>high-screen</td>
+      <td>True</td>
+      <td>d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Pseudomonadaceae;g__Pseudomonas;s__Pseudomonas aeruginosa</td>
+    </tr>
+    <tr>
+      <td>MAG03</td>
+      <td>medium-screen</td>
+      <td>True</td>
+      <td>d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus subtilis</td>
+    </tr>
+    <tr>
+      <td>MAG04</td>
+      <td>medium-screen</td>
+      <td>False</td>
+      <td>d__Bacteria;p__Actinomycetota;c__Actinomycetia;o__Mycobacteriales;f__Mycobacteriaceae;g__Mycobacterium;s__Mycobacterium tuberculosis</td>
+    </tr>
+    <tr>
+      <td>MAG05</td>
+      <td>low-screen</td>
+      <td>False</td>
+      <td>d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Pseudomonadaceae;g__Pseudomonas;s__Pseudomonas sp.</td>
+    </tr>
+    <tr>
+      <td>MAG06</td>
+      <td>high-screen</td>
+      <td>True</td>
+      <td>d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Bacteroidales;f__Prevotellaceae;g__Prevotella;s__Prevotella copri</td>
+    </tr>
+  </tbody>
+</table></div><img alt="../../_images/e9730e3db70cba2a141f39203b427ee1624c36392dd1b5a0a443ea91f1d2376f.png" src="../../_images/e9730e3db70cba2a141f39203b427ee1624c36392dd1b5a0a443ea91f1d2376f.png" />
+</div>
+</div>
+<p>The quality plot is a screening view. It does not show assembly errors, strain
+heterogeneity, rRNA content or database uncertainty. Those limits are why the
+MIMAG table remains explicit and why the abundance notebook carries the retained
+identifier list forward rather than relying on the plot.</p>
+</section>
+<section id="screen-ani-af-among-retained-mags">
+<span id="screen-aniaf-among-retained-mags"></span><h2>Screen ANI/AF among retained MAGs<a class="headerlink" href="#screen-ani-af-among-retained-mags" title="Link to this heading">#</a></h2>
+<p>The ANI table provides pairwise evidence against references. The screen is
+restricted to queries in the retained MAG list, so the redundancy view and the
+abundance denominator use the same genome set. This screen uses
+ANI at least 98 percent and alignment fraction at least 0.8. Gene fraction is a
+separate measurement and is not inferred from alignment fraction. The fixture
+does not provide gene fraction, so the result is an ANI/AF hit filter, not a
+complete dereplication or clustering procedure.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ani</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">mag</span><span class="o">.</span><span class="n">read_ani_table</span><span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="s2">"ani.tsv"</span><span class="p">)</span>
+<span class="n">ani</span> <span class="o">=</span> <span class="n">ani</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">ani</span><span class="p">[</span><span class="s2">"query"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">retained_ids</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">ani_hits</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">mag</span><span class="o">.</span><span class="n">screen_ani_hits</span><span class="p">(</span>
+    <span class="n">ani</span><span class="p">,</span>
+    <span class="n">min_ani</span><span class="o">=</span><span class="mf">98.0</span><span class="p">,</span>
+    <span class="n">min_af</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">show_table</span><span class="p">(</span><span class="n">ani</span><span class="p">)</span>
+<span class="n">show_table</span><span class="p">(</span><span class="n">ani_hits</span><span class="p">[[</span><span class="s2">"query"</span><span class="p">,</span> <span class="s2">"reference"</span><span class="p">,</span> <span class="s2">"ani"</span><span class="p">,</span> <span class="s2">"af"</span><span class="p">]])</span>
+<span class="k">assert</span> <span class="n">ani_hits</span><span class="p">[</span><span class="s2">"query"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"MAG01"</span><span class="p">,</span> <span class="s2">"MAG06"</span><span class="p">]</span>
+<span class="n">ani_hits</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"ani_af_screen_hits.tsv"</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span> index query reference  ani  matches  fragments
+     0 MAG01     REF_A 99.2      920       1000
+     1 MAG02     REF_B 97.0      900       1000
+     2 MAG03     REF_C 98.5      500       1000
+     5 MAG06     REF_F 99.4      940       1000
+query reference  ani   af
+MAG01     REF_A 99.2 0.92
+MAG06     REF_F 99.4 0.94
+</pre></div>
+</div>
+<div class="output text_html"><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>index</th>
+      <th>query</th>
+      <th>reference</th>
+      <th>ani</th>
+      <th>matches</th>
+      <th>fragments</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>MAG01</td>
+      <td>REF_A</td>
+      <td>99.2</td>
+      <td>920</td>
+      <td>1000</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>MAG02</td>
+      <td>REF_B</td>
+      <td>97.0</td>
+      <td>900</td>
+      <td>1000</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>MAG03</td>
+      <td>REF_C</td>
+      <td>98.5</td>
+      <td>500</td>
+      <td>1000</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>MAG06</td>
+      <td>REF_F</td>
+      <td>99.4</td>
+      <td>940</td>
+      <td>1000</td>
+    </tr>
+  </tbody>
+</table></div><div class="output text_html"><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>query</th>
+      <th>reference</th>
+      <th>ani</th>
+      <th>af</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>MAG01</td>
+      <td>REF_A</td>
+      <td>99.2</td>
+      <td>0.92</td>
+    </tr>
+    <tr>
+      <td>MAG06</td>
+      <td>REF_F</td>
+      <td>99.4</td>
+      <td>0.94</td>
+    </tr>
+  </tbody>
+</table></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">7.8</span><span class="p">,</span> <span class="mf">4.6</span><span class="p">))</span>
+<span class="n">ani_plot</span> <span class="o">=</span> <span class="n">ani</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">af</span><span class="o">=</span><span class="n">ani</span><span class="p">[</span><span class="s2">"matches"</span><span class="p">]</span> <span class="o">/</span> <span class="n">ani</span><span class="p">[</span><span class="s2">"fragments"</span><span class="p">])</span>
+<span class="n">passed</span> <span class="o">=</span> <span class="n">ani_plot</span><span class="p">[</span><span class="s2">"query"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">ani_hits</span><span class="p">[</span><span class="s2">"query"</span><span class="p">])</span> <span class="o">&amp;</span> <span class="n">ani_plot</span><span class="p">[</span><span class="s2">"reference"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">ani_hits</span><span class="p">[</span><span class="s2">"reference"</span><span class="p">])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">ani_plot</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="o">~</span><span class="n">passed</span><span class="p">,</span> <span class="s2">"ani"</span><span class="p">],</span> <span class="n">ani_plot</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="o">~</span><span class="n">passed</span><span class="p">,</span> <span class="s2">"af"</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#8d8588"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"does not pass"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">ani_plot</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">passed</span><span class="p">,</span> <span class="s2">"ani"</span><span class="p">],</span> <span class="n">ani_plot</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">passed</span><span class="p">,</span> <span class="s2">"af"</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#711e24"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"passes ANI/AF screen"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="mf">98.0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#711e24"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#711e24"</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s2">"--"</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">ani_plot</span><span class="o">.</span><span class="n">itertuples</span><span class="p">():</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">query</span><span class="si">}</span><span class="s2"> → </span><span class="si">{</span><span class="n">row</span><span class="o">.</span><span class="n">reference</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">ani</span><span class="p">,</span> <span class="n">row</span><span class="o">.</span><span class="n">af</span><span class="p">),</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">textcoords</span><span class="o">=</span><span class="s2">"offset points"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">xlabel</span><span class="o">=</span><span class="s2">"ANI (%)"</span><span class="p">,</span> <span class="n">ylabel</span><span class="o">=</span><span class="s2">"Aligned fraction"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Pairwise screening is not dereplication"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"ani_af_screen.png"</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">"tight"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../../_images/7222e2805c57523d0ecf9d9402e561031e16a2bf64d76b80bab5063e1eda4ed7.png" src="../../_images/7222e2805c57523d0ecf9d9402e561031e16a2bf64d76b80bab5063e1eda4ed7.png" />
+</div>
+</div>
+<p>MAG01 and MAG06 pass the pairwise screen. MAG03 has enough ANI but too little aligned fraction, while MAG02 falls below the ANI threshold. MAG04 was excluded by the quality score and is not assessed in this retained-set view. A real dereplication decision still needs an all-vs-all comparison, a clustering rule and a representative-selection policy.</p>
+<p>Continue with <a class="reference internal" href="02-abundance-comparison.html"><span class="std std-doc">abundance and sample-level comparison</span></a>. The complete chain is in <a class="reference internal" href="04-export-reload.html"><span class="std std-doc">the export and reload capstone</span></a>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="00-start-here.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Screen six MAGs for a first quality decision</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="02-abundance-comparison.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Compare four retained MAGs across eight samples</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#load-quality-and-taxonomy-reports">Load quality and taxonomy reports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#apply-the-score-and-high-quality-screens">Apply the score and high-quality screens</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check-which-mimag-fields-are-missing">Check which MIMAG fields are missing</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#join-quality-and-taxonomy-by-mag-id">Join quality and taxonomy by MAG ID</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#screen-ani-af-among-retained-mags">Screen ANI/AF among retained MAGs</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By ThetaVerse developers
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, ThetaVerse developers.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer"><div class="tv-footer">
+  <div class="tv-footer__grid">
+    <div class="tv-footer__brand">
+      <a class="tv-footer__logo" href="../../index.html"><img src="../../_static/thetaverse-reference-lockup.png" alt="ThetaVerse" width="211" height="44"></a>
+      <p>Relation-aware, provenance-preserving MAG analysis on the dev line.</p>
+      <p class="tv-footer__meta"><span class="tv-badge">Dev channel</span> Python 3.12</p>
+    </div>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-learn">
+      <h2 id="tv-footer-learn">Learn</h2>
+      <a href="../../install.html">Installation</a>
+      <a href="index.html">MAG notebook tutorial</a>
+      <a href="../index.html">All tutorials</a>
+      <a href="../../usage/index.html">How-to guides</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-reference">
+      <h2 id="tv-footer-reference">Reference</h2>
+      <a href="../../api/index.html">API</a>
+      <a href="../../usage/objects.html">Data objects</a>
+      <a href="../../usage/thetaspec.html">ThetaSpec</a>
+      <a href="../../troubleshooting/index.html">Troubleshooting</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-project">
+      <h2 id="tv-footer-project">Project</h2>
+      <a href="../../developer/index.html">Development</a>
+      <a href="../../changelog/index.html">Changelog</a>
+      <a href="../../usage/evidence.html">Evidence limits</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse">source repository</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-community">
+      <h2 id="tv-footer-community">Community</h2>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/issues">Issues</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/discussions">Discussions</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/blob/main/CONTRIBUTING.md">Contributing</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
+    </nav>
+  </div>
+  <div class="tv-footer__bottom">
+    <span>© 2026 ThetaVerse developers</span>
+    <span>BSD 3-Clause</span>
+  </div>
+</div>
+  </footer>
+  </body>
+</html>

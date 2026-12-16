@@ -1,0 +1,16 @@
+# Convenience mirror of the core dependencies declared in pyproject.toml.
+#
+# pyproject.toml is the source of truth. Prefer installing the package:
+#
+#     pip install -e .              core only (what is listed below)
+#     pip install -e '.[plot]'      + matplotlib, seaborn
+#     pip install -e '.[full]'      + plotting, scverse, statistics and lazy I/O
+#     pip install -e '.[dev]'       + pytest, ruff, mypy, build
+#
+# External bioinformatics executables (bakta, rgi, run_dbcan, emapper.py,
+# gtdbtk, plasmidfinder.py, diamond, blastp, hmmsearch) are not pip-installable
+# here; install each separately as described in docs/usage/execution.md.
+
+numpy>=1.26.4
+pandas>=2.2.3
+scipy>=1.13.1

@@ -1,0 +1,1386 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Trace CAZyme evidence in an archived public genome annotation &#8212; ThetaVerse Tutorials — dev</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=2fc5fc55" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=c73c0f3e"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'MuThetaData/trace-cazyme-evidence-in-a-public-mag';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/site.js?v=d761f9e7"></script>
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Round-trip ThetaVerse data through AnnData and MuData" href="exchange-anndata-and-mudata.html" />
+    <link rel="prev" title="Trace gene–contig–MAG relations in MuThetaData" href="inspect-gene-contig-mag-evidence.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  <meta name="theme-color" content="#faf8f8">
+  <meta name="description" content="ThetaVerse tutorials connect metagenomic measurements, annotations, relations and provenance through executable notebook paths.">
+  <link rel="canonical" href="https://thetaverse-readthedocs.readthedocs.io/en/latest/tutorials/MuThetaData/trace-cazyme-evidence-in-a-public-mag.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Trace CAZyme evidence in an archived public genome annotation">
+  <meta property="og:description" content="ThetaVerse tutorials connect metagenomic measurements, annotations, relations and provenance through executable notebook paths.">
+  <meta property="og:url" content="https://thetaverse-readthedocs.readthedocs.io/en/latest/tutorials/MuThetaData/trace-cazyme-evidence-in-a-public-mag.html">
+  <meta property="og:image" content="https://thetaverse-readthedocs.readthedocs.io/en/latest/_static/thetaverse-reference-lockup.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Trace CAZyme evidence in an archived public genome annotation">
+  <meta name="twitter:description" content="ThetaVerse tutorials connect metagenomic measurements, annotations, relations and provenance through executable notebook paths.">
+
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+<nav class="tv-nav-brand-nav" aria-label="ThetaVerse home navigation"><a class="tv-nav-brand" href="../../docs/index.html" aria-label="ThetaVerse home">
+  <img src="../_static/thetaverse-reference-lockup.png" alt="ThetaVerse" width="211" height="44">
+</a></nav></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav aria-label="Primary navigation">
+  <ul class="tv-nav">
+    
+      
+      
+      <li>
+        
+        <a href="../../docs/index.html">Overview</a>
+        
+      </li>
+    
+      
+      
+      <li>
+        
+        <a href="../../docs/get_started/index.html">Getting started</a>
+        
+      </li>
+    
+      
+      
+      <li>
+        
+        <a href="../index.html" aria-current="page">Tutorials</a>
+        
+      </li>
+    
+      
+      
+      <li>
+        
+        <a href="../../docs/usage/index.html">How-to guides</a>
+        
+      </li>
+    
+      
+      
+      <li>
+        
+        <a href="../../docs/api/index.html">API reference</a>
+        
+      </li>
+    
+      
+      
+      <li>
+        
+        <a href="../../docs/developer/index.html">Development</a>
+        
+      </li>
+    
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<a class="tv-nav-install" href="../../docs/install.html">Install dev</a></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav aria-label="Primary navigation">
+  <ul class="tv-nav">
+    
+      
+      
+      <li>
+        
+        <a href="../../docs/index.html">Overview</a>
+        
+      </li>
+    
+      
+      
+      <li>
+        
+        <a href="../../docs/get_started/index.html">Getting started</a>
+        
+      </li>
+    
+      
+      
+      <li>
+        
+        <a href="../index.html" aria-current="page">Tutorials</a>
+        
+      </li>
+    
+      
+      
+      <li>
+        
+        <a href="../../docs/usage/index.html">How-to guides</a>
+        
+      </li>
+    
+      
+      
+      <li>
+        
+        <a href="../../docs/api/index.html">API reference</a>
+        
+      </li>
+    
+      
+      
+      <li>
+        
+        <a href="../../docs/developer/index.html">Development</a>
+        
+      </li>
+    
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<a class="tv-nav-install" href="../../docs/install.html">Install dev</a></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">ThetaVerse Tutorials — dev</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item">
+<nav class="bd-links bd-docs-nav" aria-label="Main">
+  <div class="bd-toc-item navbar-nav active">
+    <ul class="nav bd-sidenav">
+      
+        
+        
+        <li class="toctree-l1">
+          
+          <a class="reference internal" href="../../docs/index.html">Overview</a>
+          
+        </li>
+      
+        
+        
+        <li class="toctree-l1">
+          
+          <a class="reference internal" href="../../docs/get_started/index.html">Getting started</a>
+          
+        </li>
+      
+        
+        
+        <li class="toctree-l1 current active">
+          
+          <a class="reference internal" href="../index.html" aria-current="page">Tutorials</a>
+          
+        </li>
+      
+        
+        
+        <li class="toctree-l1">
+          
+          <a class="reference internal" href="../../docs/usage/index.html">How-to guides</a>
+          
+        </li>
+      
+        
+        
+        <li class="toctree-l1">
+          
+          <a class="reference internal" href="../../docs/api/index.html">API reference</a>
+          
+        </li>
+      
+        
+        
+        <li class="toctree-l1">
+          
+          <a class="reference internal" href="../../docs/developer/index.html">Development</a>
+          
+        </li>
+      
+    </ul>
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/MuThetaData/trace-cazyme-evidence-in-a-public-mag.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Trace CAZyme evidence in an archived public genome annotation</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspect-the-archived-inputs">1. Inspect the archived inputs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-observation-and-evidence-relations">2. Build observation and evidence relations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verify-the-reconstructed-evidence-against-the-archived-tables">3. Verify the reconstructed evidence against the archived tables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exchange-two-e-values-to-test-the-comparison">4. Exchange two E-values to test the comparison</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compare-domain-hits-with-distinct-annotated-genes">5. Compare domain hits with distinct annotated genes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#save-and-reload-the-project">6. Save and reload the project</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#related-tutorials">Related tutorials</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="trace-cazyme-evidence-in-an-archived-public-genome-annotation">
+<h1>Trace CAZyme evidence in an archived public genome annotation<a class="headerlink" href="#trace-cazyme-evidence-in-an-archived-public-genome-annotation" title="Link to this heading">#</a></h1>
+<p>Use ThetaVerse to link archived carbohydrate-active enzyme (CAZyme) hits to gene loci, contigs, and assembly GCA_016722045.1. Verify that each imported E-value and protein alignment still belong to the original hit after the project is saved and reloaded.</p>
+<p>The source assembly was deposited as a MAG, but MAG status was not assessed. This notebook models the archived assembly and does not claim a validated MAG workflow.</p>
+<p>This notebook uses the <code class="docutils literal notranslate"><span class="pre">plot</span></code> extra. It runs offline and writes to <code class="docutils literal notranslate"><span class="pre">output/trace-cazyme-evidence-in-a-public-mag/</span></code>.</p>
+<section id="inspect-the-archived-inputs">
+<span id="1-inspect-the-archived-inputs"></span><h2>1. Inspect the archived inputs<a class="headerlink" href="#inspect-the-archived-inputs" title="Link to this heading">#</a></h2>
+<p>Assembly GCA_016722045.1 was deposited as <em>Candidatus Opimibacter skivensis</em> in the MiDAS activated-sludge study (<a class="reference external" href="https://www.ebi.ac.uk/ena/browser/view/GCA_016722045.1">assembly record</a>, <a class="reference external" href="https://doi.org/10.1038/s41467-021-22203-2">Singleton et al., 2021</a>). The tutorial uses three tables from a separate, archived gene-calling and domain-search run on that assembly. The tables contain the 458 passing hits, the gene loci referenced by those hits, and the lengths of all 35 contigs.</p>
+<p>Verify the SHA-256 hashes of the three TSV files against <code class="docutils literal notranslate"><span class="pre">source.json</span></code> before importing them. The manifest also records tool versions, parameters, and hashes for the native files from the earlier run. The archived hit ID is the row ordinal in the passing-domain export. It serves as the key for comparing individual records from this archive.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="o">%</span><span class="k">matplotlib</span> inline
+<span class="kn">import</span><span class="w"> </span><span class="nn">hashlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">thetaverse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">thetaverse.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">ProvenanceGraph</span>
+
+<span class="n">cwd</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+<span class="n">ROOT</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span>
+    <span class="p">(</span>
+        <span class="n">path</span>
+        <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="p">(</span><span class="n">cwd</span><span class="p">,</span> <span class="o">*</span><span class="n">cwd</span><span class="o">.</span><span class="n">parents</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">path</span> <span class="o">/</span> <span class="s2">"data/public-mag-cazyme/source.json"</span><span class="p">)</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span>
+    <span class="p">),</span>
+    <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">if</span> <span class="n">ROOT</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span>
+        <span class="s2">"Open this notebook from the tutorial root or one of its topic directories."</span>
+    <span class="p">)</span>
+<span class="n">DATA</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"data/public-mag-cazyme"</span>
+<span class="n">OUT</span> <span class="o">=</span> <span class="n">ROOT</span> <span class="o">/</span> <span class="s2">"output/trace-cazyme-evidence-in-a-public-mag"</span>
+<span class="n">OUT</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">source</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">((</span><span class="n">DATA</span> <span class="o">/</span> <span class="s2">"source.json"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+<span class="n">tables</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">expected</span> <span class="ow">in</span> <span class="n">source</span><span class="p">[</span><span class="s2">"fixture_sha256"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="k">with</span> <span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">handle</span><span class="p">:</span>
+        <span class="n">actual</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">file_digest</span><span class="p">(</span><span class="n">handle</span><span class="p">,</span> <span class="s2">"sha256"</span><span class="p">)</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">actual</span> <span class="o">!=</span> <span class="n">expected</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Fixture checksum mismatch: </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">tables</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="n">name</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">contigs</span> <span class="o">=</span> <span class="n">tables</span><span class="p">[</span><span class="s2">"contigs.tsv"</span><span class="p">]</span>
+<span class="n">loci</span> <span class="o">=</span> <span class="n">tables</span><span class="p">[</span><span class="s2">"annotated_loci.tsv"</span><span class="p">]</span>
+<span class="n">hits</span> <span class="o">=</span> <span class="n">tables</span><span class="p">[</span><span class="s2">"domain_hits.tsv"</span><span class="p">]</span>
+<span class="k">assert</span> <span class="nb">set</span><span class="p">(</span><span class="n">hits</span><span class="o">.</span><span class="n">gene_id</span><span class="p">)</span> <span class="o">==</span> <span class="nb">set</span><span class="p">(</span><span class="n">loci</span><span class="o">.</span><span class="n">gene_id</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">hits</span><span class="o">.</span><span class="n">archived_hit_id</span><span class="o">.</span><span class="n">is_unique</span>
+<span class="n">display</span><span class="p">(</span>
+    <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"assembly"</span><span class="p">:</span> <span class="n">source</span><span class="p">[</span><span class="s2">"assembly_accession"</span><span class="p">],</span>
+            <span class="s2">"contigs"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">contigs</span><span class="p">),</span>
+            <span class="s2">"annotated loci"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">loci</span><span class="p">),</span>
+            <span class="s2">"archived domain hits"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">hits</span><span class="p">),</span>
+        <span class="p">}</span>
+    <span class="p">)</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>assembly                GCA_016722045.1
+contigs                              35
+annotated loci                      140
+archived domain hits                458
+dtype: object
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="build-observation-and-evidence-relations">
+<span id="2-build-observation-and-evidence-relations"></span><h2>2. Build observation and evidence relations<a class="headerlink" href="#build-observation-and-evidence-relations" title="Link to this heading">#</a></h2>
+<p>ThetaVerse standardizes the one-based, inclusive genomic coordinates supplied for each gene locus. In the hit table, <code class="docutils literal notranslate"><span class="pre">alignment_from</span></code> and <code class="docutils literal notranslate"><span class="pre">alignment_to</span></code> refer to positions in the protein alignment. The annotation relation stores the independent domain E-value and records the assignment as an imported prediction. Contig membership comes from the assembly record.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">accession</span> <span class="o">=</span> <span class="n">source</span><span class="p">[</span><span class="s2">"assembly_accession"</span><span class="p">]</span>
+<span class="n">native</span> <span class="o">=</span> <span class="n">source</span><span class="p">[</span><span class="s2">"recorded_native_sha256"</span><span class="p">]</span>
+<span class="n">versions</span> <span class="o">=</span> <span class="n">source</span><span class="p">[</span><span class="s2">"recorded_tools"</span><span class="p">]</span>
+<span class="n">contigs</span><span class="p">[</span><span class="s2">"assembly_id"</span><span class="p">]</span> <span class="o">=</span> <span class="n">accession</span>
+<span class="n">loci</span><span class="p">[</span><span class="s2">"assembly_id"</span><span class="p">]</span> <span class="o">=</span> <span class="n">accession</span>
+<span class="n">assemblies</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="p">{</span>
+        <span class="s2">"assembly_id"</span><span class="p">:</span> <span class="p">[</span><span class="n">accession</span><span class="p">],</span>
+        <span class="s2">"strategy"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"archived"</span><span class="p">],</span>
+        <span class="s2">"membership_scope"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"whole_assembly_projection"</span><span class="p">],</span>
+        <span class="s2">"bin_status"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"not_assessed"</span><span class="p">],</span>
+    <span class="p">}</span>
+<span class="p">)</span>
+<span class="n">annotation_hits</span> <span class="o">=</span> <span class="n">hits</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"genome_id"</span><span class="p">])</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">assembly_id</span><span class="o">=</span><span class="n">accession</span><span class="p">)</span>
+<span class="n">graph</span> <span class="o">=</span> <span class="n">ProvenanceGraph</span><span class="p">()</span>
+<span class="n">graph</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+    <span class="s2">"archived_assembly"</span><span class="p">,</span>
+    <span class="s2">"assembly"</span><span class="p">,</span>
+    <span class="n">accession</span><span class="o">=</span><span class="n">accession</span><span class="p">,</span>
+    <span class="n">native_sha256_recorded</span><span class="o">=</span><span class="n">native</span><span class="p">[</span><span class="s2">"genome"</span><span class="p">],</span>
+    <span class="n">verification_status</span><span class="o">=</span><span class="s2">"recorded_only"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">graph</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+    <span class="s2">"historical_proteins"</span><span class="p">,</span>
+    <span class="s2">"tool_output"</span><span class="p">,</span>
+    <span class="n">parents</span><span class="o">=</span><span class="p">[</span><span class="s2">"archived_assembly"</span><span class="p">],</span>
+    <span class="n">tool_version</span><span class="o">=</span><span class="n">versions</span><span class="p">[</span><span class="s2">"gene_tool_version"</span><span class="p">],</span>
+    <span class="n">sha256_recorded</span><span class="o">=</span><span class="n">native</span><span class="p">[</span><span class="s2">"proteins"</span><span class="p">],</span>
+    <span class="n">verification_status</span><span class="o">=</span><span class="s2">"recorded_only"</span><span class="p">,</span>
+    <span class="n">parameters</span><span class="o">=</span><span class="n">source</span><span class="p">[</span><span class="s2">"recorded_parameters"</span><span class="p">][</span><span class="s2">"gene_call"</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="n">graph</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+    <span class="s2">"historical_dbcan"</span><span class="p">,</span>
+    <span class="s2">"database"</span><span class="p">,</span>
+    <span class="n">version</span><span class="o">=</span><span class="n">versions</span><span class="p">[</span><span class="s2">"database_version"</span><span class="p">],</span>
+    <span class="n">sha256_recorded</span><span class="o">=</span><span class="n">native</span><span class="p">[</span><span class="s2">"database"</span><span class="p">],</span>
+    <span class="n">verification_status</span><span class="o">=</span><span class="s2">"recorded_only"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">graph</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+    <span class="s2">"historical_domain_output"</span><span class="p">,</span>
+    <span class="s2">"tool_output"</span><span class="p">,</span>
+    <span class="n">parents</span><span class="o">=</span><span class="p">[</span><span class="s2">"historical_proteins"</span><span class="p">,</span> <span class="s2">"historical_dbcan"</span><span class="p">],</span>
+    <span class="n">tool_version</span><span class="o">=</span><span class="n">versions</span><span class="p">[</span><span class="s2">"domain_tool_version"</span><span class="p">],</span>
+    <span class="n">sha256_recorded</span><span class="o">=</span><span class="n">native</span><span class="p">[</span><span class="s2">"domains"</span><span class="p">],</span>
+    <span class="n">verification_status</span><span class="o">=</span><span class="s2">"recorded_only"</span><span class="p">,</span>
+    <span class="n">parameters</span><span class="o">=</span><span class="n">source</span><span class="p">[</span><span class="s2">"recorded_parameters"</span><span class="p">][</span><span class="s2">"domain_search"</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="n">graph</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
+    <span class="s2">"bundled_domain_table"</span><span class="p">,</span>
+    <span class="s2">"projection"</span><span class="p">,</span>
+    <span class="n">parents</span><span class="o">=</span><span class="p">[</span><span class="s2">"historical_domain_output"</span><span class="p">],</span>
+    <span class="n">sha256</span><span class="o">=</span><span class="n">source</span><span class="p">[</span><span class="s2">"fixture_sha256"</span><span class="p">][</span><span class="s2">"domain_hits.tsv"</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="n">project</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">integrate</span><span class="o">.</span><span class="n">build_project</span><span class="p">(</span>
+    <span class="s2">"public-assembly-cazyme"</span><span class="p">,</span>
+    <span class="n">contigs</span><span class="o">=</span><span class="n">contigs</span><span class="p">,</span>
+    <span class="n">genes</span><span class="o">=</span><span class="n">loci</span><span class="p">,</span>
+    <span class="n">assemblies</span><span class="o">=</span><span class="n">assemblies</span><span class="p">,</span>
+    <span class="n">annotations</span><span class="o">=</span><span class="p">{</span><span class="s2">"cazyme"</span><span class="p">:</span> <span class="n">annotation_hits</span><span class="p">},</span>
+    <span class="n">annotation_contexts</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"cazyme"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s2">"feature_type"</span><span class="p">:</span> <span class="s2">"FunctionConcept"</span><span class="p">,</span>
+            <span class="s2">"database"</span><span class="p">:</span> <span class="s2">"dbCAN"</span><span class="p">,</span>
+            <span class="s2">"database_version"</span><span class="p">:</span> <span class="n">versions</span><span class="p">[</span><span class="s2">"database_version"</span><span class="p">],</span>
+            <span class="s2">"source_tool"</span><span class="p">:</span> <span class="s2">"hmmsearch"</span><span class="p">,</span>
+            <span class="s2">"tool_version"</span><span class="p">:</span> <span class="n">versions</span><span class="p">[</span><span class="s2">"domain_tool_version"</span><span class="p">],</span>
+            <span class="s2">"assay_status"</span><span class="p">:</span> <span class="s2">"performed"</span><span class="p">,</span>
+            <span class="s2">"parameters"</span><span class="p">:</span> <span class="n">source</span><span class="p">[</span><span class="s2">"recorded_parameters"</span><span class="p">][</span><span class="s2">"domain_search"</span><span class="p">],</span>
+            <span class="s2">"score_column"</span><span class="p">:</span> <span class="s2">"independent_evalue"</span><span class="p">,</span>
+            <span class="s2">"score_type"</span><span class="p">:</span> <span class="s2">"independent_domain_evalue"</span><span class="p">,</span>
+            <span class="s2">"native_protein_sha256_recorded"</span><span class="p">:</span> <span class="n">native</span><span class="p">[</span><span class="s2">"proteins"</span><span class="p">],</span>
+            <span class="s2">"native_domain_sha256_recorded"</span><span class="p">:</span> <span class="n">native</span><span class="p">[</span><span class="s2">"domains"</span><span class="p">],</span>
+            <span class="s2">"source_provenance_id"</span><span class="p">:</span> <span class="s2">"historical_domain_output"</span><span class="p">,</span>
+            <span class="s2">"data_license_status"</span><span class="p">:</span> <span class="s2">"unresolved"</span><span class="p">,</span>
+        <span class="p">}</span>
+    <span class="p">},</span>
+    <span class="n">provenance_graph</span><span class="o">=</span><span class="n">graph</span><span class="p">,</span>
+    <span class="n">provenance_parents</span><span class="o">=</span><span class="p">[</span><span class="s2">"bundled_domain_table"</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="k">assert</span> <span class="n">project</span><span class="o">.</span><span class="n">entities</span><span class="o">.</span><span class="n">ids</span><span class="p">(</span><span class="s2">"MAG"</span><span class="p">)</span> <span class="o">==</span> <span class="p">[]</span>
+<span class="k">assert</span> <span class="ow">not</span> <span class="n">project</span><span class="o">.</span><span class="n">relations</span><span class="o">.</span><span class="n">table</span><span class="o">.</span><span class="n">relation_type</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"binned_into"</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">assembly_feature_paths</span><span class="p">(</span><span class="n">project</span><span class="p">):</span>
+    <span class="n">relation_frame</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">integrate</span><span class="o">.</span><span class="n">query_relations</span><span class="p">(</span><span class="n">project</span><span class="p">)</span>
+    <span class="n">calls</span> <span class="o">=</span> <span class="n">relation_frame</span><span class="p">[</span>
+        <span class="n">relation_frame</span><span class="o">.</span><span class="n">relation_type</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"annotated_as"</span><span class="p">)</span>
+        <span class="o">&amp;</span> <span class="n">relation_frame</span><span class="o">.</span><span class="n">target_type</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"FunctionConcept"</span><span class="p">)</span>
+    <span class="p">]</span>
+    <span class="n">locations</span> <span class="o">=</span> <span class="n">relation_frame</span><span class="p">[</span><span class="n">relation_frame</span><span class="o">.</span><span class="n">relation_type</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"located_on"</span><span class="p">)]</span>
+    <span class="n">assembly_edges</span> <span class="o">=</span> <span class="n">relation_frame</span><span class="p">[</span>
+        <span class="n">relation_frame</span><span class="o">.</span><span class="n">relation_type</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"contains"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">relation_frame</span><span class="o">.</span><span class="n">source_type</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"Assembly"</span><span class="p">)</span>
+    <span class="p">]</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">calls</span><span class="p">[</span>
+        <span class="p">[</span><span class="s2">"source_type"</span><span class="p">,</span> <span class="s2">"source_id"</span><span class="p">,</span> <span class="s2">"target_id"</span><span class="p">,</span> <span class="s2">"evidence_id"</span><span class="p">,</span> <span class="s2">"relation_status"</span><span class="p">]</span>
+    <span class="p">]</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
+        <span class="n">columns</span><span class="o">=</span><span class="p">{</span>
+            <span class="s2">"target_id"</span><span class="p">:</span> <span class="s2">"feature_id"</span><span class="p">,</span>
+            <span class="s2">"evidence_id"</span><span class="p">:</span> <span class="s2">"annotation_evidence_id"</span><span class="p">,</span>
+            <span class="s2">"relation_status"</span><span class="p">:</span> <span class="s2">"annotation_status"</span><span class="p">,</span>
+        <span class="p">}</span>
+    <span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
+        <span class="n">locations</span><span class="p">[[</span><span class="s2">"source_type"</span><span class="p">,</span> <span class="s2">"source_id"</span><span class="p">,</span> <span class="s2">"target_id"</span><span class="p">,</span> <span class="s2">"evidence_id"</span><span class="p">]]</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
+            <span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"target_id"</span><span class="p">:</span> <span class="s2">"contig_id"</span><span class="p">,</span> <span class="s2">"evidence_id"</span><span class="p">:</span> <span class="s2">"location_evidence_id"</span><span class="p">}</span>
+        <span class="p">),</span>
+        <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"source_type"</span><span class="p">,</span> <span class="s2">"source_id"</span><span class="p">],</span>
+        <span class="n">validate</span><span class="o">=</span><span class="s2">"many_to_many"</span><span class="p">,</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span>
+        <span class="n">assembly_edges</span><span class="p">[[</span><span class="s2">"source_id"</span><span class="p">,</span> <span class="s2">"target_id"</span><span class="p">,</span> <span class="s2">"evidence_id"</span><span class="p">,</span> <span class="s2">"relation_status"</span><span class="p">]]</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
+            <span class="n">columns</span><span class="o">=</span><span class="p">{</span>
+                <span class="s2">"target_id"</span><span class="p">:</span> <span class="s2">"contig_id"</span><span class="p">,</span>
+                <span class="s2">"source_id"</span><span class="p">:</span> <span class="s2">"assembly_id"</span><span class="p">,</span>
+                <span class="s2">"evidence_id"</span><span class="p">:</span> <span class="s2">"assembly_evidence_id"</span><span class="p">,</span>
+                <span class="s2">"relation_status"</span><span class="p">:</span> <span class="s2">"assembly_status"</span><span class="p">,</span>
+            <span class="p">}</span>
+        <span class="p">),</span>
+        <span class="n">on</span><span class="o">=</span><span class="s2">"contig_id"</span><span class="p">,</span>
+        <span class="n">validate</span><span class="o">=</span><span class="s2">"many_to_many"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">result</span><span class="p">[</span><span class="s2">"interpretation"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"archived_assembly_context_not_validated_binning"</span>
+    <span class="k">return</span> <span class="n">result</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"ThetaSpec version:"</span><span class="p">,</span> <span class="n">project</span><span class="o">.</span><span class="n">schema_version</span><span class="p">)</span>
+<span class="n">issues</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">validate_semantics</span><span class="p">(</span><span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()[</span><span class="s2">"issues"</span><span class="p">]</span>
+<span class="n">display</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">issues</span><span class="p">)[[</span><span class="s2">"field"</span><span class="p">,</span> <span class="s2">"reason"</span><span class="p">]])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>ThetaSpec version: 1.0
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>field</th>
+      <th>reason</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>input_hash</td>
+      <td>annotation context was not supplied; not inferred</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>output_hash</td>
+      <td>annotation context was not supplied; not inferred</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>input_hash</td>
+      <td>annotation context needs an explicit SHA256 fi...</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>output_hash</td>
+      <td>annotation context needs an explicit SHA256 fi...</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>input_hash</td>
+      <td>annotation context needs an explicit SHA256 fi...</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>913</th>
+      <td>output_hash</td>
+      <td>annotation context needs an explicit SHA256 fi...</td>
+    </tr>
+    <tr>
+      <th>914</th>
+      <td>input_hash</td>
+      <td>annotation context needs an explicit SHA256 fi...</td>
+    </tr>
+    <tr>
+      <th>915</th>
+      <td>output_hash</td>
+      <td>annotation context needs an explicit SHA256 fi...</td>
+    </tr>
+    <tr>
+      <th>916</th>
+      <td>input_hash</td>
+      <td>annotation context needs an explicit SHA256 fi...</td>
+    </tr>
+    <tr>
+      <th>917</th>
+      <td>output_hash</td>
+      <td>annotation context needs an explicit SHA256 fi...</td>
+    </tr>
+  </tbody>
+</table>
+<p>918 rows × 2 columns</p>
+</div></div></div>
+</div>
+</section>
+<section id="verify-the-reconstructed-evidence-against-the-archived-tables">
+<span id="3-verify-the-reconstructed-evidence-against-the-archived-tables"></span><h2>3. Verify the reconstructed evidence against the archived tables<a class="headerlink" href="#verify-the-reconstructed-evidence-against-the-archived-tables" title="Link to this heading">#</a></h2>
+<p>Join the hit and locus TSVs directly on gene ID to construct the reference table. Match it to the ThetaVerse evidence by archived hit ID, which distinguishes hits that share an assembly, contig, gene, and family. For each hit, compare those identifiers, the model ID, domain number, protein alignment endpoints, and parsed E-value. Check the recorded tool, database, and input and output hashes against the manifest.</p>
+<p>Both routes use the same archive. Agreement measures whether ThetaVerse preserved its records and links. The hashes of the native files are carried forward as provenance metadata, and gene calling and domain searches are outside the scope of this notebook.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">path_columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"assembly"</span><span class="p">,</span> <span class="s2">"gene_id"</span><span class="p">,</span> <span class="s2">"contig_id"</span><span class="p">,</span> <span class="s2">"family"</span><span class="p">]</span>
+<span class="n">hit_columns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"model_id"</span><span class="p">,</span> <span class="s2">"domain_number"</span><span class="p">,</span> <span class="s2">"alignment_from"</span><span class="p">,</span> <span class="s2">"alignment_to"</span><span class="p">,</span> <span class="s2">"independent_evalue"</span><span class="p">]</span>
+<span class="n">audit_columns</span> <span class="o">=</span> <span class="n">path_columns</span> <span class="o">+</span> <span class="n">hit_columns</span>
+
+<span class="n">direct</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="n">hits</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"feature_id"</span><span class="p">:</span> <span class="s2">"family"</span><span class="p">,</span> <span class="s2">"genome_id"</span><span class="p">:</span> <span class="s2">"assembly"</span><span class="p">})</span>
+    <span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">loci</span><span class="p">[[</span><span class="s2">"gene_id"</span><span class="p">,</span> <span class="s2">"contig_id"</span><span class="p">]],</span> <span class="n">on</span><span class="o">=</span><span class="s2">"gene_id"</span><span class="p">,</span> <span class="n">validate</span><span class="o">=</span><span class="s2">"many_to_one"</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"archived_hit_id"</span><span class="p">,</span> <span class="n">verify_integrity</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="n">expected</span> <span class="o">=</span> <span class="n">direct</span><span class="p">[</span><span class="n">audit_columns</span><span class="p">]</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">collect_evidence</span><span class="p">(</span><span class="n">project</span><span class="p">):</span>
+    <span class="n">paths</span> <span class="o">=</span> <span class="n">assembly_feature_paths</span><span class="p">(</span><span class="n">project</span><span class="p">)</span>
+    <span class="n">by_id</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">entities</span><span class="o">.</span><span class="n">table</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"entity_id"</span><span class="p">)[</span><span class="s2">"external_id"</span><span class="p">]</span>
+    <span class="n">annotation</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">integrate</span><span class="o">.</span><span class="n">query_relations</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">relation_type</span><span class="o">=</span><span class="s2">"annotated_as"</span><span class="p">)</span>
+    <span class="n">evidence</span> <span class="o">=</span> <span class="n">annotation</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"evidence_id"</span><span class="p">,</span> <span class="n">verify_integrity</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">linked</span> <span class="o">=</span> <span class="n">evidence</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">paths</span><span class="p">[</span><span class="s2">"annotation_evidence_id"</span><span class="p">]]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">()</span>
+    <span class="n">archived</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">json_normalize</span><span class="p">(</span><span class="n">linked</span><span class="p">[</span><span class="s2">"native_fields"</span><span class="p">])</span>
+    <span class="k">assert</span> <span class="n">linked</span><span class="p">[</span><span class="s2">"relation_status"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"imported_prediction"</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">linked</span><span class="p">[</span><span class="s2">"score_type"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"independent_domain_evalue"</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">linked</span><span class="p">[</span><span class="s2">"source_tool"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"hmmsearch"</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">linked</span><span class="p">[</span><span class="s2">"tool_version"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="n">versions</span><span class="p">[</span><span class="s2">"domain_tool_version"</span><span class="p">])</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">linked</span><span class="p">[</span><span class="s2">"database"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"dbCAN"</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="n">linked</span><span class="p">[</span><span class="s2">"database_version"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="n">versions</span><span class="p">[</span><span class="s2">"database_version"</span><span class="p">])</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+
+    <span class="k">for</span> <span class="n">provenance_id</span> <span class="ow">in</span> <span class="n">linked</span><span class="p">[</span><span class="s2">"provenance_id"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">():</span>
+        <span class="n">lineage</span> <span class="o">=</span> <span class="n">project</span><span class="o">.</span><span class="n">provenance_graph</span><span class="o">.</span><span class="n">ancestors</span><span class="p">(</span><span class="n">provenance_id</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">lineage</span><span class="p">[</span><span class="s2">"historical_proteins"</span><span class="p">][</span><span class="s2">"sha256_recorded"</span><span class="p">]</span> <span class="o">==</span> <span class="n">native</span><span class="p">[</span><span class="s2">"proteins"</span><span class="p">]</span>
+        <span class="k">assert</span> <span class="n">lineage</span><span class="p">[</span><span class="s2">"historical_domain_output"</span><span class="p">][</span><span class="s2">"sha256_recorded"</span><span class="p">]</span> <span class="o">==</span> <span class="n">native</span><span class="p">[</span><span class="s2">"domains"</span><span class="p">]</span>
+        <span class="k">assert</span> <span class="n">lineage</span><span class="p">[</span><span class="s2">"historical_dbcan"</span><span class="p">][</span><span class="s2">"version"</span><span class="p">]</span> <span class="o">==</span> <span class="n">versions</span><span class="p">[</span><span class="s2">"database_version"</span><span class="p">]</span>
+
+    <span class="n">relations</span> <span class="o">=</span> <span class="n">paths</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span>
+        <span class="n">assembly</span><span class="o">=</span><span class="n">paths</span><span class="p">[</span><span class="s2">"assembly_id"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">by_id</span><span class="p">),</span>
+        <span class="n">gene_id</span><span class="o">=</span><span class="n">paths</span><span class="p">[</span><span class="s2">"source_id"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">by_id</span><span class="p">),</span>
+        <span class="n">contig_id</span><span class="o">=</span><span class="n">paths</span><span class="p">[</span><span class="s2">"contig_id"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">by_id</span><span class="p">),</span>
+        <span class="n">family</span><span class="o">=</span><span class="n">paths</span><span class="p">[</span><span class="s2">"feature_id"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">by_id</span><span class="p">),</span>
+        <span class="n">archived_hit_id</span><span class="o">=</span><span class="n">archived</span><span class="p">[</span><span class="s2">"archived_hit_id"</span><span class="p">],</span>
+        <span class="n">model_id</span><span class="o">=</span><span class="n">archived</span><span class="p">[</span><span class="s2">"model_id"</span><span class="p">],</span>
+        <span class="n">domain_number</span><span class="o">=</span><span class="n">archived</span><span class="p">[</span><span class="s2">"domain_number"</span><span class="p">],</span>
+        <span class="n">alignment_from</span><span class="o">=</span><span class="n">archived</span><span class="p">[</span><span class="s2">"alignment_from"</span><span class="p">],</span>
+        <span class="n">alignment_to</span><span class="o">=</span><span class="n">archived</span><span class="p">[</span><span class="s2">"alignment_to"</span><span class="p">],</span>
+        <span class="n">independent_evalue</span><span class="o">=</span><span class="n">linked</span><span class="p">[</span><span class="s2">"original_score"</span><span class="p">],</span>
+    <span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"archived_hit_id"</span><span class="p">,</span> <span class="n">verify_integrity</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">relations</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span>
+
+
+<span class="n">observed</span> <span class="o">=</span> <span class="n">collect_evidence</span><span class="p">(</span><span class="n">project</span><span class="p">)</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_frame_equal</span><span class="p">(</span><span class="n">observed</span><span class="p">[</span><span class="n">audit_columns</span><span class="p">],</span> <span class="n">expected</span><span class="p">,</span> <span class="n">check_exact</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">observed</span><span class="p">)</span> <span class="o">==</span> <span class="n">source</span><span class="p">[</span><span class="s2">"archived_counts"</span><span class="p">][</span><span class="s2">"passing_domains"</span><span class="p">]</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">observed</span><span class="p">[[</span><span class="o">*</span><span class="n">audit_columns</span><span class="p">,</span> <span class="s2">"annotation_evidence_id"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Verified </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">observed</span><span class="p">)</span><span class="si">}</span><span class="s2"> hit records against the direct join."</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;temporary-directory&gt;\ipykernel_5304\946135587.py:8: Pandas4Warning: The 'verify_integrity' keyword in DataFrame.set_index is deprecated and will be removed in a future version. Directly check the result.index.is_unique instead.
+  .set_index("archived_hit_id", verify_integrity=True)
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;temporary-directory&gt;\ipykernel_5304\946135587.py:17: Pandas4Warning: The 'verify_integrity' keyword in DataFrame.set_index is deprecated and will be removed in a future version. Directly check the result.index.is_unique instead.
+  evidence = annotation.set_index("evidence_id", verify_integrity=True)
+&lt;temporary-directory&gt;\ipykernel_5304\946135587.py:44: Pandas4Warning: The 'verify_integrity' keyword in DataFrame.set_index is deprecated and will be removed in a future version. Directly check the result.index.is_unique instead.
+  ).set_index("archived_hit_id", verify_integrity=True)
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>assembly</th>
+      <th>gene_id</th>
+      <th>contig_id</th>
+      <th>family</th>
+      <th>model_id</th>
+      <th>domain_number</th>
+      <th>alignment_from</th>
+      <th>alignment_to</th>
+      <th>independent_evalue</th>
+      <th>annotation_evidence_id</th>
+    </tr>
+    <tr>
+      <th>archived_hit_id</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <td>GCA_016722045.1</td>
+      <td>ENA|JADKGY010000029|JADKGY010000029.1_468</td>
+      <td>ENA|JADKGY010000029|JADKGY010000029.1</td>
+      <td>CE11</td>
+      <td>CE11.hmm</td>
+      <td>1.0</td>
+      <td>3.0</td>
+      <td>219.0</td>
+      <td>1.500000e-73</td>
+      <td>public-assembly-cazyme::evidence::project::caz...</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>GCA_016722045.1</td>
+      <td>ENA|JADKGY010000029|JADKGY010000029.1_586</td>
+      <td>ENA|JADKGY010000029|JADKGY010000029.1</td>
+      <td>CE14</td>
+      <td>CE14.hmm</td>
+      <td>1.0</td>
+      <td>6.0</td>
+      <td>111.0</td>
+      <td>4.300000e-22</td>
+      <td>public-assembly-cazyme::evidence::project::caz...</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>GCA_016722045.1</td>
+      <td>ENA|JADKGY010000029|JADKGY010000029.1_673</td>
+      <td>ENA|JADKGY010000029|JADKGY010000029.1</td>
+      <td>CE14</td>
+      <td>CE14.hmm</td>
+      <td>1.0</td>
+      <td>46.0</td>
+      <td>157.0</td>
+      <td>2.900000e-16</td>
+      <td>public-assembly-cazyme::evidence::project::caz...</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>GCA_016722045.1</td>
+      <td>ENA|JADKGY010000006|JADKGY010000006.1_206</td>
+      <td>ENA|JADKGY010000006|JADKGY010000006.1</td>
+      <td>CE1</td>
+      <td>CE1.hmm</td>
+      <td>1.0</td>
+      <td>149.0</td>
+      <td>380.0</td>
+      <td>2.000000e-38</td>
+      <td>public-assembly-cazyme::evidence::project::caz...</td>
+    </tr>
+  </tbody>
+</table>
+</div></div><div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Verified 458 hit records against the direct join.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="exchange-two-e-values-to-test-the-comparison">
+<span id="4-exchange-two-e-values-to-test-the-comparison"></span><h2>4. Exchange two E-values to test the comparison<a class="headerlink" href="#exchange-two-e-values-to-test-the-comparison" title="Link to this heading">#</a></h2>
+<p>Select two hits with identical assembly, gene, contig, and family identifiers and different E-values. Exchange only their scores in a copy of the reconstructed table. The relation paths and the distribution of the scores should remain identical. A comparison keyed by archived hit ID should identify exactly the two affected rows.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">grouped</span> <span class="o">=</span> <span class="n">direct</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="o">~</span><span class="n">direct</span><span class="o">.</span><span class="n">duplicated</span><span class="p">([</span><span class="o">*</span><span class="n">path_columns</span><span class="p">,</span> <span class="s2">"independent_evalue"</span><span class="p">])]</span>
+<span class="n">candidates</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span>
+    <span class="n">group</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">grouped</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">path_columns</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span>
+<span class="p">)</span>
+<span class="n">hit_a</span><span class="p">,</span> <span class="n">hit_b</span> <span class="o">=</span> <span class="n">candidates</span><span class="o">.</span><span class="n">index</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
+<span class="n">altered</span> <span class="o">=</span> <span class="n">observed</span><span class="p">[</span><span class="n">audit_columns</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">altered</span><span class="o">.</span><span class="n">loc</span><span class="p">[[</span><span class="n">hit_a</span><span class="p">,</span> <span class="n">hit_b</span><span class="p">],</span> <span class="s2">"independent_evalue"</span><span class="p">]</span> <span class="o">=</span> <span class="n">altered</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span>
+    <span class="p">[</span><span class="n">hit_b</span><span class="p">,</span> <span class="n">hit_a</span><span class="p">],</span> <span class="s2">"independent_evalue"</span>
+<span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+
+<span class="n">pd</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_frame_equal</span><span class="p">(</span><span class="n">altered</span><span class="p">[</span><span class="n">path_columns</span><span class="p">],</span> <span class="n">expected</span><span class="p">[</span><span class="n">path_columns</span><span class="p">])</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_series_equal</span><span class="p">(</span>
+    <span class="n">altered</span><span class="p">[</span><span class="s2">"independent_evalue"</span><span class="p">]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+    <span class="n">expected</span><span class="p">[</span><span class="s2">"independent_evalue"</span><span class="p">]</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+    <span class="n">check_exact</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">differences</span> <span class="o">=</span> <span class="n">expected</span><span class="p">[</span><span class="s2">"independent_evalue"</span><span class="p">]</span><span class="o">.</span><span class="n">compare</span><span class="p">(</span>
+    <span class="n">altered</span><span class="p">[</span><span class="s2">"independent_evalue"</span><span class="p">],</span> <span class="n">result_names</span><span class="o">=</span><span class="p">(</span><span class="s2">"archived_evalue"</span><span class="p">,</span> <span class="s2">"exchanged_evalue"</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="k">assert</span> <span class="nb">set</span><span class="p">(</span><span class="n">differences</span><span class="o">.</span><span class="n">index</span><span class="p">)</span> <span class="o">==</span> <span class="p">{</span><span class="n">hit_a</span><span class="p">,</span> <span class="n">hit_b</span><span class="p">}</span>
+<span class="n">display</span><span class="p">(</span><span class="n">differences</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>archived_evalue</th>
+      <th>exchanged_evalue</th>
+    </tr>
+    <tr>
+      <th>archived_hit_id</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>22</th>
+      <td>7.200000e-84</td>
+      <td>6.700000e-26</td>
+    </tr>
+    <tr>
+      <th>132</th>
+      <td>6.700000e-26</td>
+      <td>7.200000e-84</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="compare-domain-hits-with-distinct-annotated-genes">
+<span id="5-compare-domain-hits-with-distinct-annotated-genes"></span><h2>5. Compare domain hits with distinct annotated genes<a class="headerlink" href="#compare-domain-hits-with-distinct-annotated-genes" title="Link to this heading">#</a></h2>
+<p>The plot shows the 12 carbohydrate-active-enzyme families with the most archived hits. Within each family, a gene contributes once to the distinct-gene count and once per hit to the hit count. Summing the distinct-gene counts across families gives the number of gene–family pairs.</p>
+<p>Different hits can report identical or overlapping protein alignment intervals. For the family with the most hits, also count distinct combinations of gene ID and alignment endpoints. This count removes exact duplicate intervals and retains overlaps.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">counts</span> <span class="o">=</span> <span class="n">observed</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"family"</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+    <span class="n">domain_hits</span><span class="o">=</span><span class="p">(</span><span class="s2">"gene_id"</span><span class="p">,</span> <span class="s2">"size"</span><span class="p">),</span> <span class="n">annotated_genes</span><span class="o">=</span><span class="p">(</span><span class="s2">"gene_id"</span><span class="p">,</span> <span class="s2">"nunique"</span><span class="p">)</span>
+<span class="p">)</span>
+<span class="k">assert</span> <span class="n">counts</span><span class="p">[</span><span class="s2">"annotated_genes"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">==</span> <span class="n">source</span><span class="p">[</span><span class="s2">"archived_counts"</span><span class="p">][</span><span class="s2">"gene_family_pairs"</span><span class="p">]</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">counts</span><span class="p">)</span> <span class="o">==</span> <span class="n">source</span><span class="p">[</span><span class="s2">"archived_counts"</span><span class="p">][</span><span class="s2">"cazyme_families"</span><span class="p">]</span>
+<span class="n">top</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">nlargest</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="s2">"domain_hits"</span><span class="p">)</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">"domain_hits"</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">8.0</span><span class="p">,</span> <span class="mf">5.2</span><span class="p">),</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"constrained"</span><span class="p">)</span>
+<span class="n">top</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span>
+    <span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"domain_hits"</span><span class="p">:</span> <span class="s2">"Archived domain hits"</span><span class="p">,</span> <span class="s2">"annotated_genes"</span><span class="p">:</span> <span class="s2">"Distinct genes"</span><span class="p">}</span>
+<span class="p">)</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span>
+    <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
+    <span class="n">color</span><span class="o">=</span><span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">get_palette</span><span class="p">(</span><span class="s2">"okabe"</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+    <span class="n">width</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set</span><span class="p">(</span>
+    <span class="n">xlabel</span><span class="o">=</span><span class="s2">"Count within archived assembly"</span><span class="p">,</span>
+    <span class="n">ylabel</span><span class="o">=</span><span class="s2">"CAZyme family"</span><span class="p">,</span>
+    <span class="n">title</span><span class="o">=</span><span class="s2">"Domain hits and distinct annotated genes"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"family-counts.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">180</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">observed</span><span class="p">)</span><span class="si">}</span><span class="s2"> domain hits, </span><span class="si">{</span><span class="n">observed</span><span class="o">.</span><span class="n">gene_id</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="si">}</span><span class="s2"> distinct genes, "</span>
+    <span class="sa">f</span><span class="s2">"and </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">counts</span><span class="p">)</span><span class="si">}</span><span class="s2"> families in the archived results."</span>
+<span class="p">)</span>
+<span class="n">largest</span> <span class="o">=</span> <span class="n">counts</span><span class="p">[</span><span class="s2">"domain_hits"</span><span class="p">]</span><span class="o">.</span><span class="n">idxmax</span><span class="p">()</span>
+<span class="n">family_hits</span> <span class="o">=</span> <span class="n">hits</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">hits</span><span class="o">.</span><span class="n">feature_id</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="n">largest</span><span class="p">)]</span>
+<span class="n">spans</span> <span class="o">=</span> <span class="n">family_hits</span><span class="p">[[</span><span class="s2">"gene_id"</span><span class="p">,</span> <span class="s2">"alignment_from"</span><span class="p">,</span> <span class="s2">"alignment_to"</span><span class="p">]]</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span>
+    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">largest</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">family_hits</span><span class="p">)</span><span class="si">}</span><span class="s2"> hit records, </span><span class="si">{</span><span class="n">family_hits</span><span class="o">.</span><span class="n">gene_id</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span><span class="si">}</span><span class="s2"> genes, "</span>
+    <span class="sa">f</span><span class="s2">"and </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">spans</span><span class="p">)</span><span class="si">}</span><span class="s2"> unique exact gene-and-alignment spans."</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/ad518cc23709bb31315eab9ade76e88a722e9d0f1ba5bb4d71d32708beec92f5.png" src="../_images/ad518cc23709bb31315eab9ade76e88a722e9d0f1ba5bb4d71d32708beec92f5.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>458 domain hits, 140 distinct genes, and 65 families in the archived results.
+GH13: 214 hit records, 9 genes, and 170 unique exact gene-and-alignment spans.
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="save-and-reload-the-project">
+<span id="6-save-and-reload-the-project"></span><h2>6. Save and reload the project<a class="headerlink" href="#save-and-reload-the-project" title="Link to this heading">#</a></h2>
+<p>Compare the reloaded evidence with both the archived tables and the project before saving. Check that the evidence IDs and provenance graph survive the round trip.</p>
+<p>The counts describe predicted annotations for one archived assembly. Sample abundance and enzyme activity would require measurements outside this archive.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">path</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">save_mtdata</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">OUT</span> <span class="o">/</span> <span class="s2">"cazyme-evidence"</span><span class="p">,</span> <span class="n">overwrite</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">restored</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">load_mtdata</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+<span class="n">recovered</span> <span class="o">=</span> <span class="n">collect_evidence</span><span class="p">(</span><span class="n">restored</span><span class="p">)</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_frame_equal</span><span class="p">(</span><span class="n">recovered</span><span class="p">[</span><span class="n">audit_columns</span><span class="p">],</span> <span class="n">expected</span><span class="p">,</span> <span class="n">check_exact</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">testing</span><span class="o">.</span><span class="n">assert_frame_equal</span><span class="p">(</span><span class="n">recovered</span><span class="p">,</span> <span class="n">observed</span><span class="p">,</span> <span class="n">check_exact</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">restored</span><span class="o">.</span><span class="n">provenance_graph</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span> <span class="o">==</span> <span class="n">project</span><span class="o">.</span><span class="n">provenance_graph</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">restored</span><span class="o">.</span><span class="n">samples</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>
+
+<span class="n">observed</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"annotation-paths.tsv"</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">counts</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">OUT</span> <span class="o">/</span> <span class="s2">"family-counts.tsv"</span><span class="p">,</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\t</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">recovered</span><span class="p">)</span><span class="si">}</span><span class="s2"> hit records and the provenance graph verified after reload"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>cazyme-evidence.tvmtdata: 458 hit records and the provenance graph verified after reload
+</pre></div>
+</div>
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;temporary-directory&gt;\ipykernel_5304\946135587.py:17: Pandas4Warning: The 'verify_integrity' keyword in DataFrame.set_index is deprecated and will be removed in a future version. Directly check the result.index.is_unique instead.
+  evidence = annotation.set_index("evidence_id", verify_integrity=True)
+&lt;temporary-directory&gt;\ipykernel_5304\946135587.py:44: Pandas4Warning: The 'verify_integrity' keyword in DataFrame.set_index is deprecated and will be removed in a future version. Directly check the result.index.is_unique instead.
+  ).set_index("archived_hit_id", verify_integrity=True)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="related-tutorials">
+<h2>Related tutorials<a class="headerlink" href="#related-tutorials" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="inspect-gene-contig-mag-evidence.html"><span class="std std-doc">Trace gene–contig–MAG relations with a synthetic fixture</span></a></p></li>
+<li><p><a class="reference internal" href="../Metagenome-Workflows/Functional-Profiling/import-dbcan-and-eggnog-summaries.html"><span class="std std-doc">Summarize existing functional-annotation tables</span></a></p></li>
+<li><p><a class="reference internal" href="../index.html"><span class="std std-doc">Tutorial index</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="inspect-gene-contig-mag-evidence.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Trace gene–contig–MAG relations in MuThetaData</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="exchange-anndata-and-mudata.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Round-trip ThetaVerse data through AnnData and MuData</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspect-the-archived-inputs">1. Inspect the archived inputs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#build-observation-and-evidence-relations">2. Build observation and evidence relations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#verify-the-reconstructed-evidence-against-the-archived-tables">3. Verify the reconstructed evidence against the archived tables</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exchange-two-e-values-to-test-the-comparison">4. Exchange two E-values to test the comparison</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compare-domain-hits-with-distinct-annotated-genes">5. Compare domain hits with distinct annotated genes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#save-and-reload-the-project">6. Save and reload the project</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#related-tutorials">Related tutorials</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By ThetaVerse developers
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, ThetaVerse developers.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="tv-footer">
+  <div class="tv-footer__grid">
+    <div class="tv-footer__brand">
+      <a class="tv-footer__logo" href="../../docs/index.html"><img src="../_static/thetaverse-reference-lockup.png" alt="ThetaVerse" width="211" height="44"></a>
+      <p>Advanced notebook paths for metagenomics, with explicit inputs, outputs and evidence limits.</p>
+      <p class="tv-footer__meta"><span class="tv-badge">Dev channel</span> Python 3.12</p>
+    </div>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-learn">
+      <h2 id="tv-footer-learn">Learn</h2>
+      <a href="../../docs/install.html">Installation</a>
+      <a href="../../docs/tutorials/index.html">Tutorial hub</a>
+      <a href="../index.html">Advanced collection</a>
+      <a href="../../docs/tutorials/mag/real-data-runbook.html">Real-data runbook</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-reference">
+      <h2 id="tv-footer-reference">Reference</h2>
+      <a href="../../docs/api/index.html">API</a>
+      <a href="../../docs/usage/objects.html">Data objects</a>
+      <a href="../../docs/usage/thetaspec.html">ThetaSpec</a>
+      <a href="../../docs/troubleshooting/index.html">Troubleshooting</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-project">
+      <h2 id="tv-footer-project">Project</h2>
+      <a href="../../docs/developer/index.html">Development</a>
+      <a href="../../docs/changelog/index.html">Changelog</a>
+      <a href="../../docs/usage/evidence.html">Evidence limits</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse">Source repository</a>
+    </nav>
+  </div>
+  <div class="tv-footer__bottom">
+    <span>© 2026 ThetaVerse developers</span>
+    <span>BSD 3-Clause</span>
+  </div>
+</div>
+  </footer>
+  </body>
+</html>

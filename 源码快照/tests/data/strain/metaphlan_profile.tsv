@@ -1,0 +1,6 @@
+clade_name	NCBI_tax_id	S01	S02	S03
+k__Bacteria	2	100.0	100.0	100.0
+k__Bacteria|p__Firmicutes	1239	40.0	30.0	20.0
+k__Bacteria|p__Bacteroidota	976	60.0	70.0	80.0
+k__Bacteria|p__Firmicutes|c__Bacilli|o__Lactobacillales|f__Streptococcaceae|g__Streptococcus|s__Streptococcus_pneumoniae|t__SGB8000	1313	10.0	5.0	1.0
+k__Bacteria|p__Bacteroidota|c__Bacteroidia|o__Bacteroidales|f__Bacteroidaceae|g__Bacteroides|s__Bacteroides_fragilis|t__SGB1853	817	20.0	25.0	30.0

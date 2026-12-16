@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: ThetaVerse
+message: If you use ThetaVerse, please cite this software.
+type: software
+authors:
+  - name: ThetaVerse developers
+    website: https://github.com/PKU-EMBL/ThetaVerse
+repository-code: https://github.com/PKU-EMBL/ThetaVerse
+url: https://thetaverse.readthedocs.io
+abstract: >-
+  ThetaVerse is a relation-aware and provenance-preserving Python framework
+  for metagenomic analysis. Shared ThetaData / MuThetaData objects hold one or
+  more sample × feature tables; preprocessing, analysis and plotting are
+  functions of those objects. External tools are optional adapters.
+keywords:
+  - metagenomics
+  - microbiome
+  - bioinformatics
+  - python
+license: BSD-3-Clause
+version: 0.4.0

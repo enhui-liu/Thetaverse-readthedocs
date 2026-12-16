@@ -1,0 +1,1129 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Multi-cohort integration &#8212; ThetaVerse dev</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=1a7cc8ec" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=9453eeee"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'usage/recipes/multi-cohort';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/site.js?v=d761f9e7"></script>
+    <link rel="canonical" href="https://thetaverse.readthedocs.io/en/latest/usage/recipes/multi-cohort.html" />
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="ThetaVerse capability categories and evaluation" href="comparison.html" />
+    <link rel="prev" title="Reading annotation output" href="annotation.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.4" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  <meta name="theme-color" content="#faf8f8">
+  <meta name="description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+  <link rel="canonical" href="https://thetaverse-readthedocs.readthedocs.io/en/latest/usage/recipes/multi-cohort.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Multi-cohort integration">
+  <meta property="og:description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+  <meta property="og:url" content="https://thetaverse-readthedocs.readthedocs.io/en/latest/usage/recipes/multi-cohort.html">
+  <meta property="og:image" content="https://thetaverse-readthedocs.readthedocs.io/en/latest/_static/thetaverse-reference-lockup.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Multi-cohort integration">
+  <meta name="twitter:description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item"><nav class="tv-nav-brand-nav" aria-label="ThetaVerse home navigation"><a class="tv-nav-brand" href="../../index.html" aria-label="ThetaVerse home"><img src="../../_static/thetaverse-reference-lockup.png" alt="ThetaVerse" width="211" height="44"></a></nav></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item"><nav aria-label="Primary navigation">
+  <ul class="tv-nav">
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../../index.html">Overview</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../../get_started/index.html">Getting started</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../../tutorials/index.html">Tutorials</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../index.html" aria-current="page">How-to guides</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../../api/index.html">API reference</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../../developer/index.html">Development</a>
+      </li>
+    
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><a class="tv-nav-install" href="../../install.html">Install dev</a></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item"><nav aria-label="Primary navigation">
+  <ul class="tv-nav">
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../../index.html">Overview</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../../get_started/index.html">Getting started</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../../tutorials/index.html">Tutorials</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../index.html" aria-current="page">How-to guides</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../../api/index.html">API reference</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../../developer/index.html">Development</a>
+      </li>
+    
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><a class="tv-nav-install" href="../../install.html">Install dev</a></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">ThetaVerse dev</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-links bd-docs-nav" aria-label="Main">
+  <div class="bd-toc-item navbar-nav active">
+    <ul class="nav bd-sidenav">
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../../index.html">Overview</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../../get_started/index.html">Getting started</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../../tutorials/index.html">Tutorials</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1 current active">
+          
+            <a class="reference internal" href="../index.html" aria-current="page">How-to guides</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../../api/index.html">API reference</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../../developer/index.html">Development</a>
+          
+        </li>
+      
+    </ul>
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/docs/usage/recipes/multi-cohort.md?plain=1" target="_blank"
+   class="btn btn-sm btn-source-file-button"
+   title="Show source"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-code"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../../_sources/usage/recipes/multi-cohort.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Multi-cohort integration</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-cohorts">Two cohorts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#merge">Merge</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#look-before-you-correct">Look before you correct</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adjust">Adjust</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#did-it-work">Did it work?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classify">Classify</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#next">Next</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="multi-cohort-integration">
+<h1>Multi-cohort integration<a class="headerlink" href="#multi-cohort-integration" title="Link to this heading">#</a></h1>
+<p>Combining studies raises two separate problems. The first is mechanical: two
+cohorts rarely observe the same features. The second is statistical: a
+difference between cohorts is part protocol and part biology, and separating
+them is not something a function can do on your behalf.</p>
+<section id="two-cohorts">
+<h2>Two cohorts<a class="headerlink" href="#two-cohorts" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">thetaverse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tv</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">cohort</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">n_samples</span><span class="p">,</span> <span class="n">features</span><span class="p">,</span> <span class="n">shift</span><span class="o">=</span><span class="mf">0.0</span><span class="p">):</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">10</span> <span class="o">+</span> <span class="n">shift</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="n">n_samples</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">features</span><span class="p">)))</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+        <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_samples</span><span class="p">)],</span>
+        <span class="n">columns</span><span class="o">=</span><span class="n">features</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">obs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="p">{</span>
+            <span class="s2">"treatment"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"case"</span><span class="p">,</span> <span class="s2">"ctrl"</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">n_samples</span> <span class="o">//</span> <span class="mi">2</span><span class="p">),</span>
+            <span class="s2">"subject_id"</span><span class="p">:</span> <span class="n">counts</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">str</span><span class="p">),</span>
+            <span class="s2">"collection_day"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n_samples</span><span class="p">)</span> <span class="o">*</span> <span class="mi">30</span><span class="p">,</span>
+        <span class="p">},</span>
+        <span class="n">index</span><span class="o">=</span><span class="n">counts</span><span class="o">.</span><span class="n">index</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="k">return</span> <span class="n">tv</span><span class="o">.</span><span class="n">core</span><span class="o">.</span><span class="n">ThetaData</span><span class="p">(</span><span class="n">counts</span><span class="p">,</span> <span class="n">obs</span><span class="o">=</span><span class="n">obs</span><span class="p">,</span> <span class="n">assay_type</span><span class="o">=</span><span class="s2">"taxonomy"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
+
+<span class="n">shared</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"taxon_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">20</span><span class="p">)]</span>
+<span class="n">a</span> <span class="o">=</span> <span class="n">cohort</span><span class="p">(</span><span class="s2">"studyA"</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">shared</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"taxon_A1"</span><span class="p">,</span> <span class="s2">"taxon_A2"</span><span class="p">])</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">cohort</span><span class="p">(</span><span class="s2">"studyB"</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">shared</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"taxon_B1"</span><span class="p">],</span> <span class="n">shift</span><span class="o">=</span><span class="mf">6.0</span><span class="p">)</span>   <span class="c1"># a batch offset</span>
+<span class="n">c</span> <span class="o">=</span> <span class="n">cohort</span><span class="p">(</span><span class="s2">"studyC"</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">shared</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"taxon_C1"</span><span class="p">],</span> <span class="n">shift</span><span class="o">=-</span><span class="mf">3.0</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="merge">
+<h2>Merge<a class="headerlink" href="#merge" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">merged</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">integrate</span><span class="o">.</span><span class="n">merge_tdata</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">"studyA"</span><span class="p">:</span> <span class="n">a</span><span class="p">,</span> <span class="s2">"studyB"</span><span class="p">:</span> <span class="n">b</span><span class="p">,</span> <span class="s2">"studyC"</span><span class="p">:</span> <span class="n">c</span><span class="p">},</span> <span class="n">join</span><span class="o">=</span><span class="s2">"outer"</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">merged</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">merged</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"batch"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">join=&quot;outer&quot;</span></code> keeps the union of features and fills the gaps with zero.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>What a zero fill asserts
+It says a feature absent from a cohort was <em>measured and not found</em>. That is
+often false — it may simply not have been in that cohort’s reference
+database. Where the distinction matters use <code class="docutils literal notranslate"><span class="pre">join=&quot;inner&quot;</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">fill_value=float(&quot;nan&quot;)</span></code> and handle the missingness explicitly.</p>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">strict</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">integrate</span><span class="o">.</span><span class="n">merge_tdata</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">"studyA"</span><span class="p">:</span> <span class="n">a</span><span class="p">,</span> <span class="s2">"studyB"</span><span class="p">:</span> <span class="n">b</span><span class="p">,</span> <span class="s2">"studyC"</span><span class="p">:</span> <span class="n">c</span><span class="p">},</span> <span class="n">join</span><span class="o">=</span><span class="s2">"inner"</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"outer: </span><span class="si">{</span><span class="n">merged</span><span class="o">.</span><span class="n">n_vars</span><span class="si">}</span><span class="s2"> features, inner: </span><span class="si">{</span><span class="n">strict</span><span class="o">.</span><span class="n">n_vars</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For zero-heavy tables, keep the merged matrix sparse from input through the
+feature-union step. This is especially useful when taxonomy, ARG, gene and KO
+assays are merged before downstream comparisons:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">sparse</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">thetaverse.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparseThetaData</span>
+
+<span class="n">sparse_a</span> <span class="o">=</span> <span class="n">SparseThetaData</span><span class="p">(</span><span class="n">sparse</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()),</span>
+                           <span class="n">obs</span><span class="o">=</span><span class="n">a</span><span class="o">.</span><span class="n">obs</span><span class="p">,</span> <span class="n">var</span><span class="o">=</span><span class="n">a</span><span class="o">.</span><span class="n">var</span><span class="p">,</span>
+                           <span class="n">obs_names</span><span class="o">=</span><span class="n">a</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">var_names</span><span class="o">=</span><span class="n">a</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span>
+                           <span class="n">assay_type</span><span class="o">=</span><span class="n">a</span><span class="o">.</span><span class="n">assay_type</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">a</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<span class="n">sparse_b</span> <span class="o">=</span> <span class="n">SparseThetaData</span><span class="p">(</span><span class="n">sparse</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()),</span>
+                           <span class="n">obs</span><span class="o">=</span><span class="n">b</span><span class="o">.</span><span class="n">obs</span><span class="p">,</span> <span class="n">var</span><span class="o">=</span><span class="n">b</span><span class="o">.</span><span class="n">var</span><span class="p">,</span>
+                           <span class="n">obs_names</span><span class="o">=</span><span class="n">b</span><span class="o">.</span><span class="n">obs_names</span><span class="p">,</span> <span class="n">var_names</span><span class="o">=</span><span class="n">b</span><span class="o">.</span><span class="n">var_names</span><span class="p">,</span>
+                           <span class="n">assay_type</span><span class="o">=</span><span class="n">b</span><span class="o">.</span><span class="n">assay_type</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">b</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<span class="n">sparse_merged</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">integrate</span><span class="o">.</span><span class="n">merge_tdata</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">"studyA"</span><span class="p">:</span> <span class="n">sparse_a</span><span class="p">,</span> <span class="s2">"studyB"</span><span class="p">:</span> <span class="n">sparse_b</span><span class="p">},</span>
+    <span class="n">join</span><span class="o">=</span><span class="s2">"outer"</span><span class="p">,</span> <span class="n">sparse</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">assert</span> <span class="n">sparse_merged</span><span class="o">.</span><span class="n">is_sparse</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">sparse=True</span></code> returns a CSR-backed <code class="docutils literal notranslate"><span class="pre">SparseThetaData</span></code> and never builds the
+dense union DataFrame. It currently requires the default <code class="docutils literal notranslate"><span class="pre">fill_value=0</span></code>; use
+<code class="docutils literal notranslate"><span class="pre">join=&quot;inner&quot;</span></code> when an absent feature must not be interpreted as a measured
+zero. The default (<code class="docutils literal notranslate"><span class="pre">sparse=False</span></code>) remains the labelled pandas result for
+legacy analyses.</p>
+<p>If cohorts reuse sample names, <code class="docutils literal notranslate"><span class="pre">merge_tdata</span></code> refuses rather than silently
+overwriting; pass <code class="docutils literal notranslate"><span class="pre">sample_prefix=True</span></code> to disambiguate.</p>
+</section>
+<section id="look-before-you-correct">
+<h2>Look before you correct<a class="headerlink" href="#look-before-you-correct" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">thetaverse.integrate._integrate</span><span class="w"> </span><span class="kn">import</span> <span class="n">batch_summary</span><span class="p">,</span> <span class="n">correct_batch_effect</span>
+
+<span class="n">summary</span> <span class="o">=</span> <span class="n">batch_summary</span><span class="p">(</span><span class="n">merged</span><span class="p">,</span> <span class="n">batch_key</span><span class="o">=</span><span class="s2">"batch"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">summary</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>If batches differ wildly in depth or richness, a location adjustment will not
+make them comparable, and the honest move is to subsample or to model the batch
+rather than remove it.</p>
+</section>
+<section id="adjust">
+<h2>Adjust<a class="headerlink" href="#adjust" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">corrected</span> <span class="o">=</span> <span class="n">correct_batch_effect</span><span class="p">(</span>
+    <span class="n">merged</span><span class="p">,</span> <span class="n">batch_key</span><span class="o">=</span><span class="s2">"batch"</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">group_key</span><span class="o">=</span><span class="s2">"treatment"</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">before</span> <span class="o">=</span> <span class="n">merged</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">merged</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"batch"</span><span class="p">])</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="n">after</span> <span class="o">=</span> <span class="n">corrected</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">corrected</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"batch"</span><span class="p">])</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"first feature, per-batch mean before: </span><span class="si">{</span><span class="n">before</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"                                after: </span><span class="si">{</span><span class="n">after</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">method=&quot;center&quot;</span></code> equalises location; <code class="docutils literal notranslate"><span class="pre">&quot;standardize&quot;</span></code> equalises spread too.</p>
+<div class="admonition danger">
+<p class="admonition-title">Danger</p>
+<p>Confounding
+<code class="docutils literal notranslate"><span class="pre">group_key</span></code> does not enter the model — it checks whether any batch contains
+a single level of your biological grouping and warns if so. When batch and
+biology are perfectly confounded, removing the batch difference removes the
+effect you are trying to measure, and that failure is otherwise completely
+silent.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This is not ComBat
+It is a per-feature location-and-scale adjustment with no empirical Bayes
+shrinkage, so with few samples per batch it is noisier than ComBat would be.
+That trade buys an adjustment you can reason about. Correct log-ratio or log
+transformed data, not raw counts — these are additive adjustments.</p>
+</div>
+</section>
+<section id="did-it-work">
+<h2>Did it work?<a class="headerlink" href="#did-it-work" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tv</span><span class="o">.</span><span class="n">diversity</span><span class="o">.</span><span class="n">beta_diversity</span><span class="p">(</span><span class="n">corrected</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="s2">"euclidean"</span><span class="p">)</span>
+<span class="n">batch_test</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">diversity</span><span class="o">.</span><span class="n">permanova</span><span class="p">(</span><span class="n">corrected</span><span class="p">,</span> <span class="n">group_key</span><span class="o">=</span><span class="s2">"batch"</span><span class="p">,</span>
+                             <span class="n">distance_key</span><span class="o">=</span><span class="s2">"euclidean"</span><span class="p">,</span> <span class="n">permutations</span><span class="o">=</span><span class="mi">499</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"batch after correction: R2=</span><span class="si">{</span><span class="n">batch_test</span><span class="p">[</span><span class="s1">'r_squared'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> "</span>
+      <span class="sa">f</span><span class="s2">"p=</span><span class="si">{</span><span class="n">batch_test</span><span class="p">[</span><span class="s1">'pvalue'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Ideally the batch effect is now small. If it is still dominant, the batches
+differ in more than location.</p>
+</section>
+<section id="classify">
+<h2>Classify<a class="headerlink" href="#classify" title="Link to this heading">#</a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">ml</span><span class="o">.</span><span class="n">classify</span><span class="p">(</span><span class="n">corrected</span><span class="p">,</span> <span class="n">group_key</span><span class="o">=</span><span class="s2">"treatment"</span><span class="p">,</span> <span class="n">n_splits</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">'scoring'</span><span class="p">]</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">'mean_score'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> "</span>
+      <span class="sa">f</span><span class="s2">"(baseline </span><span class="si">{</span><span class="n">result</span><span class="p">[</span><span class="s1">'baseline'</span><span class="p">]</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"feature_importance"</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Read the score against the baseline
+<code class="docutils literal notranslate"><span class="pre">baseline</span></code> is the majority-class rate, or 0.5 for ROC AUC. Accuracy without
+a baseline is how a model that learned nothing looks good on an unbalanced
+cohort.</p>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">classify</span></code> needs the <code class="docutils literal notranslate"><span class="pre">ml</span></code> extra. For a ranking with only the core dependencies:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ranked</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">ml</span><span class="o">.</span><span class="n">feature_importance_univariate</span><span class="p">(</span><span class="n">corrected</span><span class="p">,</span> <span class="n">group_key</span><span class="o">=</span><span class="s2">"treatment"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">ranked</span><span class="o">.</span><span class="n">head</span><span class="p">()[[</span><span class="s2">"feature"</span><span class="p">,</span> <span class="s2">"f_statistic"</span><span class="p">,</span> <span class="s2">"qvalue"</span><span class="p">]])</span>
+</pre></div>
+</div>
+<p>That one is univariate — it scores each feature alone, so it misses signal that
+exists only in combination. Use <code class="docutils literal notranslate"><span class="pre">classify</span></code> when the multivariate view matters.</p>
+<p>Random sample folds do not establish performance in a new study. When the
+question is cross-study transfer, leave each study out as a complete unit:</p>
+<!-- docs-test: skip requires the ml extra and fits one model per cohort -->
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">lodo</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">ml</span><span class="o">.</span><span class="n">cross_cohort_classify</span><span class="p">(</span>
+    <span class="n">merged</span><span class="p">,</span>
+    <span class="n">group_key</span><span class="o">=</span><span class="s2">"treatment"</span><span class="p">,</span>
+    <span class="n">cohort_key</span><span class="o">=</span><span class="s2">"batch"</span><span class="p">,</span>
+    <span class="n">positive_class</span><span class="o">=</span><span class="s2">"case"</span><span class="p">,</span>
+    <span class="n">subject_key</span><span class="o">=</span><span class="s2">"subject_id"</span><span class="p">,</span>
+    <span class="n">normalization</span><span class="o">=</span><span class="s2">"relative_abundance"</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">lodo</span><span class="p">[</span><span class="s2">"folds"</span><span class="p">][[</span><span class="s2">"held_out_cohort"</span><span class="p">,</span> <span class="s2">"score"</span><span class="p">,</span> <span class="s2">"baseline"</span><span class="p">]])</span>
+
+<span class="n">ax</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">cross_cohort_performance</span><span class="p">(</span><span class="n">lodo</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="mf">0.70</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Every sample appears exactly once in <code class="docutils literal notranslate"><span class="pre">predictions</span></code>, always from a model that
+did not train on its cohort. <code class="docutils literal notranslate"><span class="pre">scale=True</span></code> and <code class="docutils literal notranslate"><span class="pre">select_k=...</span></code> are safe because
+ThetaVerse fits them inside each training fold. Hyperparameter choices made
+after reading these held-out scores are still leakage; tuning needs a nested
+inner split over training cohorts.</p>
+<p>Use the nested evaluator when parameters need to be selected. It requires at
+least three cohorts: one outer test cohort and separate inner training and
+validation cohorts.</p>
+<!-- docs-test: skip requires the ml extra and performs nested model fitting -->
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">nested</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">ml</span><span class="o">.</span><span class="n">nested_cross_cohort_classify</span><span class="p">(</span>
+    <span class="n">merged</span><span class="p">,</span>
+    <span class="n">group_key</span><span class="o">=</span><span class="s2">"treatment"</span><span class="p">,</span>
+    <span class="n">cohort_key</span><span class="o">=</span><span class="s2">"batch"</span><span class="p">,</span>
+    <span class="n">positive_class</span><span class="o">=</span><span class="s2">"case"</span><span class="p">,</span>
+    <span class="n">subject_key</span><span class="o">=</span><span class="s2">"subject_id"</span><span class="p">,</span>
+    <span class="n">method</span><span class="o">=</span><span class="s2">"logistic"</span><span class="p">,</span>
+    <span class="n">parameter_grid</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"C"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">10.0</span><span class="p">],</span>
+        <span class="s2">"scale"</span><span class="p">:</span> <span class="p">[</span><span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">],</span>
+    <span class="p">},</span>
+    <span class="n">normalization</span><span class="o">=</span><span class="s2">"relative_abundance"</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">nested</span><span class="p">[</span><span class="s2">"folds"</span><span class="p">][[</span>
+    <span class="s2">"held_out_cohort"</span><span class="p">,</span> <span class="s2">"selected_parameters"</span><span class="p">,</span> <span class="s2">"inner_mean_score"</span><span class="p">,</span> <span class="s2">"score"</span>
+<span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">nested</span><span class="p">[</span><span class="s2">"selection"</span><span class="p">])</span>
+<span class="n">tv</span><span class="o">.</span><span class="n">pl</span><span class="o">.</span><span class="n">cross_cohort_performance</span><span class="p">(</span><span class="n">nested</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="mf">0.70</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For every outer cohort, <code class="docutils literal notranslate"><span class="pre">inner_scores</span></code> retains every candidate × inner-cohort
+score and <code class="docutils literal notranslate"><span class="pre">selection</span></code> retains winners and losers. Selection maximises the
+unweighted inner-cohort mean, then the worst inner cohort, with a canonical
+parameter string as a deterministic final tie-break. The outer score is never
+used for selection. Different outer folds may legitimately choose different
+parameters; this estimates the complete tuning procedure rather than silently
+declaring one deployment model.</p>
+<p>If an external benchmark already declares its train/test membership, use that
+split directly instead of reconstructing it from a cohort label:</p>
+<!-- docs-test: skip requires the ml extra and fits one held-out model -->
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">merged</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"benchmark_split"</span><span class="p">]</span> <span class="o">=</span> <span class="n">merged</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"batch"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">(</span>
+    <span class="p">{</span><span class="s2">"study-a"</span><span class="p">:</span> <span class="s2">"train"</span><span class="p">,</span> <span class="s2">"study-b"</span><span class="p">:</span> <span class="s2">"train"</span><span class="p">,</span> <span class="s2">"study-c"</span><span class="p">:</span> <span class="s2">"test"</span><span class="p">}</span>
+<span class="p">)</span>
+<span class="n">external</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">ml</span><span class="o">.</span><span class="n">predefined_split_classify</span><span class="p">(</span>
+    <span class="n">merged</span><span class="p">,</span>
+    <span class="n">group_key</span><span class="o">=</span><span class="s2">"treatment"</span><span class="p">,</span>
+    <span class="n">split_key</span><span class="o">=</span><span class="s2">"benchmark_split"</span><span class="p">,</span>
+    <span class="n">train_value</span><span class="o">=</span><span class="s2">"train"</span><span class="p">,</span>
+    <span class="n">test_value</span><span class="o">=</span><span class="s2">"test"</span><span class="p">,</span>
+    <span class="n">positive_class</span><span class="o">=</span><span class="s2">"case"</span><span class="p">,</span>
+    <span class="n">method</span><span class="o">=</span><span class="s2">"logistic"</span><span class="p">,</span>
+    <span class="n">normalization</span><span class="o">=</span><span class="s2">"relative_abundance"</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">external</span><span class="p">[</span><span class="s2">"score"</span><span class="p">],</span> <span class="n">external</span><span class="p">[</span><span class="s2">"baseline"</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>ThetaVerse rejects unassigned rows and splits that do not contain both outcome
+classes. The stored <code class="docutils literal notranslate"><span class="pre">train_sample_ids</span></code>, <code class="docutils literal notranslate"><span class="pre">test_sample_ids</span></code> and test-only
+<code class="docutils literal notranslate"><span class="pre">predictions</span></code> make the benchmark boundary inspectable after serialization.</p>
+<p>When samples have an explicit collection time, use a prospective temporal
+holdout with a cutoff declared before reading test scores rather than a random
+split:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">prospective</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">ml</span><span class="o">.</span><span class="n">prospective_cohort_classify</span><span class="p">(</span>
+    <span class="n">merged</span><span class="p">,</span>
+    <span class="n">group_key</span><span class="o">=</span><span class="s2">"treatment"</span><span class="p">,</span>
+    <span class="n">time_key</span><span class="o">=</span><span class="s2">"collection_day"</span><span class="p">,</span>
+    <span class="n">train_until</span><span class="o">=</span><span class="mi">180</span><span class="p">,</span>
+    <span class="n">cohort_key</span><span class="o">=</span><span class="s2">"batch"</span><span class="p">,</span>
+    <span class="n">subject_key</span><span class="o">=</span><span class="s2">"subject_id"</span><span class="p">,</span>
+    <span class="n">positive_class</span><span class="o">=</span><span class="s2">"case"</span><span class="p">,</span>
+    <span class="n">method</span><span class="o">=</span><span class="s2">"logistic"</span><span class="p">,</span>
+    <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">prospective</span><span class="p">[</span><span class="s2">"mean_score"</span><span class="p">],</span> <span class="n">prospective</span><span class="p">[</span><span class="s2">"baseline"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">prospective</span><span class="p">[</span><span class="s2">"cohort_summary"</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>Only rows with <code class="docutils literal notranslate"><span class="pre">collection_day</span> <span class="pre">&lt;</span> <span class="pre">train_until</span></code> are fitted; rows at or after the
+cutoff are predicted exactly once. Subjects crossing the boundary are rejected
+unless <code class="docutils literal notranslate"><span class="pre">allow_subject_overlap=True</span></code> is explicitly chosen for known-subject
+forecasting, and the overlap count is retained in the result.</p>
+<p>The diagnostic plot does not reduce transferability to one attractive number:
+it shows every held-out cohort, its chance baseline and test-sample count, plus
+the macro mean, target and minimum. A below-target cohort uses an <code class="docutils literal notranslate"><span class="pre">X</span></code> marker in
+addition to colour. Treat a weak cohort as evidence about transportability,
+not as an outlier to hide or delete.</p>
+</section>
+<section id="next">
+<h2>Next<a class="headerlink" href="#next" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../../tutorials/cross_cohort.html"><span class="doc">Cross-cohort honesty: five CRC studies</span></a> — executable notebook: pooled random
+split vs leave-one-cohort-out on the MMUPHin five-study CRC cohorts</p></li>
+<li><p><a class="reference internal" href="../../api/integrate.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">thetaverse.integrate</span></code> API reference</span></a> — the integration functions</p></li>
+<li><p><a class="reference internal" href="downstream.html"><span class="std std-doc">Downstream analysis</span></a> — the per-cohort analysis to run first</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="annotation.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Reading annotation output</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="comparison.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">ThetaVerse capability categories and evaluation</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-cohorts">Two cohorts</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#merge">Merge</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#look-before-you-correct">Look before you correct</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adjust">Adjust</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#did-it-work">Did it work?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classify">Classify</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#next">Next</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By ThetaVerse developers
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, ThetaVerse developers.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer"><div class="tv-footer">
+  <div class="tv-footer__grid">
+    <div class="tv-footer__brand">
+      <a class="tv-footer__logo" href="../../index.html"><img src="../../_static/thetaverse-reference-lockup.png" alt="ThetaVerse" width="211" height="44"></a>
+      <p>Relation-aware, provenance-preserving MAG analysis on the dev line.</p>
+      <p class="tv-footer__meta"><span class="tv-badge">Dev channel</span> Python 3.12</p>
+    </div>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-learn">
+      <h2 id="tv-footer-learn">Learn</h2>
+      <a href="../../install.html">Installation</a>
+      <a href="../../tutorials/mag/index.html">MAG notebook tutorial</a>
+      <a href="../../tutorials/index.html">All tutorials</a>
+      <a href="../index.html">How-to guides</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-reference">
+      <h2 id="tv-footer-reference">Reference</h2>
+      <a href="../../api/index.html">API</a>
+      <a href="../objects.html">Data objects</a>
+      <a href="../thetaspec.html">ThetaSpec</a>
+      <a href="../../troubleshooting/index.html">Troubleshooting</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-project">
+      <h2 id="tv-footer-project">Project</h2>
+      <a href="../../developer/index.html">Development</a>
+      <a href="../../changelog/index.html">Changelog</a>
+      <a href="../evidence.html">Evidence limits</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse">source repository</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-community">
+      <h2 id="tv-footer-community">Community</h2>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/issues">Issues</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/discussions">Discussions</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/blob/main/CONTRIBUTING.md">Contributing</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
+    </nav>
+  </div>
+  <div class="tv-footer__bottom">
+    <span>© 2026 ThetaVerse developers</span>
+    <span>BSD 3-Clause</span>
+  </div>
+</div>
+  </footer>
+  </body>
+</html>

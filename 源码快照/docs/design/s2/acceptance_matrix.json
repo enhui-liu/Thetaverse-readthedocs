@@ -1,0 +1,78 @@
+{
+  "gene_contig_MAG": {
+    "entry": "thetaverse.integrate.build_project",
+    "native_bridge": "thetaverse.io.read_prodigal_gene_map",
+    "evidence": "tests/test_s2_relational_project.py",
+    "claims": "explicit scoped import, not new binning or host inference"
+  },
+  "coordinates": {
+    "entry": "thetaverse.integrate.normalize_gene_coordinates",
+    "systems": [
+      "0-based-half-open",
+      "1-based-inclusive"
+    ],
+    "protein_coordinates": "never treated as genomic coordinates"
+  },
+  "subset": {
+    "entry": "MuThetaData.subset_entities and subset",
+    "current_tables": "declared foreign keys cascade",
+    "archival_tables": "original inputs retained",
+    "coassembly": "all contributors retained as context; excluded contributors do not increase measured sample count"
+  },
+  "merge": {
+    "entry": "thetaverse.integrate.merge_projects",
+    "policy": "namespaced alternatives; no implicit quantitative pooling",
+    "preserved": [
+      "raw IDs",
+      "all project tables",
+      "table attrs",
+      "prior conflicts",
+      "units and database versions",
+      "sparse matrices and slot labels"
+    ]
+  },
+  "migration": {
+    "entries": [
+      "registered known draft tag upgrade",
+      "thetaverse.io.migrate_project_schema"
+    ],
+    "automatic": [
+      "known draft relational and live measurement declarations"
+    ],
+    "explicit": [
+      "legacy entity/type/unit declarations"
+    ],
+    "unchanged": [
+      "coordinates",
+      "quantities",
+      "database versions",
+      "historical measurement records"
+    ],
+    "rejected": [
+      "unknown future schema",
+      "unregistered target schema"
+    ]
+  },
+  "bundle": {
+    "entries": [
+      "thetaverse.io.write_project_bundle",
+      "thetaverse.io.read_project_bundle"
+    ],
+    "storage": [
+      "Parquet",
+      "Zarr 2",
+      "plain JSON manifest",
+      "documented tagged JSON metadata"
+    ],
+    "default_on_loss": "raise",
+    "optional_on_loss": "report individual omitted metadata values",
+    "default_artifacts": "external references",
+    "optional_artifacts": "local payload copy",
+    "not_claimed": [
+      "lazy/backed relation engine",
+      "complete executable replay",
+      "certified Workflow Run RO-Crate"
+    ]
+  },
+  "biological_validation": "only re-import historical native results; no new annotation execution or accuracy estimate"
+}

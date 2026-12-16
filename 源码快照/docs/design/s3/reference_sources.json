@@ -1,0 +1,47 @@
+{
+  "checked_date": "2026-11-06",
+  "primary_sources_only": true,
+  "sources": [
+    {
+      "method": "PERMANOVA and plus-one p",
+      "url": "https://scikit.bio/docs/latest/generated/skbio.stats.distance.permanova.html",
+      "executed_reference_version": "scikit-bio 0.7.0"
+    },
+    {
+      "method": "PERMDISP",
+      "url": "https://github.com/scikit-bio/scikit-bio/blob/0.7.0/skbio/stats/distance/_permdisp.py",
+      "executed_reference_version": "scikit-bio 0.7.0"
+    },
+    {
+      "method": "geometric median reference stopping tolerance",
+      "local_source": "validation_deps_wsl/skbio/stats/distance/_cutils.pyx",
+      "symbol": "geomedian_axis_one",
+      "default_eps": 1e-07,
+      "executed_reference_version": "scikit-bio 0.7.0"
+    },
+    {
+      "method": "BH",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.false_discovery_control.html"
+    },
+    {
+      "method": "Welch/t and confidence intervals",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html"
+    },
+    {
+      "method": "Mann-Whitney",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.mannwhitneyu.html"
+    },
+    {
+      "method": "adonis2 scope comparison, not executed",
+      "url": "https://vegandevs.github.io/vegan/reference/adonis.html",
+      "executed": false
+    },
+    {
+      "method": "statsmodels compatible validation environment",
+      "url": "https://www.statsmodels.org/v0.14.6/release/index.html",
+      "windows_version": "0.14.6",
+      "reason": "0.14.4 failed import with the installed SciPy 1.18.1"
+    }
+  ],
+  "citation_scope": "documentation guides the contract; actual numerical evidence is the local executed reference and recorded package version"
+}

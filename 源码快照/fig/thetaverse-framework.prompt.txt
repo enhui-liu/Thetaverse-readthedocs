@@ -1,0 +1,37 @@
+Use case: scientific-educational
+Asset type: scientific software framework schematic for the ThetaVerse repository README.
+Primary request: Create a polished, accurate, restrained scientific framework figure for ThetaVerse, a Python library for downstream microbial metagenomics analysis. Use the visual discipline of Nature Methods software overview figures. This is a conceptual architecture diagram, not experimental evidence.
+
+Canvas and style: Landscape, approximately 2:1 aspect ratio, native high resolution, ideally 3840 x 1920 pixels. Pure white background. Flat, crisp vector-like scientific artwork, thin consistent strokes, aligned panels, generous but efficient whitespace. Helvetica/Arial-like sans-serif throughout, near-black text. Restrained accessible blue (#0072B2), teal (#009E73), and orange (#E69F00) accents; pale neutral fills. Distinguish modules by labels and shape as well as colour. No decorative microbes, DNA, photographs, 3D effects, gradients, drop shadows, logos, watermark, or large title. Panel labels a, b, c, d must be bold lowercase. Make all labels large enough to read at a 1000-pixel display width, and avoid dense paragraphs. Colours belong in graphics and keylines; all text is near-black.
+
+Composition: Four clearly separated panels arranged LEFT TO RIGHT with a common header baseline. Widths approximately 20%, 28%, 27%, 25%. Three thin horizontal directional arrows between panels establish the main reading order. Do not cross arrows over labels. A subtle horizontal foundation strip sits below the panels. Keep all content within the canvas.
+
+Panel a, heading "Upstream results". Three vertically aligned source groups, each with a small purposeful table/matrix glyph, a bold group label and two short lines of source names:
+"Taxonomic profiles"
+"MetaPhlAn / BIOM"
+"QZA"
+
+"Functional annotations"
+"HUMAnN / eggNOG"
+"CARD / dbCAN"
+
+"Genome-resolved data"
+"GTDB-Tk / CheckM2"
+"CoverM / Bakta"
+
+Below these three source groups, a short labelled import connector "io" points toward panel b. These groups represent outputs of upstream tools, not raw sequencing reads or tools bundled with ThetaVerse.
+
+Panel b, heading "Shared data model". Upper half contains a carefully drawn labelled sample-by-feature matrix inside a thin blue outlined container titled "ThetaData". Label rows "Samples" and columns "Features". The main matrix is labelled "X". A slim sample metadata strip to the left is labelled "obs"; a feature metadata strip above is labelled "var". Below the matrix are two short lines "layers / obsm / obsp" and "uns / provenance". Matrix tiles use pale blue and teal values, without numerical experimental values.
+Lower half contains a thin outlined container titled "MuThetaData". Show three small side-by-side feature matrices with the same aligned sample rows but potentially different numbers of feature columns. The three matrix labels are "Taxonomy", "ARGs", "CAZymes". Caption directly below: "Aligned assays / tables / artifacts". Show a short connection from the single-assay representation to the multi-assay container. ThetaData is one assay; MuThetaData organises multiple assays and project assets. Do not depict a database or cloud server.
+
+Panel c, heading "Composable analysis". Two vertically connected modules. Upper smaller pale blue module titled "pp | Preprocess", with exactly two readable body lines "Validate / filter" and "Normalize / transform". Lower taller pale teal module titled "tl | Analyze", containing three clearly separated scientific capabilities, each with a minimal relevant line-art glyph:
+"Diversity & ordination"
+"Differential abundance"
+"Longitudinal & cross-cohort"
+Show a short arrow from pp to tl. This is a composable Python function interface on shared objects, not a CLI or DAG orchestration platform. The scientific capabilities are parallel choices within tl, not a required sequence of statistical tests.
+
+Panel d, heading "Visualization & exchange". Upper module titled "pl | Visualize". Include a clean 2 x 2 grid of tiny schematic visual outputs with labels: "Composition" (stacked bars), "Ordination" (two-dimensional sample scatter), "Associations" (a sparse network), and "Effects" (a forest plot with horizontal intervals). Small plots are illustrative glyphs only: no fabricated p-values, AUCs, biological findings, significance stars or numeric results. Graph glyph axes should be simple, with small ticks where appropriate, and no background grids. The lower section is titled "Interoperability" and contains the short labels "AnnData / MuData / BIOM" and "Native persistence" inside an understated open exchange container. Keep native persistence as a separate output, not an AnnData dependency.
+
+Foundation strip, spanning panels b through d: three balanced labelled segments, using tiny neutral symbols only if needed, with exact text "Operation provenance", "PlotSpec replay", and "Sparse / chunked access". This strip conveys capabilities that support the shared-object workflow. Do not turn it into an additional sequential step.
+
+Scientific accuracy constraints: ThetaVerse is a downstream analysis library with optional external adapters. No raw-read processing pipeline, no marketplace, no deployment service, no causal inference claims, no invented benchmark metrics. Preserve exact spelling and capitalisation of ThetaVerse, ThetaData, MuThetaData, MetaPhlAn, HUMAnN, eggNOG, GTDB-Tk, CheckM2, CoverM, Bakta, QZA, AnnData, MuData, BIOM, and PlotSpec. Prioritise readable text, correct matrix axes, clean alignment and clear connections over decoration. Do not add extra text beyond the specified labels.

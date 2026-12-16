@@ -1,0 +1,77 @@
+{
+  "schema": "thetaverse.mag-tutorial-fixture/v2",
+  "status": "synthetic_teaching_data",
+  "warning": "No record was produced by the named bioinformatics tools. Values demonstrate formats, object semantics and reproducible analysis only.",
+  "files": {
+    "samples.tsv": {
+      "description": "Eight synthetic samples with influent and effluent labels.",
+      "sha256": "51ec7a2f4cd15c89719304a843ee4c0f6a76e428fdb6742ac6ba6abe4a2ca57c"
+    },
+    "assemblies.tsv": {
+      "description": "One explicit coassembly strategy record.",
+      "sha256": "1163b37a7f0609bf0175d80bc1ba09ff4d63b81b83d5b33f41568a9136061a3d"
+    },
+    "assembly_samples.tsv": {
+      "description": "Eight explicit coassembly contributors.",
+      "sha256": "65a7fbfe750e6534dc485ff0393f4a1d88869fcdb539c2e4dea4265135b83783"
+    },
+    "mag_quality.tsv": {
+      "description": "Six synthetic CheckM-style quality rows.",
+      "sha256": "38aece932184a8e878c534186c087f0f53c2052fee154e99dc54ce6ed4e8a715"
+    },
+    "coverm_wide.tsv": {
+      "description": "Six synthetic MAGs by eight samples in CoverM wide TPM layout.",
+      "sha256": "3fc4803002962e35449f31258d0640ac6bd8478946c4874ef86d539a3b8cac80"
+    },
+    "gtdbtk.bac120.summary.tsv": {
+      "description": "Six synthetic GTDB-Tk-style classification rows.",
+      "sha256": "62b6db908f2e3af0301eccc7fee215f54360d5e821faf3706dd0c1eb06324952"
+    },
+    "ani.tsv": {
+      "description": "Six synthetic FastANI-style pairwise rows.",
+      "sha256": "2777d1c755cf9e19baf9a31957df9762822fe58e411f7c14a8ed163c154b665d"
+    },
+    "contigs.tsv": {
+      "description": "Twelve synthetic contigs.",
+      "sha256": "24d2baf002b1376ac1e5373cdfe4f4e59171e02df20b359f64778846f6e970e2"
+    },
+    "genes.tsv": {
+      "description": "Thirty-six synthetic CDS records with explicit coordinates.",
+      "sha256": "80f8098d61bfd659f6395704f1a7440dd1b17be4a63379377a736953466799cf"
+    },
+    "membership.tsv": {
+      "description": "Explicit synthetic contig-to-MAG membership.",
+      "sha256": "89184f61802510d2ea995510238d3ef346e88899e7dd5348afac837082432233"
+    },
+    "bakta_merged.tsv": {
+      "description": "Synthetic Bakta-style feature rows for the same six MAGs.",
+      "sha256": "0386dd201122d5d73c1555893f3b144a4232b32ebb612a9b331fe0d763aa7e9a"
+    }
+  },
+  "dbcan": {
+    "dbcan/MAG01.overview.tsv": {
+      "sha256": "1a096e1a4544e3a70c275ef3de3b1fea57917e5a4a345352cf57beb7a349c4b9",
+      "description": "Synthetic dbCAN overview layout."
+    },
+    "dbcan/MAG02.overview.tsv": {
+      "sha256": "4a88e5d379aa841e671d4350a6be170cadac443d945fc2b07756a9c75a641f61",
+      "description": "Synthetic dbCAN overview layout."
+    },
+    "dbcan/MAG03.overview.tsv": {
+      "sha256": "0e6fc278bbbd50ca1f6a658ed4f03b8fb52e59a15897e509d39dc62dd2a56a4a",
+      "description": "Synthetic dbCAN overview layout."
+    },
+    "dbcan/MAG04.overview.tsv": {
+      "sha256": "82adff2b5f5cf23002e11964f649dd6eccb14777bbe2b054159566b3afe9ccd0",
+      "description": "Synthetic dbCAN overview layout."
+    },
+    "dbcan/MAG05.overview.tsv": {
+      "sha256": "5a0ba3324513df0710989c31f430122d598995a1d08df074ac9b656b87931858",
+      "description": "Synthetic dbCAN overview layout."
+    },
+    "dbcan/MAG06.overview.tsv": {
+      "sha256": "6a1098e680dccca77bb7b7a6272cddf0ad8d1c22a7b449157ea8540e2411c408",
+      "description": "Synthetic dbCAN overview layout."
+    }
+  }
+}

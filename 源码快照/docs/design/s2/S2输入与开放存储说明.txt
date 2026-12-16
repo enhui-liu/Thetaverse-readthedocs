@@ -1,0 +1,53 @@
+S2 输入与开放存储说明
+
+关系构建
+
+build_project 接收规范化表。contigs 必须有 contig_id 与 length。genes 必须有 gene_id、contig_id、start、end、strand、coordinate_system。mags 使用 genome_id。membership 使用 contig_id 与 genome_id。
+
+samples 使用 sample_id。assemblies 使用 assembly_id 与 strategy。per_sample assembly 需要明确 sample_id。coassembly 的贡献样本通过 assembly_samples 显式提供。
+
+同一局部 ID 在不同 assembly 中重复时，相关行都应给出 assembly_id。缺少范围且存在歧义时拒绝连接。没有原始样本或组装策略的 MAG 仍可导入，但保留未知项，不补造 Sample 或 Assembly。
+
+read_prodigal_gene_map 读取同一次 Prodigal 运行的 GFF 与蛋白 FASTA。以显式 ID 属性连接，保留完整 GFF 字段和蛋白 header，核对坐标与 ID 集合。它不是任意 GFF 的通用 reader，也不验证翻译准确性。
+
+坐标与注释
+
+基因表接受明确的 0-based-half-open 或 1-based-inclusive。构建后统一使用前者，原表作为 archival 输入保留。蛋白 domain 区间留在原始证据内，不当作基因组区间使用。
+
+每个 annotation 表需要 feature_id 及一致的 gene_id、protein_id 或 entity_id。上下文声明数据库、版本、来源工具、版本、参数与输入输出指纹。当前构建器直接处理 GeneLocus 到 FunctionConcept 或 ARGConcept。其他类型仍可通过原有 typed store 接口提供，领域专用自动化在后续阶段扩展。
+
+source_provenance_id 可以连接已提供的来源图节点。存在来源 SHA256 时会检查与注释输出是否一致。没有实际文件时，调用方提供的 hash 只作为明确提供的元信息保留，不能据此宣称文件已核验。多个输入文件的未验证聚合 hash 会进入缺失报告。
+
+没有运行的 assay 使用 not_performed，hit_rows 保持缺失。已运行但没有命中需要明确范围，不能解释成所有生物学功能均不存在。
+
+表与裁剪
+
+原始表放在 raw 前缀的项目表中，角色为 archival。当前映射表、注释关系表和 ID 表声明 current 角色及实体、证据和关系外键。subset 只按明确契约裁剪，不猜测任意列名的含义。原始输入继续保留，不能把其行数当作当前子集的数量。
+
+共享 coassembly 的未选择贡献样本以 subset_context_only 标记保留。它们不进入当前测量样本数。裁剪不会重新组装，也不会改变原始贡献关系。
+
+merge 为当前 ID 和外键加来源 namespace。原始局部 ID、额外字段、表 attrs、旧冲突及来源历史保留。单位和数据库版本不同的 assay 不自动合成一个矩阵。
+
+schema 迁移
+
+当前为 1.0-draft.2，仍未冻结。已知 1.0-draft.1 可通过原有加载入口兼容迁移，增加迁移记录，不修改数值、坐标或数据库版本。当前层单位声明迁移，历史转换记录保持原版本。没有语义的旧对象需要调用方明确声明，未知未来版本直接拒绝。
+
+开放 bundle
+
+目录后缀为 .thetaverse。manifest.json 登记格式、表结构、轴、类型、来源和校验索引。entities、relations、evidence 与 tables 目录保存 Parquet。data 目录保存 Zarr 2 数组和矩阵轴表。provenance 目录保存上下文 RO-Crate，reports 保存 LossReport 与冲突。
+
+数值和字符串等基本列保持 Parquet 原生列。结构化 object 单元使用显式 tagged JSON，编码类型写入 manifest。tagged JSON 支持本轮验证的列表、元组、字典、数组、pandas 表与序列、分类与可空列、常用时间值和 Path。它不加载 Python 类，不执行表达式，不使用 pickle。未知自定义对象默认报错。显式 report 模式记录可遗漏元信息的位置与类型，遗漏值读回为缺失，不能视为无损成功。
+
+Zarr 中 dense 数组单独保存。CSR 使用 data、indices、indptr 和 shape，不转成稠密矩阵。layers、obsm、varm 与 obsp 的轴与标签分别保存。读取为内存对象，没有声明 lazy 或 backed 查询能力。
+
+所有 payload 都有大小与 SHA256。读取前检查清单及内容。expected_manifest_sha256 可以校验调用方持有的 manifest 指纹。内部校验不是数字签名，也不能证明来源身份。
+
+artifact 默认是外部引用。显式 include_artifacts 才复制本地 payload。跨机器访问外部文件仍需要原文件或重新定位。即使包含 payload，也不代表工具、数据库和执行环境已经完整封装。
+
+验证入口
+
+本地 run_checks.py 的 regression 模式执行 Windows 回归，run_posix_checks.py 在本机 WSL 执行对象与 bundle 回归。validate_historical_mag.py 重读既有真实 MAG 的 GFF、FASTA、HMM 及 AMRFinder 输出，并验证存储，不重新执行工具。
+
+examples/s2_relational_project.py 只包含构造示例，没有真实生物发现。可选 output 参数将示例保存为本地 bundle。
+
+所有文件仅保存在本地。S3、完整 外部参考工作流 复现、远程发布和服务器执行未启动。

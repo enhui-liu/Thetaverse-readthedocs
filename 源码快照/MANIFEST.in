@@ -1,0 +1,25 @@
+include LICENSE
+include CITATION.cff
+include README.md
+include pyproject.toml
+include setup.py
+include requirements.txt
+recursive-include constraints *.txt
+# Executable evidence protocols and their empty-case templates travel with the
+# source release. Generated outputs are not included.
+recursive-include tools *.py
+include tools/evidence/README.md
+recursive-include tools/evidence/templates *.tsv *.md
+recursive-include tools/evidence/fixtures *.json
+recursive-include src/thetaverse/datasets/data/mag *.json *.tsv
+recursive-include examples/wastewater *.md *.tsv
+global-exclude *.py[cod] __pycache__ *.so *.pyd _metrics.c
+prune Pipeline
+prune database
+prune results
+prune tests
+prune docs/_build
+prune docs/jupyter_execute
+prune docs/tutorials/output
+prune examples/anammox_workdir
+prune examples/anammox_gold

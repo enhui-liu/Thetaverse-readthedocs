@@ -1,0 +1,276 @@
+[build-system]
+# Kernels use the buffer protocol, so building needs no NumPy headers or ABI pin.
+# A pure-Python install still works if extension compilation is unavailable.
+# Keep these exact: PEP 517 isolation must not float the build toolchain.
+requires = ["setuptools==84.2.1", "wheel==0.48.0", "Cython==3.3.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thetaverse"
+description = "A relation-aware and provenance-preserving Python framework for unified metagenomic analysis"
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.13"
+dynamic = ["version"]
+keywords = [
+    "metagenomics",
+    "microbiome",
+    "bioinformatics",
+    "annotation",
+    "MAG",
+    "diversity",
+    "anndata",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+
+# The core stays deliberately light: tables and numerics only. Plotting,
+# phylogenetics and ordination backends live in extras and are imported lazily.
+dependencies = [
+    "numpy>=1.26.4",
+    "pandas>=2.2.3",
+    "scipy>=1.13.1",
+]
+
+[[project.authors]]
+name = "ThetaVerse developers"
+
+[project.optional-dependencies]
+# User-facing extras unlock optional namespaces; install one from a checkout
+# with pip install '.[extra]'. Bridge extras and external executables/databases
+# remain separate from the downstream CPU stack.
+
+# The tv.pl namespace and plot styling. Install: pip install 'thetaverse[plot]'
+plot = [
+    "matplotlib>=3.9.2",
+    "seaborn>=0.13.2",
+]
+# Interactive figures plus static image export.
+# Install: pip install 'thetaverse[interactive]'
+interactive = [
+    "plotly>=5.18",
+    "kaleido>=0.2.1",
+]
+# Tree rendering in tv.pl with an optional GUI backend.
+# Install: pip install 'thetaverse[tree]'
+tree = [
+    "ete3>=3.1.3",
+    "PyQt5>=5.15.11",
+]
+# NMDS ordination, robust CLR and tree I/O.
+# Install: pip install 'thetaverse[ordination]' (or [composition])
+ordination = [
+    "scikit-bio>=0.6",
+]
+# Faith's PD, UniFrac distances, neighbor-joining rarefaction support.
+# Install: pip install 'thetaverse[composition]'
+composition = [
+    "scikit-bio>=0.7.1",
+]
+# Louvain community detection on co-occurrence networks.
+# Install: pip install 'thetaverse[graph]'
+graph = [
+    "networkx>=3.0",
+]
+# Leiden graph construction and clustering.
+# Install: pip install 'thetaverse[leiden]'
+leiden = [
+    "igraph>=0.11",
+    "leidenalg>=0.10",
+]
+# UMAP on a sample-distance matrix. Install: pip install 'thetaverse[umap]'
+umap = [
+    "umap-learn>=0.5.5",
+    # Newer accelerator releases no longer ship compatible macOS wheels. This
+    # also selects a compatible NumPy through the accelerator's dependency bounds.
+    "numba>=0.62.1,<0.63; sys_platform == 'darwin' and platform_machine == 'x86_64'",
+]
+# Classifier fitting, cross-validation and held-out-cohort scoring (random
+# forest, gradient boosting, logistic, SVM). Install: pip install 'thetaverse[ml]'
+ml = [
+    "scikit-learn>=1.5.2",
+]
+# Repeated-measures regression is optional: simple first differences and
+# volatility plots stay available without a statistical modelling stack.
+# Unlocks linear mixed-effects models. Install: pip install 'thetaverse[longitudinal]'
+longitudinal = [
+    "statsmodels>=0.14.4,<0.15",
+]
+# AnnData/MuData/Zarr interchange: to_anndata/from_anndata, to_mudata/
+# from_mudata, .h5ad/.h5mu read-write and backed access.
+# Install: pip install 'thetaverse[scverse]'
+scverse = [
+    "anndata>=0.10.8",
+    "mudata>=0.2.4",
+    "zarr>=2.18.7",
+]
+zarr = [
+    "anndata>=0.10.8",
+    "zarr>=2.18.7",
+]
+lazy = [
+    # Earlier read_lazy versions fail on pandas 3 nullable string indexes.
+    "anndata[lazy]>=0.13.4",
+]
+# BIOM table read/write. Install: pip install 'thetaverse[biom]'
+biom = [
+    "biom-format>=2.1",
+]
+# QZA feature-table and metadata reading. Install: pip install 'thetaverse[qza]'
+qza = ["pyyaml>=6.0.1", "biom-format>=2.1"]
+# The bundle code paths are dual-compatible with zarr 2 and zarr 3 (open_group
+# in both; create_dataset on zarr 2 and create_array on zarr 3 are both
+# handled), and the bundle round-trip tests pass on zarr 3. Keeping no upper
+# bound lets the bundle extra coexist with the lazy/scverse extras, whose
+# anndata>=0.13.4 requires zarr>=3.1.
+bundle = ["pyarrow>=19.0.1", "zarr>=2.18.7"]
+# Build/rebuild optional Cython kernels (also pulled in by the build backend).
+accel = [
+    "Cython>=3.0",
+]
+# Optional in-process bioinformatics packages; never imported by the core.
+genes = ["pyrodigal>=3.0", "pyrodigal-gv>=0.1", "pyaragorn>=0.1", "diced>=0.1"]
+hmmer = ["pyhmmer>=0.10", "pyinfernal>=0.1"]
+ani = ["pyskani>=0.2", "pyfastani>=0.1", "pysylph>=0.1.3", "pyorthoani>=0.1"]
+align = ["pyfamsa>=0.1", "pytrimal>=0.1"]
+annotate_io = ["gb-io>=0.1"]
+pyeco = ["thetaverse[genes,hmmer,ani,align,annotate_io]"]
+# Downstream CPU analysis stack. External executables/databases and Python
+# bridge extras (genes, hmmer, ani, align, annotate_io, pyeco) are separate.
+full = [
+    "thetaverse[plot,interactive,tree,ordination,composition,graph,leiden,umap,ml,longitudinal,scverse,zarr,lazy,biom,qza,bundle,accel]",
+]
+test = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    # tests/test_docs.py parses the documentation configuration.
+    "pyyaml>=6.0.1",
+    "thetaverse[scverse,longitudinal]",
+]
+docs = [
+    "sphinx>=7.4",
+    "sphinx-book-theme>=1.1",
+    "myst-nb>=1.1",
+    "numpydoc>=1.6",
+    "sphinx-copybutton>=0.5",
+    "sphinx-design>=0.5",
+    "linkify-it-py>=2.0",
+    # Docs builds render accepted outputs with notebook execution disabled.
+    # ipykernel supports manual execution; nbmake executes notebooks under pytest.
+    "ipykernel>=6.29",
+    "nbmake>=1.5",
+]
+dev = [
+    "thetaverse[full,test,docs,accel]",
+    "build>=1.0",
+    "mypy>=1.8",
+    "ruff>=0.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/PKU-EMBL/ThetaVerse"
+Repository = "https://github.com/PKU-EMBL/ThetaVerse"
+Documentation = "https://thetaverse.readthedocs.io"
+Issues = "https://github.com/PKU-EMBL/ThetaVerse/issues"
+Changelog = "https://thetaverse.readthedocs.io/en/latest/changelog/index.html"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.dynamic]
+version = { attr = "thetaverse._version.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["thetaverse*"]
+
+# Reference databases are large and separately licensed; they are discovered at
+# runtime via `thetaverse.core.config` rather than shipped inside the wheel.
+[tool.setuptools.package-data]
+thetaverse = [
+    "py.typed",
+    "data/*.png",
+]
+"thetaverse._accel" = ["*.pyx"]
+"thetaverse.datasets" = [
+    "data/mag/*.json",
+    "data/mag/*.tsv",
+    "data/mag/dbcan/*.tsv",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["thetaverse"]
+omit = ["src/thetaverse/_version.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers --strict-config"
+markers = [
+    "plot: requires the [plot] extra (matplotlib)",
+    "slow: takes more than a few seconds",
+]
+filterwarnings = ["error::DeprecationWarning:thetaverse.*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "tools"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "F",    # pyflakes
+    "W",    # pycodestyle warnings
+    "I",    # isort
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "C4",   # comprehensions
+    "SIM",  # flake8-simplify
+    "PTH",  # use pathlib
+    "RUF",  # ruff-specific
+]
+ignore = [
+    "E501",    # line length is handled by the formatter
+    "B905",    # zip(strict=) is not available on the minimum supported Python
+    # Scientific prose deliberately uses multiplication signs, arrows and
+    # en-dashes. Ruff's homoglyph checks are valuable in identifiers but noisy
+    # for this domain-specific documentation and its matching tests.
+    "RUF001",
+    "RUF002",
+    "RUF003",
+    # __all__ and __slots__ are grouped semantically (data model, then
+    # provenance, then settings, ...), which reads better than alphabetically
+    # and mirrors the order things are introduced in the module docstring.
+    "RUF022",
+    "RUF023",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B018"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["thetaverse"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src/thetaverse"]
+ignore_missing_imports = true
+warn_unused_configs = true
+no_implicit_optional = true

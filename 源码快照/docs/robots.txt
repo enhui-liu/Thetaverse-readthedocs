@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thetaverse.readthedocs.io/sitemap.xml

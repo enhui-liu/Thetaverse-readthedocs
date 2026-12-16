@@ -1,0 +1,4 @@
+query	reference	ani	matches	fragments
+MAG1	refA	99.1	900	1000
+MAG2	refB	97.0	900	1000
+MAG3	refC	98.5	500	1000

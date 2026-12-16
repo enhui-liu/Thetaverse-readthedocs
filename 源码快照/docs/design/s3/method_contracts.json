@@ -1,0 +1,133 @@
+{
+  "scope": "selected E3 reference fixtures, not universal method or biological validation",
+  "common_guards": {
+    "declared_observation": "Sample for curated sample-level inference",
+    "legacy_undeclared": "allowed for compatibility; not semantically certified",
+    "permutations": "nonnegative integer; zero means p is NaN",
+    "invalid_p": "reject outside [0,1] and infinity; preserve NaN"
+  },
+  "references": [
+    {
+      "methods": [
+        "Shannon",
+        "Simpson",
+        "inverse Simpson",
+        "observed",
+        "Pielou",
+        "uncorrected Chao1"
+      ],
+      "reference": "scikit-bio 0.7.0",
+      "fixture": "tests/test_s3_numerical_reference.py",
+      "tolerance": {
+        "rtol": 1e-12,
+        "atol": 1e-12
+      }
+    },
+    {
+      "methods": [
+        "Bray-Curtis",
+        "Jaccard presence",
+        "Euclidean",
+        "Canberra",
+        "cosine"
+      ],
+      "reference": "SciPy pdist",
+      "tolerance": {
+        "rtol": 1e-12,
+        "atol": 1e-12
+      }
+    },
+    {
+      "methods": [
+        "CLR",
+        "Aitchison",
+        "CLR-Welch"
+      ],
+      "reference": "explicit logarithm/centering, SciPy Euclidean/Welch",
+      "pseudocount": 0.5,
+      "tolerance": {
+        "rtol": 1e-12,
+        "atol": 1e-12
+      }
+    },
+    {
+      "methods": [
+        "PCA",
+        "PCoA"
+      ],
+      "reference": "SciPy SVD; scikit-bio pcoa",
+      "comparison": "Gram geometry rather than eigenvector signs"
+    },
+    {
+      "methods": [
+        "Welch",
+        "t",
+        "Mann-Whitney",
+        "Kruskal",
+        "Fisher enrichment",
+        "BH"
+      ],
+      "reference": "SciPy",
+      "CI": "marginal, unadjusted; not simultaneous FDR intervals"
+    },
+    {
+      "methods": [
+        "PERMANOVA",
+        "ANOSIM",
+        "PERMDISP centroid"
+      ],
+      "reference": "scikit-bio statistic and shared seeded null labels",
+      "metric": "Euclidean",
+      "tolerance": {
+        "rtol": 1e-09,
+        "atol": 1e-09
+      }
+    },
+    {
+      "methods": [
+        "PERMDISP median"
+      ],
+      "reference": "scikit-bio with finite median iteration precision",
+      "metric": "Euclidean",
+      "tolerance": {
+        "rtol": 1e-06,
+        "atol": 1e-06
+      },
+      "reason": "reference geomedian default eps 1e-7 propagates into F statistic"
+    },
+    {
+      "methods": [
+        "partial PERMANOVA"
+      ],
+      "reference": "Euclidean reduced/full multivariate least-squares sums of squares",
+      "limitations": [
+        "not an adonis2 full conformance claim",
+        "Freedman-Lane null not externally validated for all designs"
+      ]
+    },
+    {
+      "methods": [
+        "Mantel Pearson",
+        "Mantel Spearman"
+      ],
+      "reference": "scikit-bio statistic; separate exhaustive 6! null",
+      "alternative": "two-sided"
+    },
+    {
+      "methods": [
+        "Procrustes correlation"
+      ],
+      "reference": "SciPy orthogonal_procrustes normalized scale",
+      "disparity": "symmetric residual SS 2*(1-r), not scipy.spatial.procrustes scaled residual"
+    }
+  ],
+  "not_newly_validated": [
+    "NB/ZINB/hurdle",
+    "ANCOM/ANCOM-BC",
+    "paired/longitudinal inference",
+    "NMDS",
+    "UniFrac",
+    "all non-Euclidean corrections",
+    "biological power/FDR in real microbiome cohorts"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "thetaverse.root-tutorial-fixture/v1",
+  "status": "synthetic_teaching_data",
+  "files": {
+    "antismash.json": "6f3a37ac88a02ed8428374a9a1a065117c12db7ab6114c393cbc700e7ef2fc79",
+    "coverm_wide.tsv": "32fa557ceb339a9e94e2af2b541aa37532c2d3444224a2f183ad6d3768841338",
+    "demo_pathabundance.tsv": "be59b39441ab1b067dd412a6b0cdf9187fdbc7aaf0b9fac0f8bfda9827a29f1e",
+    "demo_pathcoverage.tsv": "28e6b0fd54f95099244e77d9bc5ad3114658d6b5551c9ff889a721789fd6240f",
+    "elements.tsv": "12187259b7d4ad6d18481bff0d10bb69c22a68fd6d4b2847cb609c7d383fbdcc",
+    "gecco.clusters.tsv": "9248b3284092e23b4106fc17f7b3f19c9443b56d4c8183460462f0f7e70f98f4",
+    "mag_quality.tsv": "dbf75566d3b3477ba240252c83847863d86379d6ed67c9ced59fc4877a86e317",
+    "metaphlan-merged.tsv": "02020b08e5e78d5b8c65e47b23d9498c943b78a710f7031cbad585774fba0acf",
+    "profile-handoff/humann/S01_pathabundance.tsv": "231c0975c34d0340d241d9a6e9c61c1c7bc9cbc11a31394a956eca4143f32b81",
+    "profile-handoff/humann/S03_pathabundance.tsv": "2cf20cf779035cd80f1cde54eb77c9cb92dd6eb0725d8472fcb5b549d4cee3fa",
+    "profile-handoff/humann/S04_pathabundance.tsv": "0033c67207d0ebc5e52e2e6869ad25ba8bbb2dbf8c8de9462f18d28f88123938",
+    "profile-handoff/humann/S05_pathabundance.tsv": "d565a2bc40b4d9b74cf9b0cf8d3227ff4cd5be259821af0427c8ff7b65bcdb96",
+    "profile-handoff/metaphlan-merged.tsv": "a9154f55a43c6baf23247d4fd0952ce673e5ea1d399f8aee95488f5b0be27531",
+    "profile-handoff/sample-report-manifest.tsv": "d04069a6a8ddb019914ab40bbad5789a95d67d1fc20e055b9b604666a4d156df",
+    "README.md": "187dcbc073fa8a58398305fcec500cf0551c19cd38556600c9a869573629f325"
+  }
+}

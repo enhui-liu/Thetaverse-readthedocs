@@ -1,0 +1,10 @@
+ docs/_static/custom.css       |   6 ++
+ docs/api/index.md             | 102 ++++++++++++++++++--------------
+ docs/developer/index.md       |  66 +++++++++++++++++++++
+ docs/get_started/index.md     |  10 +++-
+ docs/index.md                 |  22 +++----
+ docs/tutorials/index.md       |  17 ++++--
+ docs/usage/index.md           |   6 +-
+ tests/test_docs.py            |   4 +-
+ tests/test_site_navigation.py | 134 ++++++++++++++++++++++++++++++++++++++++++
+ 9 files changed, 300 insertions(+), 67 deletions(-)

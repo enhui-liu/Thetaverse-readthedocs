@@ -1,0 +1,1212 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Core contracts &#8212; ThetaVerse dev</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=1a7cc8ec" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=9453eeee"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/core';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/site.js?v=d761f9e7"></script>
+    <link rel="canonical" href="https://thetaverse.readthedocs.io/en/latest/api/core.html" />
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="ThetaData" href="reference/core/thetaverse.core.ThetaData.html" />
+    <link rel="prev" title="thetaverse.integrate.multimodal" href="reference/integrate/thetaverse.integrate.multimodal.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.4" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  <meta name="theme-color" content="#faf8f8">
+  <meta name="description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+  <link rel="canonical" href="https://thetaverse-readthedocs.readthedocs.io/en/latest/api/core.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Core contracts">
+  <meta property="og:description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+  <meta property="og:url" content="https://thetaverse-readthedocs.readthedocs.io/en/latest/api/core.html">
+  <meta property="og:image" content="https://thetaverse-readthedocs.readthedocs.io/en/latest/_static/thetaverse-reference-lockup.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Core contracts">
+  <meta name="twitter:description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item"><nav class="tv-nav-brand-nav" aria-label="ThetaVerse home navigation"><a class="tv-nav-brand" href="../index.html" aria-label="ThetaVerse home"><img src="../_static/thetaverse-reference-lockup.png" alt="ThetaVerse" width="211" height="44"></a></nav></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item"><nav aria-label="Primary navigation">
+  <ul class="tv-nav">
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../index.html">Overview</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../get_started/index.html">Getting started</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../tutorials/index.html">Tutorials</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../usage/index.html">How-to guides</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="index.html" aria-current="page">API reference</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../developer/index.html">Development</a>
+      </li>
+    
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><a class="tv-nav-install" href="../install.html">Install dev</a></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item"><nav aria-label="Primary navigation">
+  <ul class="tv-nav">
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../index.html">Overview</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../get_started/index.html">Getting started</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../tutorials/index.html">Tutorials</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../usage/index.html">How-to guides</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="index.html" aria-current="page">API reference</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../developer/index.html">Development</a>
+      </li>
+    
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><a class="tv-nav-install" href="../install.html">Install dev</a></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">ThetaVerse dev</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-links bd-docs-nav" aria-label="Main">
+  <div class="bd-toc-item navbar-nav active">
+    <ul class="nav bd-sidenav">
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../index.html">Overview</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../get_started/index.html">Getting started</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../tutorials/index.html">Tutorials</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../usage/index.html">How-to guides</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1 current active">
+          
+            <a class="reference internal" href="index.html" aria-current="page">API reference</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../developer/index.html">Development</a>
+          
+        </li>
+      
+    </ul>
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/docs/api/core.md?plain=1" target="_blank"
+   class="btn btn-sm btn-source-file-button"
+   title="Show source"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-code"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/api/core.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Core contracts</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-model-compatibility-exports">Data model compatibility exports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#result-accessors">Result accessors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ontology">Ontology</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anndata-compatibility">AnnData compatibility</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#provenance-and-plugins">Provenance and plugins</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#settings">Settings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#logging">Logging</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exceptions">Exceptions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#external-configuration">External configuration</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="core-contracts">
+<h1>Core contracts<a class="headerlink" href="#core-contracts" title="Link to this heading">#</a></h1>
+<p><code class="xref py py-mod docutils literal notranslate"><span class="pre">thetaverse.core</span></code> implements the ThetaSpec stores, measurement contracts,
+provenance, getters, settings and exceptions. The stable public import path for
+the data objects is <code class="xref py py-mod docutils literal notranslate"><span class="pre">thetaverse.data</span></code>
+(<code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">thetaverse.data</span> <span class="pre">import</span> <span class="pre">ThetaData,</span> <span class="pre">SparseThetaData,</span> <span class="pre">MuThetaData</span></code>); see
+<a class="reference internal" href="data.html"><span class="doc">thetaverse.data</span></a> for that entry point and <a class="reference internal" href="../usage/objects.html"><span class="doc">Objects (tdata / mtdata)</span></a> for the user guide.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">thetaverse.core.*</span></code> data-object names remain available as compatibility
+re-exports. They are listed here because existing code and saved provenance may
+use them, not because they are the preferred new import path.</p>
+<section id="data-model-compatibility-exports">
+<h2>Data model compatibility exports<a class="headerlink" href="#data-model-compatibility-exports" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.ThetaData</span></code></p></td>
+<td><p>A sample-by-feature matrix with aligned annotations and provenance.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.SparseThetaData.html#thetaverse.core.SparseThetaData" title="thetaverse.core.SparseThetaData"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.SparseThetaData</span></code></a></p></td>
+<td><p>A <code class="docutils literal notranslate"><span class="pre">ThetaData</span></code> with CSR-backed <code class="docutils literal notranslate"><span class="pre">X</span></code> and aligned matrix layers.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.MuThetaData.html#thetaverse.core.MuThetaData" title="thetaverse.core.MuThetaData"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.MuThetaData</span></code></a></p></td>
+<td><p>A collection of assays and artifacts sharing one sample space.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.Artifact</span></code></p></td>
+<td><p>A file or directory produced by, or fed into, an analysis.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.AlignedMapping.html#thetaverse.core.AlignedMapping" title="thetaverse.core.AlignedMapping"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.AlignedMapping</span></code></a></p></td>
+<td><p>A mapping whose axes are checked against a parent ThetaData.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.ARTIFACT_KINDS.html#thetaverse.core.ARTIFACT_KINDS" title="thetaverse.core.ARTIFACT_KINDS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.ARTIFACT_KINDS</span></code></a></p></td>
+<td><p>frozenset() -&gt; empty frozenset object frozenset(iterable) -&gt; frozenset object</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.EntityStore.html#thetaverse.core.EntityStore" title="thetaverse.core.EntityStore"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.EntityStore</span></code></a></p></td>
+<td><p>Canonical (type, ID) keys; local IDs must first be explicitly namespaced.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.RelationStore.html#thetaverse.core.RelationStore" title="thetaverse.core.RelationStore"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.RelationStore</span></code></a></p></td>
+<td><p>Typed endpoints and evidence foreign keys; never a generic probability.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.EvidenceStore.html#thetaverse.core.EvidenceStore" title="thetaverse.core.EvidenceStore"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.EvidenceStore</span></code></a></p></td>
+<td><p>Unmodified evidence labels/scores; unperformed assays remain missing.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.RelationalState.html#thetaverse.core.RelationalState" title="thetaverse.core.RelationalState"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.RelationalState</span></code></a></p></td>
+<td><p>Composition attached to MuThetaData; draft conformance, not a new format.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.Measurement.html#thetaverse.core.Measurement" title="thetaverse.core.Measurement"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.Measurement</span></code></a></p></td>
+<td><p>Observation entity and measurement semantics; no implicit unit conversion.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.LossReport.html#thetaverse.core.LossReport" title="thetaverse.core.LossReport"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.LossReport</span></code></a></p></td>
+<td><p>Machine-readable omissions/ambiguities; no missing value is a negative.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.ProvenanceGraph.html#thetaverse.core.ProvenanceGraph" title="thetaverse.core.ProvenanceGraph"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.ProvenanceGraph</span></code></a></p></td>
+<td><p>Immutable-ID nodes and parent→child dependency edges, with cycle checks.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.THETASPEC_VERSION.html#thetaverse.core.THETASPEC_VERSION" title="thetaverse.core.THETASPEC_VERSION"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.THETASPEC_VERSION</span></code></a></p></td>
+<td><p>str(object='') -&gt; str str(bytes_or_buffer[, encoding[, errors]]) -&gt; str</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The relational contract is ThetaSpec <code class="docutils literal notranslate"><span class="pre">1.0</span></code> (frozen from draft.2; known drafts
+migrate through the registered chain). See <a class="reference internal" href="../usage/thetaspec.html"><span class="doc">ThetaSpec 1.0: entities, relations, evidence and lineage</span></a>.
+The graph is separate from the legacy ordered event log; it does not infer
+dependencies from chronological order or execute an exact replay.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ThetaData.chunked_X</span></code> and <code class="docutils literal notranslate"><span class="pre">SparseThetaData.chunked_X</span></code> provide labelled or CSR
+row chunks with <code class="docutils literal notranslate"><span class="pre">(chunk,</span> <span class="pre">start,</span> <span class="pre">end)</span></code> offsets. <code class="docutils literal notranslate"><span class="pre">ThetaData.iter_obs_chunks</span></code>, its
+sparse override and <code class="docutils literal notranslate"><span class="pre">MuThetaData.iter_obs_chunks</span></code> preserve aligned metadata and
+layers over the same bounded sample windows; feature-level <code class="docutils literal notranslate"><span class="pre">varm</span></code> annotations
+are carried alongside feature subsets and persistence; backed projects expose a shared
+<code class="docutils literal notranslate"><span class="pre">close()</span></code> context boundary.
+<code class="docutils literal notranslate"><span class="pre">ThetaData.chunked_vars</span></code> and <code class="docutils literal notranslate"><span class="pre">SparseThetaData.chunked_vars</span></code> provide the matching
+feature-axis blocks, keeping dense slices labelled and sparse slices in CSR so
+feature-wise operations can avoid materialising the complete table.</p>
+<p><code class="docutils literal notranslate"><span class="pre">MuThetaData.tables</span></code> is the explicit project-level registry for DataFrames that
+do not have an assay axis. Use <code class="docutils literal notranslate"><span class="pre">add_table</span></code>, <code class="docutils literal notranslate"><span class="pre">get_table</span></code> and <code class="docutils literal notranslate"><span class="pre">remove_table</span></code> for
+pairwise ANI, MAG quality and similar reports; these tables are persisted but
+do not alter project sample or modality axes.</p>
+</section>
+<section id="result-accessors">
+<h2>Result accessors<a class="headerlink" href="#result-accessors" title="Link to this heading">#</a></h2>
+<p>Prefer getters over reading <code class="docutils literal notranslate"><span class="pre">uns</span></code> by hand.</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.keys.html#module-thetaverse.core.keys" title="thetaverse.core.keys"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.keys</span></code></a></p></td>
+<td><p>Stable result and layer key constants for ThetaVerse.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_uns_frame.html#thetaverse.core.get_uns_frame" title="thetaverse.core.get_uns_frame"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_uns_frame</span></code></a></p></td>
+<td><p>Return <code class="docutils literal notranslate"><span class="pre">tdata.uns[key]</span></code> as a DataFrame.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_alpha_diversity.html#thetaverse.core.get_alpha_diversity" title="thetaverse.core.get_alpha_diversity"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_alpha_diversity</span></code></a></p></td>
+<td><p>Return the alpha-diversity table written by <a class="reference internal" href="reference/diversity/thetaverse.diversity.alpha_diversity.html#thetaverse.diversity.alpha_diversity" title="thetaverse.diversity.alpha_diversity"><code class="xref py py-func docutils literal notranslate"><span class="pre">alpha_diversity()</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_alpha_group_significance.html#thetaverse.core.get_alpha_group_significance" title="thetaverse.core.get_alpha_group_significance"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_alpha_group_significance</span></code></a></p></td>
+<td><p>Return the alpha-group significance table from <code class="docutils literal notranslate"><span class="pre">uns</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_beta_group_significance.html#thetaverse.core.get_beta_group_significance" title="thetaverse.core.get_beta_group_significance"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_beta_group_significance</span></code></a></p></td>
+<td><p>Return the beta-diversity group-significance table from <code class="docutils literal notranslate"><span class="pre">uns</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_ordination.html#thetaverse.core.get_ordination" title="thetaverse.core.get_ordination"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_ordination</span></code></a></p></td>
+<td><p>Return ordination coordinates from <code class="docutils literal notranslate"><span class="pre">obsm[key]</span></code> (default PCoA).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_differential_abundance.html#thetaverse.core.get_differential_abundance" title="thetaverse.core.get_differential_abundance"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_differential_abundance</span></code></a></p></td>
+<td><p>Return the differential-abundance table from <code class="docutils literal notranslate"><span class="pre">uns</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_ancom.html#thetaverse.core.get_ancom" title="thetaverse.core.get_ancom"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_ancom</span></code></a></p></td>
+<td><p>Return the primary ANCOM W-statistic table from <code class="docutils literal notranslate"><span class="pre">uns</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_ancombc.html#thetaverse.core.get_ancombc" title="thetaverse.core.get_ancombc"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_ancombc</span></code></a></p></td>
+<td><p>Return the primary ANCOM-BC feature/covariate table from <code class="docutils literal notranslate"><span class="pre">uns</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_ancombc_global.html#thetaverse.core.get_ancombc_global" title="thetaverse.core.get_ancombc_global"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_ancombc_global</span></code></a></p></td>
+<td><p>Return the optional ANCOM-BC global grouping table from <code class="docutils literal notranslate"><span class="pre">uns</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_structural_zeros.html#thetaverse.core.get_structural_zeros" title="thetaverse.core.get_structural_zeros"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_structural_zeros</span></code></a></p></td>
+<td><p>Return the feature-by-group structural-zero boolean table from <code class="docutils literal notranslate"><span class="pre">uns</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_dirmult_ttest.html#thetaverse.core.get_dirmult_ttest" title="thetaverse.core.get_dirmult_ttest"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_dirmult_ttest</span></code></a></p></td>
+<td><p>Return the Dirichlet-multinomial differential table from <code class="docutils literal notranslate"><span class="pre">uns</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_dirmult_lme.html#thetaverse.core.get_dirmult_lme" title="thetaverse.core.get_dirmult_lme"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_dirmult_lme</span></code></a></p></td>
+<td><p>Return the Dirichlet-multinomial mixed-effects table from <code class="docutils literal notranslate"><span class="pre">uns</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_generalized_mixed_effects.html#thetaverse.core.get_generalized_mixed_effects" title="thetaverse.core.get_generalized_mixed_effects"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_generalized_mixed_effects</span></code></a></p></td>
+<td><p>Return the auditable generalized mixed-effects result mapping.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_generalized_mixed_effects_screen.html#thetaverse.core.get_generalized_mixed_effects_screen" title="thetaverse.core.get_generalized_mixed_effects_screen"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_generalized_mixed_effects_screen</span></code></a></p></td>
+<td><p>Return the feature-wise generalized mixed-effects screen mapping.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_time_varying_exposure_effects.html#thetaverse.core.get_time_varying_exposure_effects" title="thetaverse.core.get_time_varying_exposure_effects"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_time_varying_exposure_effects</span></code></a></p></td>
+<td><p>Return the auditable time-varying exposure model mapping.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_nonlinear_mixed_effects.html#thetaverse.core.get_nonlinear_mixed_effects" title="thetaverse.core.get_nonlinear_mixed_effects"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_nonlinear_mixed_effects</span></code></a></p></td>
+<td><p>Return the auditable named nonlinear mixed-effects result mapping.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_prospective_cohort_classification.html#thetaverse.core.get_prospective_cohort_classification" title="thetaverse.core.get_prospective_cohort_classification"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_prospective_cohort_classification</span></code></a></p></td>
+<td><p>Return the temporally held-out prospective-classification mapping.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_predefined_split_classification.html#thetaverse.core.get_predefined_split_classification" title="thetaverse.core.get_predefined_split_classification"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_predefined_split_classification</span></code></a></p></td>
+<td><p>Return the explicitly predeclared train/test classification mapping.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_classifier_model.html#thetaverse.core.get_classifier_model" title="thetaverse.core.get_classifier_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_classifier_model</span></code></a></p></td>
+<td><p>Return a portable classifier artifact mapping.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_classifier_predictions.html#thetaverse.core.get_classifier_predictions" title="thetaverse.core.get_classifier_predictions"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_classifier_predictions</span></code></a></p></td>
+<td><p>Return predictions written by <code class="xref py py-func docutils literal notranslate"><span class="pre">thetaverse.ml.predict_classifier()</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_classifier_permutation_importance.html#thetaverse.core.get_classifier_permutation_importance" title="thetaverse.core.get_classifier_permutation_importance"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_classifier_permutation_importance</span></code></a></p></td>
+<td><p>Return the model-agnostic classifier permutation-importance table.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_rank_features_groups.html#thetaverse.core.get_rank_features_groups" title="thetaverse.core.get_rank_features_groups"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_rank_features_groups</span></code></a></p></td>
+<td><p>Return the per-group feature ranking table from <code class="docutils literal notranslate"><span class="pre">uns</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_feature_scores.html#thetaverse.core.get_feature_scores" title="thetaverse.core.get_feature_scores"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_feature_scores</span></code></a></p></td>
+<td><p>Return the sample-indexed feature-set scores from <code class="docutils literal notranslate"><span class="pre">uns</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_distance.html#thetaverse.core.get_distance" title="thetaverse.core.get_distance"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_distance</span></code></a></p></td>
+<td><p>Return a sample-by-sample distance matrix from <code class="docutils literal notranslate"><span class="pre">obsp[key]</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_permanova.html#thetaverse.core.get_permanova" title="thetaverse.core.get_permanova"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_permanova</span></code></a></p></td>
+<td><p>Return the PERMANOVA result stored in <code class="docutils literal notranslate"><span class="pre">uns[key]</span></code> (often a Series/dict).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_anosim.html#thetaverse.core.get_anosim" title="thetaverse.core.get_anosim"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_anosim</span></code></a></p></td>
+<td><p>Return the ANOSIM result stored in <code class="docutils literal notranslate"><span class="pre">uns[key]</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_permdisp.html#thetaverse.core.get_permdisp" title="thetaverse.core.get_permdisp"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_permdisp</span></code></a></p></td>
+<td><p>Return the PERMDISP result stored in <code class="docutils literal notranslate"><span class="pre">uns[key]</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_cooccurrence_network.html#thetaverse.core.get_cooccurrence_network" title="thetaverse.core.get_cooccurrence_network"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_cooccurrence_network</span></code></a></p></td>
+<td><p>Return the auditable network mapping stored in <code class="docutils literal notranslate"><span class="pre">uns[key]</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="ontology">
+<h2>Ontology<a class="headerlink" href="#ontology" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">assay_type</span></code> names the kind of table (taxonomy, ARG, MAG, …), not the class.</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.ASSAY_TYPES.html#thetaverse.core.ASSAY_TYPES" title="thetaverse.core.ASSAY_TYPES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.ASSAY_TYPES</span></code></a></p></td>
+<td><p>frozenset() -&gt; empty frozenset object frozenset(iterable) -&gt; frozenset object</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.ASSAY_TYPE_ALIASES.html#thetaverse.core.ASSAY_TYPE_ALIASES" title="thetaverse.core.ASSAY_TYPE_ALIASES"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.ASSAY_TYPE_ALIASES</span></code></a></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.normalize_assay_type.html#thetaverse.core.normalize_assay_type" title="thetaverse.core.normalize_assay_type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.normalize_assay_type</span></code></a></p></td>
+<td><p>Return a canonical (or pass-through) tdata type string.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.is_known_assay_type.html#thetaverse.core.is_known_assay_type" title="thetaverse.core.is_known_assay_type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.is_known_assay_type</span></code></a></p></td>
+<td><p>Return whether <code class="docutils literal notranslate"><span class="pre">assay_type</span></code> is (or aliases to) a canonical type.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.known_assay_types.html#thetaverse.core.known_assay_types" title="thetaverse.core.known_assay_types"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.known_assay_types</span></code></a></p></td>
+<td><p>Return sorted canonical tdata types.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="anndata-compatibility">
+<h2>AnnData compatibility<a class="headerlink" href="#anndata-compatibility" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.ThetaDataLike.html#thetaverse.core.ThetaDataLike" title="thetaverse.core.ThetaDataLike"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.ThetaDataLike</span></code></a></p></td>
+<td><p>Represent a PEP 604 union type</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.is_anndata.html#thetaverse.core.is_anndata" title="thetaverse.core.is_anndata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.is_anndata</span></code></a></p></td>
+<td><p>Return whether <code class="docutils literal notranslate"><span class="pre">obj</span></code> looks like an AnnData instance.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.coerce_tdata.html#thetaverse.core.coerce_tdata" title="thetaverse.core.coerce_tdata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.coerce_tdata</span></code></a></p></td>
+<td><p>Return <code class="docutils literal notranslate"><span class="pre">obj</span></code> as a native ThetaVerse single-assay container.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.sync_anndata.html#thetaverse.core.sync_anndata" title="thetaverse.core.sync_anndata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.sync_anndata</span></code></a></p></td>
+<td><p>Write <code class="docutils literal notranslate"><span class="pre">tdata</span></code> onto <code class="docutils literal notranslate"><span class="pre">adata</span></code> in place.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.accepts_anndata.html#thetaverse.core.accepts_anndata" title="thetaverse.core.accepts_anndata"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.accepts_anndata</span></code></a></p></td>
+<td><p>Decorator: accept AnnData as the first positional argument.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="provenance-and-plugins">
+<h2>Provenance and plugins<a class="headerlink" href="#provenance-and-plugins" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.ProvenanceRecord.html#thetaverse.core.ProvenanceRecord" title="thetaverse.core.ProvenanceRecord"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.ProvenanceRecord</span></code></a></p></td>
+<td><p>One recorded operation.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.ProvenanceLog.html#thetaverse.core.ProvenanceLog" title="thetaverse.core.ProvenanceLog"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.ProvenanceLog</span></code></a></p></td>
+<td><p>An append-only, ordered sequence of <code class="xref py py-class docutils literal notranslate"><span class="pre">ProvenanceRecord</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.Registry.html#thetaverse.core.Registry" title="thetaverse.core.Registry"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.Registry</span></code></a></p></td>
+<td><p>Ordered name → object map with collision policy.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.PLUGIN_GROUPS.html#thetaverse.core.PLUGIN_GROUPS" title="thetaverse.core.PLUGIN_GROUPS"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.PLUGIN_GROUPS</span></code></a></p></td>
+<td><p>Built-in immutable sequence.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.PLUGIN_DISCOVERY_REPORT_SCHEMA.html#thetaverse.core.PLUGIN_DISCOVERY_REPORT_SCHEMA" title="thetaverse.core.PLUGIN_DISCOVERY_REPORT_SCHEMA"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.PLUGIN_DISCOVERY_REPORT_SCHEMA</span></code></a></p></td>
+<td><p>str(object='') -&gt; str str(bytes_or_buffer[, encoding[, errors]]) -&gt; str</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.PluginLoadFailure.html#thetaverse.core.PluginLoadFailure" title="thetaverse.core.PluginLoadFailure"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.PluginLoadFailure</span></code></a></p></td>
+<td><p>One entry-point failure captured during plugin discovery.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.PluginLoadReport.html#thetaverse.core.PluginLoadReport" title="thetaverse.core.PluginLoadReport"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.PluginLoadReport</span></code></a></p></td>
+<td><p>Structured evidence for one entry-point group load attempt.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.load_entry_points.html#thetaverse.core.load_entry_points" title="thetaverse.core.load_entry_points"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.load_entry_points</span></code></a></p></td>
+<td><p>Load and invoke every entry point in <code class="docutils literal notranslate"><span class="pre">group</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.load_entry_points_report.html#thetaverse.core.load_entry_points_report" title="thetaverse.core.load_entry_points_report"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.load_entry_points_report</span></code></a></p></td>
+<td><p>Discover and invoke one entry-point group with structured evidence.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.load_all_plugins.html#thetaverse.core.load_all_plugins" title="thetaverse.core.load_all_plugins"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.load_all_plugins</span></code></a></p></td>
+<td><p>Load every reader entry point.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.load_all_plugins_report.html#thetaverse.core.load_all_plugins_report" title="thetaverse.core.load_all_plugins_report"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.load_all_plugins_report</span></code></a></p></td>
+<td><p>Load every supported plugin group and return per-group evidence.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.resolve_seed.html#thetaverse.core.resolve_seed" title="thetaverse.core.resolve_seed"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.resolve_seed</span></code></a></p></td>
+<td><p>Return <code class="docutils literal notranslate"><span class="pre">seed</span></code> if given, otherwise <code class="xref py py-attr docutils literal notranslate"><span class="pre">settings.random_state</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.default_rng.html#thetaverse.core.default_rng" title="thetaverse.core.default_rng"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.default_rng</span></code></a></p></td>
+<td><p>Return a <code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.random.Generator</span></code> using <code class="xref py py-func docutils literal notranslate"><span class="pre">resolve_seed()</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="settings">
+<h2>Settings<a class="headerlink" href="#settings" title="Link to this heading">#</a></h2>
+<p>The live configuration instance is <code class="docutils literal notranslate"><span class="pre">thetaverse.core.settings</span></code>; the Settings
+class below documents every field it carries. Module-level <code class="docutils literal notranslate"><span class="pre">require</span></code> and
+<code class="docutils literal notranslate"><span class="pre">is_available</span></code> gate optional dependencies behind actionable messages.</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.Settings.html#thetaverse.core.Settings" title="thetaverse.core.Settings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.Settings</span></code></a></p></td>
+<td><p>Mutable, process-wide ThetaVerse settings.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.require.html#thetaverse.core.require" title="thetaverse.core.require"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.require</span></code></a></p></td>
+<td><p>Import <code class="docutils literal notranslate"><span class="pre">module</span></code>, raising a helpful error if it is not installed.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.is_available.html#thetaverse.core.is_available" title="thetaverse.core.is_available"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.is_available</span></code></a></p></td>
+<td><p>Return whether <code class="docutils literal notranslate"><span class="pre">module</span></code> can be imported, without raising.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="logging">
+<h2>Logging<a class="headerlink" href="#logging" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.get_logger.html#thetaverse.core.get_logger" title="thetaverse.core.get_logger"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.get_logger</span></code></a></p></td>
+<td><p>Return the ThetaVerse logger, or a child of it.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.configure.html#thetaverse.core.configure" title="thetaverse.core.configure"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.configure</span></code></a></p></td>
+<td><p>Attach a stderr handler to the ThetaVerse logger.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.apply_verbosity.html#thetaverse.core.apply_verbosity" title="thetaverse.core.apply_verbosity"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.apply_verbosity</span></code></a></p></td>
+<td><p>Set the ThetaVerse logger level from a 0..3 verbosity code.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="exceptions">
+<h2>Exceptions<a class="headerlink" href="#exceptions" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.ThetaVerseError.html#thetaverse.core.ThetaVerseError" title="thetaverse.core.ThetaVerseError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.ThetaVerseError</span></code></a></p></td>
+<td><p>Base class for all errors raised by ThetaVerse.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.ValidationError.html#thetaverse.core.ValidationError" title="thetaverse.core.ValidationError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.ValidationError</span></code></a></p></td>
+<td><p>A data object or argument failed validation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.MissingDependencyError.html#thetaverse.core.MissingDependencyError" title="thetaverse.core.MissingDependencyError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.MissingDependencyError</span></code></a></p></td>
+<td><p>An optional Python dependency is required but not installed.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.ParserError.html#thetaverse.core.ParserError" title="thetaverse.core.ParserError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.ParserError</span></code></a></p></td>
+<td><p>A tool output file could not be parsed into the expected shape.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.PipelineError.html#thetaverse.core.PipelineError" title="thetaverse.core.PipelineError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.PipelineError</span></code></a></p></td>
+<td><p>A composable ThetaVerse pipeline cannot execute its contract.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.ConformanceError.html#thetaverse.core.ConformanceError" title="thetaverse.core.ConformanceError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.ConformanceError</span></code></a></p></td>
+<td><p>A plugin or action failed the ThetaVerse ecosystem conformance gate.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.ScientificValidationError.html#thetaverse.core.ScientificValidationError" title="thetaverse.core.ScientificValidationError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.ScientificValidationError</span></code></a></p></td>
+<td><p>A numerical reference check failed or required evidence was unavailable.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.PluginScaffoldError.html#thetaverse.core.PluginScaffoldError" title="thetaverse.core.PluginScaffoldError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.PluginScaffoldError</span></code></a></p></td>
+<td><p>An external plugin project could not be rendered safely.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.GalleryError.html#thetaverse.core.GalleryError" title="thetaverse.core.GalleryError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.GalleryError</span></code></a></p></td>
+<td><p>A visualizer gallery could not be rendered as complete evidence.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.CompatibilityError.html#thetaverse.core.CompatibilityError" title="thetaverse.core.CompatibilityError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.CompatibilityError</span></code></a></p></td>
+<td><p>A release candidate contains an unscheduled public compatibility break.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.CatalogueError.html#thetaverse.core.CatalogueError" title="thetaverse.core.CatalogueError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.CatalogueError</span></code></a></p></td>
+<td><p>A plugin catalogue record failed identity, review or signature checks.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/core/thetaverse.core.BenchmarkError.html#thetaverse.core.BenchmarkError" title="thetaverse.core.BenchmarkError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.BenchmarkError</span></code></a></p></td>
+<td><p>A biological benchmark asset or acceptance criterion failed validation.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/core/thetaverse.core.ThetaVerseDeprecationWarning.html#thetaverse.core.ThetaVerseDeprecationWarning" title="thetaverse.core.ThetaVerseDeprecationWarning"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.core.ThetaVerseDeprecationWarning</span></code></a></p></td>
+<td><p>A public ThetaVerse target is scheduled for removal.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="external-configuration">
+<h2>External configuration<a class="headerlink" href="#external-configuration" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">thetaverse.core.config.DatabaseSpec</span></code> describes reference assets and
+<code class="docutils literal notranslate"><span class="pre">resolve_database</span></code> applies explicit paths, settings and environment variables.
+The execution layer raises <code class="docutils literal notranslate"><span class="pre">ExternalToolError</span></code>, <code class="docutils literal notranslate"><span class="pre">ExecutableNotFoundError</span></code>
+and <code class="docutils literal notranslate"><span class="pre">DatabaseNotFoundError</span></code> from <code class="docutils literal notranslate"><span class="pre">thetaverse.core.exceptions</span></code>.
+See <a class="reference internal" href="../usage/execution.html"><span class="doc">Optional tool execution</span></a> for configuration and verification.</p>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="reference/integrate/thetaverse.integrate.multimodal.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">thetaverse.integrate.multimodal</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="reference/core/thetaverse.core.ThetaData.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">ThetaData</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-model-compatibility-exports">Data model compatibility exports</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#result-accessors">Result accessors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ontology">Ontology</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anndata-compatibility">AnnData compatibility</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#provenance-and-plugins">Provenance and plugins</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#settings">Settings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#logging">Logging</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exceptions">Exceptions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#external-configuration">External configuration</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By ThetaVerse developers
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, ThetaVerse developers.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer"><div class="tv-footer">
+  <div class="tv-footer__grid">
+    <div class="tv-footer__brand">
+      <a class="tv-footer__logo" href="../index.html"><img src="../_static/thetaverse-reference-lockup.png" alt="ThetaVerse" width="211" height="44"></a>
+      <p>Relation-aware, provenance-preserving MAG analysis on the dev line.</p>
+      <p class="tv-footer__meta"><span class="tv-badge">Dev channel</span> Python 3.12</p>
+    </div>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-learn">
+      <h2 id="tv-footer-learn">Learn</h2>
+      <a href="../install.html">Installation</a>
+      <a href="../tutorials/mag/index.html">MAG notebook tutorial</a>
+      <a href="../tutorials/index.html">All tutorials</a>
+      <a href="../usage/index.html">How-to guides</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-reference">
+      <h2 id="tv-footer-reference">Reference</h2>
+      <a href="index.html">API</a>
+      <a href="../usage/objects.html">Data objects</a>
+      <a href="../usage/thetaspec.html">ThetaSpec</a>
+      <a href="../troubleshooting/index.html">Troubleshooting</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-project">
+      <h2 id="tv-footer-project">Project</h2>
+      <a href="../developer/index.html">Development</a>
+      <a href="../changelog/index.html">Changelog</a>
+      <a href="../usage/evidence.html">Evidence limits</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse">source repository</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-community">
+      <h2 id="tv-footer-community">Community</h2>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/issues">Issues</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/discussions">Discussions</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/blob/main/CONTRIBUTING.md">Contributing</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
+    </nav>
+  </div>
+  <div class="tv-footer__bottom">
+    <span>© 2026 ThetaVerse developers</span>
+    <span>BSD 3-Clause</span>
+  </div>
+</div>
+  </footer>
+  </body>
+</html>

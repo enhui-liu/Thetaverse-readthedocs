@@ -1,0 +1,9 @@
+构建产物结转说明
+本次导航收敛仅修改 docs、website、tests 与若干 Sphinx 模板脚本，安装包目录 src/thetaverse 与锁定 README.md 均未改动。
+MANIFEST.in 已 prune tests，且不递归打包 docs 与 website，因此 wheel 与 sdist 内容与上一个交付包 ThetaVerse_dev_brand_refactor_交付_20261208 一致，按原样结转。
+当前离线环境缺少 setuptools 与 wheel 与 Cython 的隔离构建依赖，未强制重建，避免产出与真实构建不一致的伪产物。
+若需要重新出包，请在联网且安装 pyproject 固定构建依赖的环境执行 python -m build。
+
+结转文件 sha256
+thetaverse-0.4.0-cp312-cp312-win_amd64.whl	981203	c8b03c8f30f351c1ee21e1289392d07b34fe5b1f0fcde059cce89febd8488399
+thetaverse-0.4.0.tar.gz	1061232	bfb72bf81d7403aac4a60ceed28be7d0a5b0e02efc5c6be8e2f30374c31ba022

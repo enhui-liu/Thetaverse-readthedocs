@@ -1,0 +1,19 @@
+{% set prefix = '../' * (pagename.count('/') + 1) %}
+<nav class="bd-links bd-docs-nav" aria-label="Main">
+  <div class="bd-toc-item navbar-nav active">
+    <ul class="nav bd-sidenav">
+      {% for item in thetaverse_nav %}
+        {# Within the advanced collection the active top section is Tutorials only;
+           docs section prefixes are not matched against advanced pagenames here. #}
+        {% set is_current = item.docname == 'tutorials/index' %}
+        <li class="toctree-l1{% if is_current %} current active{% endif %}">
+          {% if item.docname == 'tutorials/index' %}
+          <a class="reference internal" href="{{ pathto('index') }}"{% if is_current %} aria-current="page"{% endif %}>{{ item.label }}</a>
+          {% else %}
+          <a class="reference internal" href="{{ prefix }}docs/{{ item.docname }}.html"{% if is_current %} aria-current="page"{% endif %}>{{ item.label }}</a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</nav>

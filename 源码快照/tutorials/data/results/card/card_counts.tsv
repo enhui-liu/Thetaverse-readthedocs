@@ -1,0 +1,7 @@
+	beta-lactam antibiotic	fluoroquinolone antibiotic	glycopeptide antibiotic	macrolide antibiotic	sulfonamide antibiotic	tetracycline antibiotic
+s1	0	1	0	1	0	2
+s2	0	1	1	0	0	0
+s3	2	0	0	0	1	0
+s4	0	2	0	1	0	1
+s5	1	0	1	1	0	0
+s6	0	1	0	0	1	1

@@ -1,0 +1,71 @@
+# Pixi workspace: full-stack ThetaVerse (Python 3.12 only).
+#
+#   pixi install
+#   pixi run check-imports
+#   pixi run test
+
+[workspace]
+name = "thetaverse"
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-64", "osx-arm64"]
+
+# Never mix ~/.local user site-packages into pixi envs (breaks pip check on
+# shared multi-project machines that already have a Python 3.12 user install).
+[activation.env]
+PYTHONNOUSERSITE = "1"
+
+# ---------------------------------------------------------------------------
+# Shared stack (no python pin here — set per feature to avoid co-solve clash)
+# ---------------------------------------------------------------------------
+
+[feature.stack.dependencies]
+pip = "*"
+numpy = ">=1.26.4"
+pandas = ">=2.2.3"
+scipy = ">=1.13.1"
+cython = ">=3.0"
+setuptools = ">=77"
+wheel = "*"
+
+pytest = ">=7.4"
+pytest-cov = ">=4.1"
+pyyaml = ">=6.0.1"
+ruff = ">=0.4"
+mypy = ">=1.8"
+
+matplotlib = ">=3.9.2"
+seaborn = ">=0.13.2"
+plotly = ">=5.18"
+scikit-learn = ">=1.5.2"
+scikit-bio = ">=0.6"
+statsmodels = ">=0.14.4,<0.15"
+networkx = ">=3.0"
+igraph = ">=0.11"
+leidenalg = ">=0.10"
+umap-learn = ">=0.5.5"
+h5py = "*"
+pyqt = ">=5.15.11,<6"
+
+[feature.stack.target.osx-64.dependencies]
+# Match the Intel macOS pip boundary before solving conda packages.
+numpy = ">=1.26.4,<2.4"
+numba = ">=0.62.1,<0.63"
+llvmlite = ">=0.45.1,<0.46"
+
+[feature.stack.pypi-dependencies]
+thetaverse = { path = ".", editable = true, extras = ["full", "test"] }
+kaleido = ">=0.2.1"
+
+[feature.py312.dependencies]
+python = "3.12.*"
+
+[environments]
+default = { features = ["stack", "py312"] }
+
+[tasks]
+test = "pytest -q --tb=line"
+pip-check = "python -m pip check"
+check-imports = "python -c \"import thetaverse, anndata, mudata, dask, xarray, skbio, sklearn; from ete3 import TreeStyle; print('Scientific imports OK')\""
+test-optional = "QT_QPA_PLATFORM=offscreen python .github/scripts/check_optional_features.py"
+info = "python -c \"import sys,platform; print(sys.version); print(platform.platform())\""
+rebuild-accel = "python setup.py build_ext --inplace"

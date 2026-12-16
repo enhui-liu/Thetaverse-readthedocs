@@ -1,0 +1,7 @@
+@import url("shared.css");
+
+/* The advanced collection keeps the shared reading system while allowing its
+   longer notebook pages to use the full article width. */
+html body .bd-main .bd-content .bd-article-container {
+  max-width: 960px;
+}

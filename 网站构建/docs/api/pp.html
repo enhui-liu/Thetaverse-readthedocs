@@ -1,0 +1,1009 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Preprocessing &#8212; ThetaVerse dev</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=1a7cc8ec" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=9453eeee"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/pp';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/site.js?v=d761f9e7"></script>
+    <link rel="canonical" href="https://thetaverse.readthedocs.io/en/latest/api/pp.html" />
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="thetaverse.pp.validate" href="reference/pp/thetaverse.pp.validate.html" />
+    <link rel="prev" title="thetaverse.io.GENE_TPM_INDEX" href="reference/io/thetaverse.io.GENE_TPM_INDEX.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.4" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  <meta name="theme-color" content="#faf8f8">
+  <meta name="description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+  <link rel="canonical" href="https://thetaverse-readthedocs.readthedocs.io/en/latest/api/pp.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Preprocessing">
+  <meta property="og:description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+  <meta property="og:url" content="https://thetaverse-readthedocs.readthedocs.io/en/latest/api/pp.html">
+  <meta property="og:image" content="https://thetaverse-readthedocs.readthedocs.io/en/latest/_static/thetaverse-reference-lockup.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Preprocessing">
+  <meta name="twitter:description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item"><nav class="tv-nav-brand-nav" aria-label="ThetaVerse home navigation"><a class="tv-nav-brand" href="../index.html" aria-label="ThetaVerse home"><img src="../_static/thetaverse-reference-lockup.png" alt="ThetaVerse" width="211" height="44"></a></nav></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item"><nav aria-label="Primary navigation">
+  <ul class="tv-nav">
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../index.html">Overview</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../get_started/index.html">Getting started</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../tutorials/index.html">Tutorials</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../usage/index.html">How-to guides</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="index.html" aria-current="page">API reference</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../developer/index.html">Development</a>
+      </li>
+    
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><a class="tv-nav-install" href="../install.html">Install dev</a></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item"><nav aria-label="Primary navigation">
+  <ul class="tv-nav">
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../index.html">Overview</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../get_started/index.html">Getting started</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../tutorials/index.html">Tutorials</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../usage/index.html">How-to guides</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="index.html" aria-current="page">API reference</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../developer/index.html">Development</a>
+      </li>
+    
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><a class="tv-nav-install" href="../install.html">Install dev</a></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">ThetaVerse dev</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-links bd-docs-nav" aria-label="Main">
+  <div class="bd-toc-item navbar-nav active">
+    <ul class="nav bd-sidenav">
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../index.html">Overview</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../get_started/index.html">Getting started</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../tutorials/index.html">Tutorials</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../usage/index.html">How-to guides</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1 current active">
+          
+            <a class="reference internal" href="index.html" aria-current="page">API reference</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../developer/index.html">Development</a>
+          
+        </li>
+      
+    </ul>
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/docs/api/pp.md?plain=1" target="_blank"
+   class="btn btn-sm btn-source-file-button"
+   title="Show source"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-code"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/api/pp.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Preprocessing</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validation">Validation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#filtering">Filtering</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transforms">Transforms</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="preprocessing">
+<h1>Preprocessing<a class="headerlink" href="#preprocessing" title="Link to this heading">#</a></h1>
+<p><code class="xref py py-mod docutils literal notranslate"><span class="pre">thetaverse.pp</span></code> — validation, filtering and transforms. Each function
+returns a new <code class="xref py py-class docutils literal notranslate"><span class="pre">ThetaData</span></code> and records provenance.
+AnnData is accepted when <code class="docutils literal notranslate"><span class="pre">thetaverse[scverse]</span></code> is installed.</p>
+<p>Usual order: <a class="reference internal" href="reference/pp/thetaverse.pp.validate.html#thetaverse.pp.validate" title="thetaverse.pp.validate"><code class="xref py py-func docutils literal notranslate"><span class="pre">validate()</span></code></a> → filter →
+<a class="reference internal" href="reference/pp/thetaverse.pp.normalize_total.html#thetaverse.pp.normalize_total" title="thetaverse.pp.normalize_total"><code class="xref py py-func docutils literal notranslate"><span class="pre">normalize_total()</span></code></a> / <a class="reference internal" href="reference/pp/thetaverse.pp.relative_abundance.html#thetaverse.pp.relative_abundance" title="thetaverse.pp.relative_abundance"><code class="xref py py-func docutils literal notranslate"><span class="pre">relative_abundance()</span></code></a>
+or <a class="reference internal" href="reference/pp/thetaverse.pp.clr.html#thetaverse.pp.clr" title="thetaverse.pp.clr"><code class="xref py py-func docutils literal notranslate"><span class="pre">clr()</span></code></a>.
+For zero-heavy compositions, <a class="reference internal" href="reference/pp/thetaverse.pp.rclr.html#thetaverse.pp.rclr" title="thetaverse.pp.rclr"><code class="xref py py-func docutils literal notranslate"><span class="pre">rclr()</span></code></a> uses the optional
+scikit-bio backend and retains structural zeros as <code class="docutils literal notranslate"><span class="pre">NaN</span></code> rather than adding
+a pseudocount.
+For high-dimensional tables, run
+<a class="reference internal" href="reference/pp/thetaverse.pp.highly_variable_features.html#thetaverse.pp.highly_variable_features" title="thetaverse.pp.highly_variable_features"><code class="xref py py-func docutils literal notranslate"><span class="pre">highly_variable_features()</span></code></a> before PCA or graph-based
+ordination to make the selected feature set explicit in <code class="docutils literal notranslate"><span class="pre">var</span></code> and
+provenance.</p>
+<p>Guide: <a class="reference internal" href="../usage/preprocess.html"><span class="doc">Preprocessing</span></a>.</p>
+<section id="validation">
+<h2>Validation<a class="headerlink" href="#validation" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/pp/thetaverse.pp.validate.html#thetaverse.pp.validate" title="thetaverse.pp.validate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.pp.validate</span></code></a></p></td>
+<td><p>Check a ThetaData is fit for downstream analysis and return it.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/pp/thetaverse.pp.quality_report.html#thetaverse.pp.quality_report" title="thetaverse.pp.quality_report"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.pp.quality_report</span></code></a></p></td>
+<td><p>Return a per-sample quality table.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/pp/thetaverse.pp.drop_empty.html#thetaverse.pp.drop_empty" title="thetaverse.pp.drop_empty"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.pp.drop_empty</span></code></a></p></td>
+<td><p>Remove all-zero samples and/or features.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">quality_report</span></code> returns one row per sample with library size, detected-feature
+count, zero fraction and the dominant-feature share. The complementary
+<code class="docutils literal notranslate"><span class="pre">feature_stats</span></code> helper returns one row per feature with prevalence, detection
+count and abundance summaries. Both are ordinary <code class="docutils literal notranslate"><span class="pre">thetaverse.pp</span></code> functions
+returning a <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>.
+For wide tables, <code class="docutils literal notranslate"><span class="pre">prevalence</span></code>, <code class="docutils literal notranslate"><span class="pre">feature_stats</span></code>, <code class="docutils literal notranslate"><span class="pre">filter_features</span></code>,
+<code class="docutils literal notranslate"><span class="pre">filter_samples</span></code>, <code class="docutils literal notranslate"><span class="pre">quality_report</span></code> and <code class="docutils literal notranslate"><span class="pre">drop_empty</span></code> accept an optional
+<code class="docutils literal notranslate"><span class="pre">chunk_size</span></code>; this processes feature blocks while retaining the same labels and
+numerical contract as the default path. <code class="docutils literal notranslate"><span class="pre">filter_samples</span></code> and <code class="docutils literal notranslate"><span class="pre">quality_report</span></code>
+accumulate per-sample depth/detection statistics, while <code class="docutils literal notranslate"><span class="pre">drop_empty</span></code> reduces
+both row and column totals, so these QC operations do not require materialising
+the whole wide table.</p>
+<p><code class="docutils literal notranslate"><span class="pre">normalize_total</span></code> also accepts a positive feature-axis <code class="docutils literal notranslate"><span class="pre">chunk_size</span></code>. It first
+reduces sample totals block by block (including the median-positive automatic
+target), then writes the normalized dense or CSR result in the same blocks.
+The source layer, optional size factors and provenance remain aligned with the
+default path.</p>
+<p><code class="docutils literal notranslate"><span class="pre">relative_abundance</span></code> accepts the same feature-axis <code class="docutils literal notranslate"><span class="pre">chunk_size</span></code> contract. Its
+sample totals and relative/percent output are reduced and written block by
+block, including the existing zero-total policy and sparse representation.</p>
+<p><code class="docutils literal notranslate"><span class="pre">log_transform</span></code> also accepts a positive feature-axis <code class="docutils literal notranslate"><span class="pre">chunk_size</span></code>. Dense and
+backed tables transform one feature window at a time; native CSR tables retain
+their sparse representation for the default <code class="docutils literal notranslate"><span class="pre">pseudocount=1</span></code> (<code class="docutils literal notranslate"><span class="pre">log1p</span></code>) path.
+The selected size is recorded in provenance, while the returned assay remains
+fully labelled and materialised.</p>
+<p><code class="docutils literal notranslate"><span class="pre">scale_features</span></code> accepts the same feature-axis <code class="docutils literal notranslate"><span class="pre">chunk_size</span></code>. Means and
+population standard deviations are computed per feature block before writing
+the z-scored result. Non-centred CSR scaling remains sparse; centring uses the
+explicit dense block boundary because subtracting a mean changes implicit zeros.</p>
+<p><code class="docutils literal notranslate"><span class="pre">clr</span></code> also supports a positive feature-axis <code class="docutils literal notranslate"><span class="pre">chunk_size</span></code>. It discovers the
+automatic pseudocount, accumulates row-wise log means and writes centred log
+ratios in feature windows. Strictly positive CSR input with
+<code class="docutils literal notranslate"><span class="pre">pseudocount=0</span></code> remains CSR; zero-containing or pseudocount-shifted inputs use
+the explicit dense result boundary.</p>
+<p><code class="docutils literal notranslate"><span class="pre">rclr</span></code> accepts the same feature-axis <code class="docutils literal notranslate"><span class="pre">chunk_size</span></code> when the optional scikit-bio
+composition backend is installed. Observed masks and log sums are accumulated
+over feature windows, then structural zeros and missing values are written as
+<code class="docutils literal notranslate"><span class="pre">NaN</span></code> with the backend-equivalent result. Sparse inputs still materialise to
+dense because CSR cannot encode that missing-value mask.</p>
+<p><code class="docutils literal notranslate"><span class="pre">ilr</span></code> accepts a positive feature-axis <code class="docutils literal notranslate"><span class="pre">chunk_size</span></code> as well. It validates the
+complete default or custom SBP, accumulates closed log-ratio coordinates across
+source feature windows, and still returns the reduced <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">-</span> <span class="pre">1</span></code> balance axis with
+the original feature membership and SBP stored for audit.</p>
+</section>
+<section id="filtering">
+<h2>Filtering<a class="headerlink" href="#filtering" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/pp/thetaverse.pp.filter_features.html#thetaverse.pp.filter_features" title="thetaverse.pp.filter_features"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.pp.filter_features</span></code></a></p></td>
+<td><p>Drop low-prevalence and low-abundance features.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/pp/thetaverse.pp.filter_samples.html#thetaverse.pp.filter_samples" title="thetaverse.pp.filter_samples"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.pp.filter_samples</span></code></a></p></td>
+<td><p>Drop shallow or low-richness samples.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/pp/thetaverse.pp.filter_obs.html#thetaverse.pp.filter_obs" title="thetaverse.pp.filter_obs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.pp.filter_obs</span></code></a></p></td>
+<td><p>Keep samples matching a pandas query or equality constraints on <code class="docutils literal notranslate"><span class="pre">obs</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/pp/thetaverse.pp.filter_var.html#thetaverse.pp.filter_var" title="thetaverse.pp.filter_var"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.pp.filter_var</span></code></a></p></td>
+<td><p>Keep features matching a query or equality constraints on <code class="docutils literal notranslate"><span class="pre">var</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/pp/thetaverse.pp.prevalence.html#thetaverse.pp.prevalence" title="thetaverse.pp.prevalence"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.pp.prevalence</span></code></a></p></td>
+<td><p>Return the fraction of samples in which each feature is detected.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/pp/thetaverse.pp.feature_stats.html#thetaverse.pp.feature_stats" title="thetaverse.pp.feature_stats"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.pp.feature_stats</span></code></a></p></td>
+<td><p>Return per-feature summary statistics.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/pp/thetaverse.pp.highly_variable_features.html#thetaverse.pp.highly_variable_features" title="thetaverse.pp.highly_variable_features"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.pp.highly_variable_features</span></code></a></p></td>
+<td><p>Annotate or subset features with high across-sample variability.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">highly_variable_features</span></code> also accepts <code class="docutils literal notranslate"><span class="pre">chunk_size</span></code>. With a positive block
+size, means, variances and dispersion checks are computed one feature block at
+a time, so CSR tables stay sparse and dense backed tables avoid an additional
+full-table NumPy allocation. The default <code class="docutils literal notranslate"><span class="pre">None</span></code> preserves the historical
+whole-matrix execution.</p>
+</section>
+<section id="transforms">
+<h2>Transforms<a class="headerlink" href="#transforms" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/pp/thetaverse.pp.relative_abundance.html#thetaverse.pp.relative_abundance" title="thetaverse.pp.relative_abundance"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.pp.relative_abundance</span></code></a></p></td>
+<td><p>Scale each sample to sum to 1 (or 100), i.e. total-sum scaling.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/pp/thetaverse.pp.normalize_total.html#thetaverse.pp.normalize_total" title="thetaverse.pp.normalize_total"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.pp.normalize_total</span></code></a></p></td>
+<td><p>Normalize each sample to a common library size.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/pp/thetaverse.pp.presence_absence.html#thetaverse.pp.presence_absence" title="thetaverse.pp.presence_absence"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.pp.presence_absence</span></code></a></p></td>
+<td><p>Convert a non-negative abundance table to a binary presence table.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/pp/thetaverse.pp.clr.html#thetaverse.pp.clr" title="thetaverse.pp.clr"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.pp.clr</span></code></a></p></td>
+<td><p>Apply the centred log-ratio transform.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/pp/thetaverse.pp.rclr.html#thetaverse.pp.rclr" title="thetaverse.pp.rclr"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.pp.rclr</span></code></a></p></td>
+<td><p>Apply scikit-bio's robust centred log-ratio transform.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/pp/thetaverse.pp.closure.html#thetaverse.pp.closure" title="thetaverse.pp.closure"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.pp.closure</span></code></a></p></td>
+<td><p>Row-wise total-sum scaling (compositional closure).</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/pp/thetaverse.pp.ilr.html#thetaverse.pp.ilr" title="thetaverse.pp.ilr"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.pp.ilr</span></code></a></p></td>
+<td><p>Isometric log-ratio via a sequential binary partition.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/pp/thetaverse.pp.multiplicative_replacement.html#thetaverse.pp.multiplicative_replacement" title="thetaverse.pp.multiplicative_replacement"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.pp.multiplicative_replacement</span></code></a></p></td>
+<td><p>Martin-Fernández multiplicative zero replacement, then re-close.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/pp/thetaverse.pp.log_transform.html#thetaverse.pp.log_transform" title="thetaverse.pp.log_transform"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.pp.log_transform</span></code></a></p></td>
+<td><p>Apply <code class="docutils literal notranslate"><span class="pre">log(x</span> <span class="pre">+</span> <span class="pre">pseudocount)</span></code>, compressing a long abundance tail.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/pp/thetaverse.pp.rarefy.html#thetaverse.pp.rarefy" title="thetaverse.pp.rarefy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.pp.rarefy</span></code></a></p></td>
+<td><p>Subsample every sample to a common sequencing depth.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="reference/pp/thetaverse.pp.scale_features.html#thetaverse.pp.scale_features" title="thetaverse.pp.scale_features"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.pp.scale_features</span></code></a></p></td>
+<td><p>Standardise each feature across samples (z-score).</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="reference/pp/thetaverse.pp.RAW_LAYER.html#thetaverse.pp.RAW_LAYER" title="thetaverse.pp.RAW_LAYER"><code class="xref py py-obj docutils literal notranslate"><span class="pre">thetaverse.pp.RAW_LAYER</span></code></a></p></td>
+<td><p>str(object='') -&gt; str str(bytes_or_buffer[, encoding[, errors]]) -&gt; str</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">rarefy</span></code> samples integer count tables to a common sequencing depth. The
+default hypergeometric draw is without replacement; pass
+<code class="docutils literal notranslate"><span class="pre">with_replacement=True</span></code> to use multinomial sampling instead. A fixed
+<code class="docutils literal notranslate"><span class="pre">seed</span></code>
+makes either mode reproducible, and <code class="docutils literal notranslate"><span class="pre">drop_shallow</span></code> controls whether samples
+below an explicit depth are removed or retained unchanged.
+For large sample cohorts, pass a positive <code class="docutils literal notranslate"><span class="pre">chunk_size</span></code> to validate and draw
+one observation window at a time. The selected size is retained in provenance;
+the returned table and its aligned <code class="docutils literal notranslate"><span class="pre">counts</span></code> layer remain fully labelled, and
+the default <code class="docutils literal notranslate"><span class="pre">chunk_size=None</span></code> path is unchanged.</p>
+<p><code class="docutils literal notranslate"><span class="pre">presence_absence</span></code> is the corresponding explicit binary feature-table
+boundary: values above its detection threshold become one and the rest become
+zero, with CSR storage preserved for sparse assays. The source matrix remains
+available through <code class="docutils literal notranslate"><span class="pre">layers[&quot;counts&quot;]</span></code>.</p>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="reference/io/thetaverse.io.GENE_TPM_INDEX.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">thetaverse.io.GENE_TPM_INDEX</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="reference/pp/thetaverse.pp.validate.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">thetaverse.pp.validate</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#validation">Validation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#filtering">Filtering</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#transforms">Transforms</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By ThetaVerse developers
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, ThetaVerse developers.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer"><div class="tv-footer">
+  <div class="tv-footer__grid">
+    <div class="tv-footer__brand">
+      <a class="tv-footer__logo" href="../index.html"><img src="../_static/thetaverse-reference-lockup.png" alt="ThetaVerse" width="211" height="44"></a>
+      <p>Relation-aware, provenance-preserving MAG analysis on the dev line.</p>
+      <p class="tv-footer__meta"><span class="tv-badge">Dev channel</span> Python 3.12</p>
+    </div>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-learn">
+      <h2 id="tv-footer-learn">Learn</h2>
+      <a href="../install.html">Installation</a>
+      <a href="../tutorials/mag/index.html">MAG notebook tutorial</a>
+      <a href="../tutorials/index.html">All tutorials</a>
+      <a href="../usage/index.html">How-to guides</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-reference">
+      <h2 id="tv-footer-reference">Reference</h2>
+      <a href="index.html">API</a>
+      <a href="../usage/objects.html">Data objects</a>
+      <a href="../usage/thetaspec.html">ThetaSpec</a>
+      <a href="../troubleshooting/index.html">Troubleshooting</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-project">
+      <h2 id="tv-footer-project">Project</h2>
+      <a href="../developer/index.html">Development</a>
+      <a href="../changelog/index.html">Changelog</a>
+      <a href="../usage/evidence.html">Evidence limits</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse">source repository</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-community">
+      <h2 id="tv-footer-community">Community</h2>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/issues">Issues</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/discussions">Discussions</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/blob/main/CONTRIBUTING.md">Contributing</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
+    </nav>
+  </div>
+  <div class="tv-footer__bottom">
+    <span>© 2026 ThetaVerse developers</span>
+    <span>BSD 3-Clause</span>
+  </div>
+</div>
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+CAUGHT source guard: a toctree child dropped from the Tutorials hub body -> 1 failed, 17 deselected in 0.41s
+CAUGHT title guard: a hero page title removed from the hidden-title rule -> 1 failed, 17 deselected in 0.52s
+CAUGHT card guard: a Markdown heading inside a raw card -> 1 failed, 17 deselected in 0.34s
+CAUGHT API guard: a module listed twice -> 1 failed, 17 deselected in 0.36s
+CAUGHT built guard: a child link missing from the built Development page -> 1 failed, 17 deselected in 0.34s
+ALL GUARDS CATCH THEIR MUTATION: True

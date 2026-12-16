@@ -1,0 +1,1230 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Objects (tdata / mtdata) &#8212; ThetaVerse dev</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=1a7cc8ec" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=9453eeee"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'usage/objects';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/site.js?v=d761f9e7"></script>
+    <link rel="canonical" href="https://thetaverse.readthedocs.io/en/latest/usage/objects.html" />
+    <link rel="icon" href="../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="ThetaSpec 1.0: entities, relations, evidence and lineage" href="thetaspec.html" />
+    <link rel="prev" title="Data &amp; I/O Cheatsheet" href="cheatsheet_data.html" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.4" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  <meta name="theme-color" content="#faf8f8">
+  <meta name="description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+  <link rel="canonical" href="https://thetaverse-readthedocs.readthedocs.io/en/latest/usage/objects.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Objects (tdata / mtdata)">
+  <meta property="og:description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+  <meta property="og:url" content="https://thetaverse-readthedocs.readthedocs.io/en/latest/usage/objects.html">
+  <meta property="og:image" content="https://thetaverse-readthedocs.readthedocs.io/en/latest/_static/thetaverse-reference-lockup.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Objects (tdata / mtdata)">
+  <meta name="twitter:description" content="ThetaVerse is a relation-aware and provenance-preserving Python framework for metagenomic analysis.">
+
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item"><nav class="tv-nav-brand-nav" aria-label="ThetaVerse home navigation"><a class="tv-nav-brand" href="../index.html" aria-label="ThetaVerse home"><img src="../_static/thetaverse-reference-lockup.png" alt="ThetaVerse" width="211" height="44"></a></nav></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item"><nav aria-label="Primary navigation">
+  <ul class="tv-nav">
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../index.html">Overview</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../get_started/index.html">Getting started</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../tutorials/index.html">Tutorials</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="index.html" aria-current="page">How-to guides</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../api/index.html">API reference</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../developer/index.html">Development</a>
+      </li>
+    
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item"><a class="tv-nav-install" href="../install.html">Install dev</a></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item"><nav aria-label="Primary navigation">
+  <ul class="tv-nav">
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../index.html">Overview</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../get_started/index.html">Getting started</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../tutorials/index.html">Tutorials</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="index.html" aria-current="page">How-to guides</a>
+      </li>
+    
+      
+      
+        
+      
+      
+      <li>
+        <a href="../api/index.html">API reference</a>
+      </li>
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+      
+      <li>
+        <a href="../developer/index.html">Development</a>
+      </li>
+    
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item"><a class="tv-nav-install" href="../install.html">Install dev</a></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">ThetaVerse dev</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-links bd-docs-nav" aria-label="Main">
+  <div class="bd-toc-item navbar-nav active">
+    <ul class="nav bd-sidenav">
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../index.html">Overview</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../get_started/index.html">Getting started</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../tutorials/index.html">Tutorials</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1 current active">
+          
+            <a class="reference internal" href="index.html" aria-current="page">How-to guides</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../api/index.html">API reference</a>
+          
+        </li>
+      
+        
+          
+          
+            
+          
+            
+          
+            
+          
+            
+          
+            
+          
+          
+        
+        <li class="toctree-l1">
+          
+            <a class="reference internal" href="../developer/index.html">Development</a>
+          
+        </li>
+      
+    </ul>
+  </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/PKU-EMBL/ThetaVerse/blob/dev/docs/usage/objects.md?plain=1" target="_blank"
+   class="btn btn-sm btn-source-file-button"
+   title="Show source"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-code"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/usage/objects.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Objects (tdata / mtdata)</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#assay-types-and-result-keys">Assay types and result keys</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#thetadata">ThetaData</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#muthetadata">MuThetaData</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#persistence">Persistence</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anndata-and-mudata">AnnData and MuData</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cross-assay-association">Cross-assay association</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#next">Next</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="objects-tdata-mtdata">
+<span id="objects-tdata--mtdata"></span><h1>Objects (<code class="docutils literal notranslate"><span class="pre">tdata</span></code> / <code class="docutils literal notranslate"><span class="pre">mtdata</span></code>)<a class="headerlink" href="#objects-tdata-mtdata" title="Link to this heading">#</a></h1>
+<p>Typed projects additionally compose <code class="docutils literal notranslate"><span class="pre">EntityStore</span></code>, <code class="docutils literal notranslate"><span class="pre">RelationStore</span></code>,
+<code class="docutils literal notranslate"><span class="pre">EvidenceStore</span></code> and <code class="docutils literal notranslate"><span class="pre">ProvenanceGraph</span></code>; see <a class="reference internal" href="thetaspec.html"><span class="doc">ThetaSpec 1.0: entities, relations, evidence and lineage</span></a> for the frozen
+ThetaSpec 1.0 contract and its current limits. Rows explicitly declared as MAG
+observations do not enter biological sample indexes. The table-only descriptions
+below also cover legacy undeclared data, which is retained for compatibility
+rather than certified as ThetaSpec 1.0.</p>
+<p>Two classes carry a study. A <code class="xref py py-class docutils literal notranslate"><span class="pre">ThetaData</span></code> (<code class="docutils literal notranslate"><span class="pre">tdata</span></code>) is
+one sample-by-feature matrix plus everything derived from it — a 16S table, a
+shotgun profile, or one annotation matrix. A
+<a class="reference internal" href="../api/reference/core/thetaverse.core.MuThetaData.html#thetaverse.core.MuThetaData" title="thetaverse.core.MuThetaData"><code class="xref py py-class docutils literal notranslate"><span class="pre">MuThetaData</span></code></a> (<code class="docutils literal notranslate"><span class="pre">mtdata</span></code>) is several of those tables
+over one sample space plus file-shaped artifacts, so taxonomy, ARGs and MAG
+quality stay one project. Both are plain Python objects holding <code class="docutils literal notranslate"><span class="pre">pandas</span></code>
+frames — no database, no server, no distribution to join.</p>
+<p>Field names use familiar annotated-table conventions (<code class="docutils literal notranslate"><span class="pre">obs</span></code>, <code class="docutils literal notranslate"><span class="pre">var</span></code>, <code class="docutils literal notranslate"><span class="pre">layers</span></code>,
+<code class="docutils literal notranslate"><span class="pre">obsm</span></code>, <code class="docutils literal notranslate"><span class="pre">varm</span></code>, …) while the core remains independent of AnnData. <code class="docutils literal notranslate"><span class="pre">mtdata.mod</span></code> is an
+alias of <code class="docutils literal notranslate"><span class="pre">mtdata.assays</span></code>. <code class="docutils literal notranslate"><span class="pre">ThetaData</span></code> stores pandas frames by default;
+<code class="docutils literal notranslate"><span class="pre">SparseThetaData</span></code> is the opt-in CSR-backed variant described below. For the
+product story, see <a class="reference internal" href="principles.html"><span class="doc">Positioning</span></a>. Both containers expose <code class="docutils literal notranslate"><span class="pre">is_backed</span></code> when
+opened from the mmap-compatible native persistence layout; backed objects are
+read-only and should be closed with a context manager.</p>
+<p>When a <code class="docutils literal notranslate"><span class="pre">pp</span></code> or analysis-namespace function receives an in-memory sparse AnnData, the
+dual-accept bridge detects its CSR matrix and keeps the computation and
+returned AnnData sparse. It does not implicitly open backed AnnData files,
+which remain the responsibility of <code class="docutils literal notranslate"><span class="pre">open_h5ad</span></code>.</p>
+<section id="assay-types-and-result-keys">
+<h2>Assay types and result keys<a class="headerlink" href="#assay-types-and-result-keys" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">assay_type</span></code> is normalised through a small ontology (<code class="docutils literal notranslate"><span class="pre">taxonomy</span></code>, <code class="docutils literal notranslate"><span class="pre">arg</span></code>,
+<code class="docutils literal notranslate"><span class="pre">cazyme</span></code>, …) with aliases such as <code class="docutils literal notranslate"><span class="pre">taxa</span></code> → <code class="docutils literal notranslate"><span class="pre">taxonomy</span></code>. Unknown types warn and
+are kept as-is.</p>
+<p>Analysis results land under stable keys centralised in <code class="docutils literal notranslate"><span class="pre">thetaverse.core.keys</span></code>
+(e.g. <code class="docutils literal notranslate"><span class="pre">alpha_diversity</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha_group_significance</span></code>, <code class="docutils literal notranslate"><span class="pre">beta_group_significance</span></code>, <code class="docutils literal notranslate"><span class="pre">pcoa</span></code>,
+<code class="docutils literal notranslate"><span class="pre">differential_abundance</span></code>). Prefer getters:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">thetaverse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tv</span>
+
+<span class="n">tdata</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">toy_taxonomy</span><span class="p">()</span>
+<span class="n">tv</span><span class="o">.</span><span class="n">diversity</span><span class="o">.</span><span class="n">alpha_diversity</span><span class="p">(</span><span class="n">tdata</span><span class="p">)</span>
+<span class="n">tv</span><span class="o">.</span><span class="n">diversity</span><span class="o">.</span><span class="n">beta_diversity</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="s2">"braycurtis"</span><span class="p">)</span>
+<span class="n">tv</span><span class="o">.</span><span class="n">ordination</span><span class="o">.</span><span class="n">pcoa</span><span class="p">(</span><span class="n">tdata</span><span class="p">)</span>
+<span class="n">table</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">get_alpha_diversity</span><span class="p">(</span><span class="n">tdata</span><span class="p">)</span>
+<span class="n">coords</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">get_ordination</span><span class="p">(</span><span class="n">tdata</span><span class="p">)</span>          <span class="c1"># default: obsm["pcoa"]</span>
+<span class="k">assert</span> <span class="n">table</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">coords</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+</pre></div>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>API</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>α diversity</p></td>
+<td><p><a class="reference internal" href="../api/reference/diversity/thetaverse.diversity.alpha_diversity.html#thetaverse.diversity.alpha_diversity" title="thetaverse.diversity.alpha_diversity"><code class="xref py py-func docutils literal notranslate"><span class="pre">alpha_diversity()</span></code></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>β diversity</p></td>
+<td><p><a class="reference internal" href="../api/reference/diversity/thetaverse.diversity.beta_diversity.html#thetaverse.diversity.beta_diversity" title="thetaverse.diversity.beta_diversity"><code class="xref py py-func docutils literal notranslate"><span class="pre">beta_diversity()</span></code></a></p></td>
+</tr>
+<tr class="row-even"><td><p>PCoA</p></td>
+<td><p><code class="xref py py-func docutils literal notranslate"><span class="pre">pcoa()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Read α table</p></td>
+<td><p><a class="reference internal" href="../api/reference/core/thetaverse.core.get_alpha_diversity.html#thetaverse.core.get_alpha_diversity" title="thetaverse.core.get_alpha_diversity"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_alpha_diversity()</span></code></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Read α group test</p></td>
+<td><p><a class="reference internal" href="../api/reference/core/thetaverse.core.get_alpha_group_significance.html#thetaverse.core.get_alpha_group_significance" title="thetaverse.core.get_alpha_group_significance"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_alpha_group_significance()</span></code></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Read β group test</p></td>
+<td><p><a class="reference internal" href="../api/reference/core/thetaverse.core.get_beta_group_significance.html#thetaverse.core.get_beta_group_significance" title="thetaverse.core.get_beta_group_significance"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_beta_group_significance()</span></code></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Read ordination</p></td>
+<td><p><a class="reference internal" href="../api/reference/core/thetaverse.core.get_ordination.html#thetaverse.core.get_ordination" title="thetaverse.core.get_ordination"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_ordination()</span></code></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="thetadata">
+<h2>ThetaData<a class="headerlink" href="#thetadata" title="Link to this heading">#</a></h2>
+<p>A <a class="reference internal" href="../api/data.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">ThetaData</span></code></span></a> holds one feature table (taxa, genes, ARGs,
+CAZymes, …) together with its metadata, its derived results and its history.
+The matrix is oriented <strong>samples as rows, features as columns</strong>, matching how
+metagenomic abundance tables are normally tabulated.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Holds</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">X</span></code></p></td>
+<td><p>The active matrix, samples as rows</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">obs</span></code> / <code class="docutils literal notranslate"><span class="pre">var</span></code></p></td>
+<td><p>Sample and feature metadata</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">layers</span></code></p></td>
+<td><p>Alternative matrices: <code class="docutils literal notranslate"><span class="pre">counts</span></code>, <code class="docutils literal notranslate"><span class="pre">relative</span></code>, <code class="docutils literal notranslate"><span class="pre">clr</span></code>, <code class="docutils literal notranslate"><span class="pre">rarefied</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">obsm</span></code></p></td>
+<td><p>Per-sample coordinates: PCoA, PCA</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">varm</span></code></p></td>
+<td><p>Per-feature multidimensional annotations: PCA loadings, feature embeddings</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">obsp</span></code></p></td>
+<td><p>Sample-by-sample distance matrices</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">uns</span></code></p></td>
+<td><p>Result tables: differential abundance, PERMANOVA/PERMDISP and tidy beta-group tests</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">provenance</span></code></p></td>
+<td><p>Ordered log of every operation applied</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">MuThetaData</span></code> also exposes <code class="docutils literal notranslate"><span class="pre">tables</span></code> for project-level DataFrames that are not
+assays (for example pairwise ANI or MAG quality reports). Add and retrieve
+them explicitly with <code class="docutils literal notranslate"><span class="pre">mtdata.add_table(name,</span> <span class="pre">frame)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">mtdata.get_table(name)</span></code>; unlike an assay, a project table does not contribute
+sample names and is never given a fabricated dummy observation. Pass
+<code class="docutils literal notranslate"><span class="pre">metadata={...}</span></code> to <code class="docutils literal notranslate"><span class="pre">add_table</span></code> when the table carries an analysis contract such
+as experimental unit, permutation scheme or effect-size definition. The metadata
+is stored under <code class="docutils literal notranslate"><span class="pre">frame.attrs[&quot;thetaverse_table&quot;]</span></code> and survives project
+serialization and bundle round trips.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">thetaverse</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tv</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">counts</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+    <span class="n">rng</span><span class="o">.</span><span class="n">negative_binomial</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">30</span><span class="p">))</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">),</span>
+    <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s2">"S</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">12</span><span class="p">)],</span>
+    <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s2">"taxon_</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">03d</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">30</span><span class="p">)],</span>
+<span class="p">)</span>
+<span class="n">obs</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"group"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"case"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">6</span> <span class="o">+</span> <span class="p">[</span><span class="s2">"ctrl"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">6</span><span class="p">},</span> <span class="n">index</span><span class="o">=</span><span class="n">counts</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+
+<span class="n">tdata</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">ThetaData</span><span class="p">(</span><span class="n">counts</span><span class="p">,</span> <span class="n">obs</span><span class="o">=</span><span class="n">obs</span><span class="p">,</span> <span class="n">assay_type</span><span class="o">=</span><span class="s2">"taxonomy"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"demo"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tdata</span><span class="p">)</span>
+
+<span class="n">tdata</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">relative_abundance</span><span class="p">(</span><span class="n">tdata</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">tdata</span><span class="o">.</span><span class="n">layers</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tdata</span><span class="o">.</span><span class="n">provenance</span><span class="o">.</span><span class="n">operations</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>For zero-heavy, feature-rich tables, opt into native CSR storage with
+<code class="docutils literal notranslate"><span class="pre">SparseThetaData</span></code>. The labelled <code class="docutils literal notranslate"><span class="pre">X</span></code> view keeps slicing and matrix export sparse;
+<code class="docutils literal notranslate"><span class="pre">pp.validate</span></code>, <code class="docutils literal notranslate"><span class="pre">quality_report</span></code>, <code class="docutils literal notranslate"><span class="pre">drop_empty</span></code>, prevalence/statistics,
+filtering and <code class="docutils literal notranslate"><span class="pre">relative_abundance</span></code> operate directly on CSR values. Built-in
+alpha-diversity metrics consume CSR rows directly, and common beta-diversity
+distances compare sparse rows without expanding the feature space. The default
+<code class="docutils literal notranslate"><span class="pre">pp.log_transform</span></code> (<code class="docutils literal notranslate"><span class="pre">log1p</span></code>) also transforms only stored CSR values, preserving
+implicit zeros and the sparse representation. Rarefaction and non-centred
+feature scaling preserve CSR when their output remains sparse. A CLR with
+<code class="docutils literal notranslate"><span class="pre">pseudocount=0</span></code> also stays on CSR when every feature is explicitly positive;
+CLR on zero-heavy data uses the dense pseudocount boundary. Low-rank <code class="docutils literal notranslate"><span class="pre">ordination.pca</span></code>
+uses sparse truncated SVD. Non-CLR differential-abundance tests read one
+sparse feature column at a time. Other legacy pandas-based analysis functions
+use <code class="docutils literal notranslate"><span class="pre">get_matrix()</span></code> as an explicit dense boundary. Annotation-driven
+<code class="docutils literal notranslate"><span class="pre">taxonomy.collapse_features</span></code> keeps sum/mean/max aggregation sparse. Community
+summaries (<code class="docutils literal notranslate"><span class="pre">diversity.core_microbiome</span></code>, <code class="docutils literal notranslate"><span class="pre">diversity.top_features</span></code> and
+<code class="docutils literal notranslate"><span class="pre">diversity.rarefaction_curve</span></code>) also avoid dense feature-table expansion. Sparse
+layers, embeddings and distances retain CSR too, and the plain-text persistence
+format stores them as compressed <code class="docutils literal notranslate"><span class="pre">.npz</span></code> payloads. Phylogeny-aware Faith’s PD
+and UniFrac keep this boundary bounded as well: they materialise at most one
+or two shared-tip sample rows for the optional scikit-bio call, rather than the
+full sparse feature table.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">sparse</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">thetaverse.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">SparseThetaData</span>
+
+<span class="n">stdata</span> <span class="o">=</span> <span class="n">SparseThetaData</span><span class="p">(</span>
+    <span class="n">sparse</span><span class="o">.</span><span class="n">csr_matrix</span><span class="p">([[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">]]),</span>
+    <span class="n">obs_names</span><span class="o">=</span><span class="p">[</span><span class="s2">"s1"</span><span class="p">,</span> <span class="s2">"s2"</span><span class="p">],</span>
+    <span class="n">var_names</span><span class="o">=</span><span class="p">[</span><span class="s2">"g1"</span><span class="p">,</span> <span class="s2">"g2"</span><span class="p">,</span> <span class="s2">"g3"</span><span class="p">],</span>
+<span class="p">)</span>
+<span class="n">stdata</span> <span class="o">=</span> <span class="n">stdata</span><span class="p">[</span><span class="s2">"s1"</span><span class="p">,</span> <span class="p">:]</span>
+<span class="n">csr</span> <span class="o">=</span> <span class="n">stdata</span><span class="o">.</span><span class="n">to_scipy</span><span class="p">()</span>       <span class="c1"># no dense allocation</span>
+<span class="n">dense</span> <span class="o">=</span> <span class="n">stdata</span><span class="o">.</span><span class="n">get_matrix</span><span class="p">()</span>   <span class="c1"># intentional compute boundary</span>
+</pre></div>
+</div>
+<p>For streaming workflows, both containers expose the same row-chunk contract
+as scverse/AnnData: <code class="docutils literal notranslate"><span class="pre">chunked_X(chunk_size=...)</span></code> yields
+<code class="docutils literal notranslate"><span class="pre">(matrix_chunk,</span> <span class="pre">start,</span> <span class="pre">end)</span></code> tuples over half-open observation intervals. A
+<code class="docutils literal notranslate"><span class="pre">ThetaData</span></code> chunk is a labelled pandas frame; a <code class="docutils literal notranslate"><span class="pre">SparseThetaData</span></code> chunk is a
+CSR matrix and therefore does not expand the full feature table. When sample
+metadata and aligned layers are needed together, iterate
+<code class="docutils literal notranslate"><span class="pre">ThetaData.iter_obs_chunks(...)</span></code> (or the sparse override) instead:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="n">tdata</span><span class="o">.</span><span class="n">iter_obs_chunks</span><span class="p">(</span><span class="n">chunk_size</span><span class="o">=</span><span class="mi">10_000</span><span class="p">):</span>
+    <span class="c1"># block.X, block.obs and block.layers stay aligned</span>
+    <span class="k">assert</span> <span class="n">block</span><span class="o">.</span><span class="n">X</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">block</span><span class="o">.</span><span class="n">obs</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For a <code class="docutils literal notranslate"><span class="pre">SparseThetaData</span></code>, the same call keeps <code class="docutils literal notranslate"><span class="pre">block.X</span></code> and sparse layers in
+CSR; dense <code class="docutils literal notranslate"><span class="pre">ThetaData</span></code> blocks are independently materialised pandas frames.</p>
+<p>Feature-wise algorithms can stream the other axis with
+<code class="docutils literal notranslate"><span class="pre">chunked_vars(chunk_size=...)</span></code>. It yields <code class="docutils literal notranslate"><span class="pre">(matrix_chunk,</span> <span class="pre">start,</span> <span class="pre">end)</span></code> over
+half-open feature intervals, retaining labels for dense data and a labelled
+CSR view for sparse data:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">block</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="ow">in</span> <span class="n">stdata</span><span class="o">.</span><span class="n">chunked_vars</span><span class="p">(</span><span class="n">chunk_size</span><span class="o">=</span><span class="mi">5_000</span><span class="p">):</span>
+    <span class="n">feature_totals</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This bounds each feature block but, like <code class="docutils literal notranslate"><span class="pre">chunked_X</span></code>, does not turn an already
+materialised object into a disk-backed store. Use <code class="docutils literal notranslate"><span class="pre">io.load_tdata(...,</span> <span class="pre">backed=True)</span></code> when the source itself should remain mmap-backed.</p>
+<p>Chunked access is an in-memory streaming primitive: it bounds each yielded
+block, but it does not make a previously materialised object disk-backed.
+Use the explicit IO readers for file ingestion and reserve <code class="docutils literal notranslate"><span class="pre">get_matrix()</span></code> or
+<code class="docutils literal notranslate"><span class="pre">to_tdata()</span></code> for algorithms that intentionally require dense pandas values.</p>
+<p>The fields with axis constraints — <code class="docutils literal notranslate"><span class="pre">layers</span></code> (samples × features), <code class="docutils literal notranslate"><span class="pre">obsm</span></code>
+(samples × anything), <code class="docutils literal notranslate"><span class="pre">varm</span></code> (features × anything), and <code class="docutils literal notranslate"><span class="pre">obsp</span></code> (samples ×
+samples) — are checked against the
+tdata’s axes on assignment, so a misaligned frame fails at the moment it is
+attached rather than silently corrupting a later step.</p>
+<p>The analysis functions write into these fields by convention: diversity into
+<code class="docutils literal notranslate"><span class="pre">obs</span></code> and <code class="docutils literal notranslate"><span class="pre">uns</span></code>, distances into <code class="docutils literal notranslate"><span class="pre">obsp</span></code>, ordinations into <code class="docutils literal notranslate"><span class="pre">obsm</span></code>, test tables
+into <code class="docutils literal notranslate"><span class="pre">uns</span></code>. Pass <code class="docutils literal notranslate"><span class="pre">inplace=False</span></code> to get the result without touching the ThetaData.</p>
+</section>
+<section id="muthetadata">
+<h2>MuThetaData<a class="headerlink" href="#muthetadata" title="Link to this heading">#</a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">MuThetaData</span></code> holds several assays over one sample space — taxonomy, genes,
+ARGs, virulence factors, CAZymes — plus an <code class="docutils literal notranslate"><span class="pre">Artifact</span></code> registry for the things
+that are not matrices: reads, contigs, MAG bins, trees, tool output
+directories.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">mtdata</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">MuThetaData</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"gut-cohort"</span><span class="p">)</span>
+<span class="n">mtdata</span><span class="o">.</span><span class="n">add_tdata</span><span class="p">(</span><span class="s2">"taxonomy"</span><span class="p">,</span> <span class="n">tdata</span><span class="p">)</span>
+<span class="n">mtdata</span><span class="o">.</span><span class="n">sample_metadata</span> <span class="o">=</span> <span class="n">obs</span>
+<span class="n">mtdata</span><span class="o">.</span><span class="n">sync_sample_metadata</span><span class="p">()</span>          <span class="c1"># broadcast onto every table's obs</span>
+<span class="n">mtdata</span><span class="o">.</span><span class="n">add_artifact</span><span class="p">(</span><span class="s2">"bins"</span><span class="p">,</span> <span class="s2">"work/bins/"</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">"mag"</span><span class="p">,</span> <span class="n">tool</span><span class="o">=</span><span class="s2">"metabat2"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">mtdata</span><span class="o">.</span><span class="n">mod</span> <span class="ow">is</span> <span class="n">mtdata</span><span class="o">.</span><span class="n">assays</span>
+<span class="k">assert</span> <span class="n">mtdata</span><span class="o">.</span><span class="n">obs</span> <span class="ow">is</span> <span class="n">mtdata</span><span class="o">.</span><span class="n">sample_metadata</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mtdata</span><span class="o">.</span><span class="n">obs_names</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mtdata</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">mtdata.shape</span></code> follows MuData’s combined-axis convention: <code class="docutils literal notranslate"><span class="pre">n_obs</span></code> is the
+project sample axis and <code class="docutils literal notranslate"><span class="pre">n_vars</span></code>/<code class="docutils literal notranslate"><span class="pre">var_names</span></code> concatenate variables in modality
+insertion order. Feature labels are intentionally not deduplicated across
+modalities because identical names in two annotation spaces are different
+variables.
+<code class="docutils literal notranslate"><span class="pre">mtdata.var</span></code> exposes the corresponding concatenated feature annotations; when
+shared feature labels would make columns ambiguous, it uses
+<code class="docutils literal notranslate"><span class="pre">&lt;modality&gt;:&lt;column&gt;</span></code> names like MuData.</p>
+<p>Project slicing follows the same two-axis idea as MuData. A string still
+selects one assay; a tuple selects samples first and then modalities, while a
+single non-string selector is shorthand for all modalities:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">case_taxa</span> <span class="o">=</span> <span class="n">mtdata</span><span class="p">[</span><span class="n">mtdata</span><span class="o">.</span><span class="n">obs</span><span class="p">[</span><span class="s2">"group"</span><span class="p">]</span><span class="o">.</span><span class="n">eq</span><span class="p">(</span><span class="s2">"case"</span><span class="p">),</span> <span class="p">[</span><span class="s2">"taxonomy"</span><span class="p">]]</span>
+<span class="n">small</span> <span class="o">=</span> <span class="n">mtdata</span><span class="p">[[</span><span class="s2">"S01"</span><span class="p">,</span> <span class="s2">"S02"</span><span class="p">],</span> <span class="p">:]</span>
+<span class="k">assert</span> <span class="n">small</span><span class="o">.</span><span class="n">mod_names</span> <span class="o">==</span> <span class="n">mtdata</span><span class="o">.</span><span class="n">mod_names</span>
+</pre></div>
+</div>
+<p>For a multi-assay cohort, <code class="docutils literal notranslate"><span class="pre">iter_obs_chunks(...)</span></code> applies the same bounded row
+window to every modality and to project-level <code class="docutils literal notranslate"><span class="pre">obs</span></code>. The default
+<code class="docutils literal notranslate"><span class="pre">missing=&quot;ignore&quot;</span></code> supports assays measured on different sample subsets;
+<code class="docutils literal notranslate"><span class="pre">missing=&quot;raise&quot;</span></code> turns that heterogeneity into an explicit contract check:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">project_block</span> <span class="ow">in</span> <span class="n">mtdata</span><span class="o">.</span><span class="n">iter_obs_chunks</span><span class="p">(</span><span class="n">chunk_size</span><span class="o">=</span><span class="mi">5_000</span><span class="p">):</span>
+    <span class="n">taxonomy_block</span> <span class="o">=</span> <span class="n">project_block</span><span class="o">.</span><span class="n">mod</span><span class="p">[</span><span class="s2">"taxonomy"</span><span class="p">]</span>
+    <span class="c1"># Each assay keeps its own available rows and storage type.</span>
+    <span class="k">assert</span> <span class="nb">set</span><span class="p">(</span><span class="n">taxonomy_block</span><span class="o">.</span><span class="n">obs_names</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="nb">set</span><span class="p">(</span><span class="n">project_block</span><span class="o">.</span><span class="n">obs_names</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Projects loaded with <code class="docutils literal notranslate"><span class="pre">backed=True</span></code> also expose <code class="docutils literal notranslate"><span class="pre">is_backed</span></code>, <code class="docutils literal notranslate"><span class="pre">close()</span></code> and a
+context-manager lifecycle; <code class="docutils literal notranslate"><span class="pre">close()</span></code> propagates to all backed assays while
+leaving ordinary in-memory assays usable.</p>
+<p>Selectors may be labels, integer positions, boolean masks or slices. The
+result is a new project with aligned <code class="docutils literal notranslate"><span class="pre">obs</span></code>, per-assay matrices, and filtered
+per-sample artifacts; the source object is unchanged. <code class="docutils literal notranslate"><span class="pre">missing=&quot;raise&quot;</span></code> can be
+passed to <code class="docutils literal notranslate"><span class="pre">subset</span></code> when every selected modality must contain every requested
+sample. <code class="docutils literal notranslate"><span class="pre">mod_names</span></code> and <code class="docutils literal notranslate"><span class="pre">n_mod</span></code> expose the modality axis explicitly.</p>
+<p>Artifacts are recorded by path, not copied, so a project never duplicates a
+multi-gigabyte tool output. Each <code class="docutils literal notranslate"><span class="pre">Artifact</span></code> records a <code class="docutils literal notranslate"><span class="pre">kind</span></code> (one of
+<code class="docutils literal notranslate"><span class="pre">ARTIFACT_KINDS</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">reads</span></code>, <code class="docutils literal notranslate"><span class="pre">contigs</span></code>, <code class="docutils literal notranslate"><span class="pre">mag</span></code>, <code class="docutils literal notranslate"><span class="pre">tree</span></code>), an optional owning
+sample, and the tool that produced it.</p>
+<p>For interchange formats that expose a semantic type, record the exact type and
+optionally a content digest; a filename suffix is not semantic evidence.
+<code class="docutils literal notranslate"><span class="pre">add_artifact(...,</span> <span class="pre">artifact_type=...,</span> <span class="pre">checksum=True)</span></code> records the declared type
+and, for an existing local output, SHA256/size evidence. A type declaration does
+not prove that the bytes satisfy that type.</p>
+<p>A single artifact can be checked against an exact expected type with
+<code class="docutils literal notranslate"><span class="pre">artifact.validate(expected_type=&quot;FeatureTable[Frequency]&quot;)</span></code>. At the project
+boundary, <code class="docutils literal notranslate"><span class="pre">mtdata.validate(require_artifacts=True)</span></code> requires every registered
+path to exist, and <code class="docutils literal notranslate"><span class="pre">require_artifact_integrity=True</span></code> additionally requires
+matching recorded SHA256/size evidence. The integrity gate does <strong>not</strong> require
+a particular <code class="docutils literal notranslate"><span class="pre">artifact_type</span></code>, and there is no implemented
+<code class="docutils literal notranslate"><span class="pre">requires=&quot;artifact_type:FeatureTable[Frequency]&quot;</span></code> pipeline-contract DSL.
+Typed artifacts are not automatically eligible for content-addressed pipeline
+caching; cache behavior must be established by the executing workflow.</p>
+<p>Before a multi-assay analysis, run the project-level quality gate when its
+assumptions require it:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">mtdata</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="n">require_common_samples</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">require_metadata</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">MuThetaData.validate()</span></code> always checks every assay’s aligned fields and numeric
+matrix. <code class="docutils literal notranslate"><span class="pre">require_common_samples</span></code> additionally requires identical sample sets;
+<code class="docutils literal notranslate"><span class="pre">require_metadata</span></code> requires project metadata for every assay sample. Both
+checks are opt-in because annotation assays may legitimately cover different
+subsets of a study.</p>
+<p><code class="docutils literal notranslate"><span class="pre">require_artifacts=True</span></code> and <code class="docutils literal notranslate"><span class="pre">require_artifact_integrity=True</span></code> are separate
+opt-in gates for external paths. The latter implies path existence and requires
+matching SHA256/size evidence for every registered artifact; it does not enforce
+an exact semantic type. Use <code class="docutils literal notranslate"><span class="pre">Artifact.validate(expected_type=...)</span></code> when an exact
+type comparison is required.</p>
+<p>For a metadata-driven sample selection, query the project table once and apply
+the resulting sample set consistently to every assay and per-sample artifact:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">case_followup</span> <span class="o">=</span> <span class="n">mtdata</span><span class="o">.</span><span class="n">query_samples</span><span class="p">(</span>
+    <span class="s2">"group == 'case'"</span><span class="p">,</span>
+    <span class="n">missing</span><span class="o">=</span><span class="s2">"raise"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">query_samples</span></code> uses pandas’ explicit query grammar and supports <code class="docutils literal notranslate"><span class="pre">&#64;name</span></code>
+variables through <code class="docutils literal notranslate"><span class="pre">local_dict</span></code>. It records both the query and selected count in
+project provenance. Use <code class="docutils literal notranslate"><span class="pre">missing=&quot;raise&quot;</span></code> when all assays must contain every
+selected sample; the default <code class="docutils literal notranslate"><span class="pre">&quot;ignore&quot;</span></code> keeps assays with legitimate subsets.
+<code class="docutils literal notranslate"><span class="pre">mtdata.obs</span></code> and <code class="docutils literal notranslate"><span class="pre">mtdata.obs_names</span></code> are MuData-style aliases for the project
+sample table and deterministic union of sample IDs.
+Use <code class="docutils literal notranslate"><span class="pre">mtdata.copy()</span></code> when a complete independent project is needed. It deep-copies
+assays, metadata, artifacts and <code class="docutils literal notranslate"><span class="pre">uns</span></code>, while retaining artifact paths as
+references rather than copying large files.</p>
+</section>
+<section id="persistence">
+<h2>Persistence<a class="headerlink" href="#persistence" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">tv.io.save_tdata</span></code> / <code class="docutils literal notranslate"><span class="pre">save_mtdata</span></code> write a directory of TSV files plus a JSON
+manifest — readable by other tools, diffable in git, and safe to load from an
+untrusted source. <code class="docutils literal notranslate"><span class="pre">load_tdata</span></code> / <code class="docutils literal notranslate"><span class="pre">load_mtdata</span></code> bring them back. For an in-memory
+portable payload, <code class="docutils literal notranslate"><span class="pre">tdata.to_dict()</span></code> and <code class="docutils literal notranslate"><span class="pre">mtdata.to_dict()</span></code> are also JSON-safe:
+result DataFrames, Series and NumPy arrays under <code class="docutils literal notranslate"><span class="pre">uns</span></code> (including
+<code class="docutils literal notranslate"><span class="pre">mtdata.tables</span></code>) retain their types through <code class="docutils literal notranslate"><span class="pre">from_dict()</span></code>.</p>
+<p>Open project bundles have two explicit artifact modes.
+<code class="docutils literal notranslate"><span class="pre">tv.io.write_project_bundle(project,</span> <span class="pre">path,</span> <span class="pre">bundle_mode=&quot;metadata-only&quot;)</span></code> keeps
+artifact metadata but does not copy payloads; artifact paths are redacted labels,
+not portable references. <code class="docutils literal notranslate"><span class="pre">bundle_mode=&quot;self-contained&quot;</span></code> copies payloads under
+<code class="docutils literal notranslate"><span class="pre">artifacts/</span></code>, records payload integrity and verifies existing artifact checksums.
+The legacy <code class="docutils literal notranslate"><span class="pre">include_artifacts</span></code> flag remains accepted. Reload with
+<code class="docutils literal notranslate"><span class="pre">tv.io.read_project_bundle(path)</span></code> and compare assays, tables, relations,
+provenance and artifact integrity after moving the bundle.</p>
+</section>
+<section id="anndata-and-mudata">
+<h2>AnnData and MuData<a class="headerlink" href="#anndata-and-mudata" title="Link to this heading">#</a></h2>
+<p>Install the optional extra from the checkout root with
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">'.[scverse]'</span></code> to interchange with the scverse ecosystem.
+Public package index is not active yet. <code class="docutils literal notranslate"><span class="pre">pp</span></code> and the analysis namespaces also accept
+AnnData directly: pass an AnnData, get AnnData (or in-place updates) back. The
+worked notebook is
+<a class="reference internal" href="../tutorials/interop.html"><span class="std std-doc">AnnData, MuData and cross-assay association</span></a>.</p>
+<!-- docs-test: skip (needs thetaverse[scverse]; covered by the tutorial notebook) -->
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">adata</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">to_anndata</span><span class="p">(</span><span class="n">tdata</span><span class="p">)</span>
+<span class="n">adata</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">pp</span><span class="o">.</span><span class="n">relative_abundance</span><span class="p">(</span><span class="n">adata</span><span class="p">)</span>
+<span class="n">tv</span><span class="o">.</span><span class="n">diversity</span><span class="o">.</span><span class="n">alpha_diversity</span><span class="p">(</span><span class="n">adata</span><span class="p">,</span> <span class="n">metric</span><span class="o">=</span><span class="s2">"shannon"</span><span class="p">)</span>
+
+<span class="n">mdata</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">to_mudata</span><span class="p">(</span><span class="n">mtdata</span><span class="p">)</span>
+<span class="n">tv</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">write_h5ad</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="s2">"taxa.h5ad"</span><span class="p">)</span>
+<span class="n">tv</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">write_h5mu</span><span class="p">(</span><span class="n">mtdata</span><span class="p">,</span> <span class="s2">"study.h5mu"</span><span class="p">)</span>
+<span class="c1"># Optional CSR hand-off for scverse methods on sparse-like profiles.</span>
+<span class="n">adata_sparse</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">to_anndata</span><span class="p">(</span><span class="n">tdata</span><span class="p">,</span> <span class="n">sparse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">assay_type</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code> and provenance live under <code class="docutils literal notranslate"><span class="pre">uns[&quot;thetaverse&quot;]</span></code>. See
+<a class="reference internal" href="interop.html"><span class="doc">Interop</span></a> for the field mapping.</p>
+</section>
+<section id="cross-assay-association">
+<h2>Cross-assay association<a class="headerlink" href="#cross-assay-association" title="Link to this heading">#</a></h2>
+<p>When a project holds several annotation tables over the same samples, ask
+whether their sample relationships agree. That is the analysis-level reason
+<code class="docutils literal notranslate"><span class="pre">MuThetaData</span></code> exists:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">mtdata</span> <span class="o">=</span> <span class="n">tv</span><span class="o">.</span><span class="n">datasets</span><span class="o">.</span><span class="n">toy_mtdata</span><span class="p">()</span>
+<span class="n">tv</span><span class="o">.</span><span class="n">integrate</span><span class="o">.</span><span class="n">correlate_tdata</span><span class="p">(</span><span class="n">mtdata</span><span class="p">,</span> <span class="s2">"taxonomy"</span><span class="p">,</span> <span class="s2">"arg"</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s2">"mantel"</span><span class="p">,</span> <span class="n">permutations</span><span class="o">=</span><span class="mi">99</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">mtdata</span><span class="o">.</span><span class="n">uns</span><span class="p">[</span><span class="s2">"assay_association"</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>Procrustes uses the same calling convention on any two assays
+(<code class="docutils literal notranslate"><span class="pre">tv.integrate.procrustes(mtdata,</span> <span class="pre">left=&quot;taxonomy&quot;,</span> <span class="pre">right=&quot;arg&quot;)</span></code>).</p>
+</section>
+<section id="next">
+<h2>Next<a class="headerlink" href="#next" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../api/core.html"><span class="doc">Core contracts</span></a> — every class and function</p></li>
+<li><p><a class="reference internal" href="quickstart.html"><span class="doc">Community quickstart</span></a> — the analysis path over a <code class="docutils literal notranslate"><span class="pre">ThetaData</span></code></p></li>
+<li><p><a class="reference internal" href="recipes/annotation.html"><span class="doc">Reading annotation output</span></a> — loading tool output into this model</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="cheatsheet_data.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Data &amp; I/O Cheatsheet</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="thetaspec.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">ThetaSpec 1.0: entities, relations, evidence and lineage</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#assay-types-and-result-keys">Assay types and result keys</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#thetadata">ThetaData</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#muthetadata">MuThetaData</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#persistence">Persistence</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anndata-and-mudata">AnnData and MuData</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cross-assay-association">Cross-assay association</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#next">Next</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By ThetaVerse developers
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, ThetaVerse developers.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer"><div class="tv-footer">
+  <div class="tv-footer__grid">
+    <div class="tv-footer__brand">
+      <a class="tv-footer__logo" href="../index.html"><img src="../_static/thetaverse-reference-lockup.png" alt="ThetaVerse" width="211" height="44"></a>
+      <p>Relation-aware, provenance-preserving MAG analysis on the dev line.</p>
+      <p class="tv-footer__meta"><span class="tv-badge">Dev channel</span> Python 3.12</p>
+    </div>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-learn">
+      <h2 id="tv-footer-learn">Learn</h2>
+      <a href="../install.html">Installation</a>
+      <a href="../tutorials/mag/index.html">MAG notebook tutorial</a>
+      <a href="../tutorials/index.html">All tutorials</a>
+      <a href="index.html">How-to guides</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-reference">
+      <h2 id="tv-footer-reference">Reference</h2>
+      <a href="../api/index.html">API</a>
+      <a href="#">Data objects</a>
+      <a href="thetaspec.html">ThetaSpec</a>
+      <a href="../troubleshooting/index.html">Troubleshooting</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-project">
+      <h2 id="tv-footer-project">Project</h2>
+      <a href="../developer/index.html">Development</a>
+      <a href="../changelog/index.html">Changelog</a>
+      <a href="evidence.html">Evidence limits</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse">source repository</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-community">
+      <h2 id="tv-footer-community">Community</h2>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/issues">Issues</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/discussions">Discussions</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/blob/main/CONTRIBUTING.md">Contributing</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
+    </nav>
+  </div>
+  <div class="tv-footer__bottom">
+    <span>© 2026 ThetaVerse developers</span>
+    <span>BSD 3-Clause</span>
+  </div>
+</div>
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,462 @@
+{
+  "total": 57,
+  "problem_notebooks": [],
+  "detail": [
+    {
+      "notebook": "docs/tutorials/annotation.ipynb",
+      "code_cells": 11,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 10,
+      "image_outputs": 0
+    },
+    {
+      "notebook": "docs/tutorials/bakta.ipynb",
+      "code_cells": 4,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 3,
+      "image_outputs": 0
+    },
+    {
+      "notebook": "docs/tutorials/cross_cohort.ipynb",
+      "code_cells": 4,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 4,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "docs/tutorials/differential.ipynb",
+      "code_cells": 10,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 10,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "docs/tutorials/diversity.ipynb",
+      "code_cells": 9,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 9,
+      "image_outputs": 2
+    },
+    {
+      "notebook": "docs/tutorials/ecosystem/bgc-ingest.ipynb",
+      "code_cells": 1,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 1,
+      "image_outputs": 0
+    },
+    {
+      "notebook": "docs/tutorials/ecosystem/catalogue-resources.ipynb",
+      "code_cells": 1,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 1,
+      "image_outputs": 0
+    },
+    {
+      "notebook": "docs/tutorials/ecosystem/real-cohort.ipynb",
+      "code_cells": 1,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 1,
+      "image_outputs": 0
+    },
+    {
+      "notebook": "docs/tutorials/ecosystem/relational-project.ipynb",
+      "code_cells": 1,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 1,
+      "image_outputs": 0
+    },
+    {
+      "notebook": "docs/tutorials/end_to_end.ipynb",
+      "code_cells": 9,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 8,
+      "image_outputs": 3
+    },
+    {
+      "notebook": "docs/tutorials/interop.ipynb",
+      "code_cells": 7,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 6,
+      "image_outputs": 0
+    },
+    {
+      "notebook": "docs/tutorials/io.ipynb",
+      "code_cells": 9,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 8,
+      "image_outputs": 0
+    },
+    {
+      "notebook": "docs/tutorials/longitudinal.ipynb",
+      "code_cells": 5,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 5,
+      "image_outputs": 3
+    },
+    {
+      "notebook": "docs/tutorials/mag/00-start-here.ipynb",
+      "code_cells": 3,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 2,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "docs/tutorials/mag/01-quality-taxonomy.ipynb",
+      "code_cells": 7,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 6,
+      "image_outputs": 2
+    },
+    {
+      "notebook": "docs/tutorials/mag/02-abundance-comparison.ipynb",
+      "code_cells": 5,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 4,
+      "image_outputs": 3
+    },
+    {
+      "notebook": "docs/tutorials/mag/03-annotation-relations.ipynb",
+      "code_cells": 6,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 5,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "docs/tutorials/mag/04-export-reload.ipynb",
+      "code_cells": 9,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 4,
+      "image_outputs": 0
+    },
+    {
+      "notebook": "docs/tutorials/mag/05-public-mag-case.ipynb",
+      "code_cells": 9,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 8,
+      "image_outputs": 3
+    },
+    {
+      "notebook": "docs/tutorials/ml.ipynb",
+      "code_cells": 6,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 6,
+      "image_outputs": 3
+    },
+    {
+      "notebook": "docs/tutorials/network.ipynb",
+      "code_cells": 7,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 7,
+      "image_outputs": 3
+    },
+    {
+      "notebook": "docs/tutorials/objects.ipynb",
+      "code_cells": 12,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 11,
+      "image_outputs": 0
+    },
+    {
+      "notebook": "docs/tutorials/ordination.ipynb",
+      "code_cells": 8,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 8,
+      "image_outputs": 3
+    },
+    {
+      "notebook": "docs/tutorials/plot.ipynb",
+      "code_cells": 9,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 8,
+      "image_outputs": 7
+    },
+    {
+      "notebook": "docs/tutorials/preprocess.ipynb",
+      "code_cells": 11,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 11,
+      "image_outputs": 0
+    },
+    {
+      "notebook": "docs/tutorials/project.ipynb",
+      "code_cells": 6,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 6,
+      "image_outputs": 3
+    },
+    {
+      "notebook": "docs/tutorials/quickstart.ipynb",
+      "code_cells": 8,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 7,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "docs/tutorials/zeller_crc.ipynb",
+      "code_cells": 7,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 6,
+      "image_outputs": 2
+    },
+    {
+      "notebook": "tutorials/docs/Analysis-Extensions/model-repeated-visits-and-time-effects.ipynb",
+      "code_cells": 4,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 3,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "tutorials/docs/Analysis-Extensions/screen-cooccurrence-with-clr-correlations.ipynb",
+      "code_cells": 4,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 4,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "tutorials/docs/Analysis-Extensions/validate-crc-classification-across-cohorts.ipynb",
+      "code_cells": 5,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 5,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "tutorials/docs/Analysis-Extensions/validate-random-forest-classification.ipynb",
+      "code_cells": 4,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 4,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "tutorials/docs/Community-Statistics/compare-bray-curtis-pcoa-and-clr-pca.ipynb",
+      "code_cells": 9,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 9,
+      "image_outputs": 3
+    },
+    {
+      "notebook": "tutorials/docs/Community-Statistics/compare-genus-differential-abundance-tests.ipynb",
+      "code_cells": 6,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 6,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "tutorials/docs/Community-Statistics/measure-sample-and-community-diversity.ipynb",
+      "code_cells": 10,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 10,
+      "image_outputs": 2
+    },
+    {
+      "notebook": "tutorials/docs/Community-Statistics/profile-community-from-asv-counts.ipynb",
+      "code_cells": 6,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 6,
+      "image_outputs": 4
+    },
+    {
+      "notebook": "tutorials/docs/Community-Statistics/test-feature-abundance-and-phylum-enrichment.ipynb",
+      "code_cells": 11,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 11,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "tutorials/docs/Community-Statistics/zeller-2014-colorectal-cancer.ipynb",
+      "code_cells": 8,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 7,
+      "image_outputs": 2
+    },
+    {
+      "notebook": "tutorials/docs/Metagenome-Workflows/Assembly-and-MAGs/inspect-mag-quality-and-abundance.ipynb",
+      "code_cells": 5,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 4,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "tutorials/docs/Metagenome-Workflows/Assembly-and-MAGs/join-bakta-metrics-with-gtdbtk.ipynb",
+      "code_cells": 5,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 4,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "tutorials/docs/Metagenome-Workflows/Biosynthetic-Gene-Clusters/count-bgc-regions-and-product-labels.ipynb",
+      "code_cells": 3,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 2,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "tutorials/docs/Metagenome-Workflows/Functional-Profiling/audit-profile-sample-alignment.ipynb",
+      "code_cells": 4,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 3,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "tutorials/docs/Metagenome-Workflows/Functional-Profiling/import-dbcan-and-eggnog-summaries.ipynb",
+      "code_cells": 4,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 4,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "tutorials/docs/Metagenome-Workflows/Functional-Profiling/inspect-humann-pathway-tables.ipynb",
+      "code_cells": 3,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 2,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "tutorials/docs/Metagenome-Workflows/Mobile-Genetic-Elements/check-gene-element-interval-overlap.ipynb",
+      "code_cells": 3,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 2,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "tutorials/docs/Metagenome-Workflows/Read-Preparation/check-reference-workflow-resources.ipynb",
+      "code_cells": 3,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 3,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "tutorials/docs/Metagenome-Workflows/Read-Preparation/validate-paired-fastq-manifest.ipynb",
+      "code_cells": 4,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 3,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "tutorials/docs/Metagenome-Workflows/Taxonomic-Profiling/inspect-metaphlan-species-profiles.ipynb",
+      "code_cells": 3,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 2,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "tutorials/docs/Metagenome-Workflows/Taxonomic-Profiling/summarize-sample-abundance-profiles.ipynb",
+      "code_cells": 9,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 8,
+      "image_outputs": 3
+    },
+    {
+      "notebook": "tutorials/docs/MuThetaData/exchange-anndata-and-mudata.ipynb",
+      "code_cells": 4,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 3,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "tutorials/docs/MuThetaData/inspect-gene-contig-mag-evidence.ipynb",
+      "code_cells": 4,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 4,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "tutorials/docs/MuThetaData/trace-cazyme-evidence-in-a-public-mag.ipynb",
+      "code_cells": 6,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 6,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "tutorials/docs/Plotting/style-theta-ordination-composition-and-heatmaps.ipynb",
+      "code_cells": 6,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 6,
+      "image_outputs": 4
+    },
+    {
+      "notebook": "tutorials/docs/ThetaData/counts-to-community-overview.ipynb",
+      "code_cells": 8,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 8,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "tutorials/docs/ThetaData/filter-and-transform-counts.ipynb",
+      "code_cells": 13,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 13,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "tutorials/docs/ThetaData/import-abundance-and-metadata.ipynb",
+      "code_cells": 11,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 10,
+      "image_outputs": 1
+    },
+    {
+      "notebook": "tutorials/docs/ThetaData/measurement-layers-and-provenance.ipynb",
+      "code_cells": 14,
+      "unexecuted_cells": 0,
+      "error_cells": 0,
+      "cells_with_outputs": 13,
+      "image_outputs": 1
+    }
+  ]
+}

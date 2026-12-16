@@ -1,0 +1,35 @@
+{% set prefix = '../' * (pagename.count('/') + 1) %}
+<div class="tv-footer">
+  <div class="tv-footer__grid">
+    <div class="tv-footer__brand">
+      <a class="tv-footer__logo" href="{{ prefix }}docs/index.html"><img src="{{ pathto('_static/thetaverse-reference-lockup.png', 1) }}" alt="ThetaVerse" width="211" height="44"></a>
+      <p>Advanced notebook paths for metagenomics, with explicit inputs, outputs and evidence limits.</p>
+      <p class="tv-footer__meta"><span class="tv-badge">Dev channel</span> Python 3.12</p>
+    </div>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-learn">
+      <h2 id="tv-footer-learn">Learn</h2>
+      <a href="{{ prefix }}docs/install.html">Installation</a>
+      <a href="{{ prefix }}docs/tutorials/index.html">Tutorial hub</a>
+      <a href="{{ pathto('index') }}">Advanced collection</a>
+      <a href="{{ prefix }}docs/tutorials/mag/real-data-runbook.html">Real-data runbook</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-reference">
+      <h2 id="tv-footer-reference">Reference</h2>
+      <a href="{{ prefix }}docs/api/index.html">API</a>
+      <a href="{{ prefix }}docs/usage/objects.html">Data objects</a>
+      <a href="{{ prefix }}docs/usage/thetaspec.html">ThetaSpec</a>
+      <a href="{{ prefix }}docs/troubleshooting/index.html">Troubleshooting</a>
+    </nav>
+    <nav class="tv-footer__column" aria-labelledby="tv-footer-project">
+      <h2 id="tv-footer-project">Project</h2>
+      <a href="{{ prefix }}docs/developer/index.html">Development</a>
+      <a href="{{ prefix }}docs/changelog/index.html">Changelog</a>
+      <a href="{{ prefix }}docs/usage/evidence.html">Evidence limits</a>
+      <a href="https://github.com/PKU-EMBL/ThetaVerse">Source repository</a>
+    </nav>
+  </div>
+  <div class="tv-footer__bottom">
+    <span>© 2026 ThetaVerse developers</span>
+    <span>BSD 3-Clause</span>
+  </div>
+</div>

@@ -1,0 +1,517 @@
+diff --git a/docs/_static/custom.css b/docs/_static/custom.css
+index bfc703d..b11e93f 100644
+--- a/docs/_static/custom.css
++++ b/docs/_static/custom.css
+@@ -1096,6 +1096,8 @@ table.autosummary td {
+ }
+ 
+ section#thetaverse > h1,
++section#getting-started > h1,
++section#development > h1,
+ section#tutorials > h1,
+ section#how-to-guides > h1,
+ section#api-reference > h1,
+@@ -1361,6 +1363,10 @@ a.tv-card:focus-visible p {
+   line-height: 1.6;
+ }
+ 
++.tv-card ul:last-child {
++  margin-bottom: 0;
++}
++
+ .tv-card__link {
+   display: inline-block;
+   margin-top: auto;
+diff --git a/docs/api/index.md b/docs/api/index.md
+index 7d6aae8..891dc34 100644
+--- a/docs/api/index.md
++++ b/docs/api/index.md
+@@ -13,51 +13,44 @@ Public names are those listed in each namespace's `__all__`. Import the package
+ lazily with `import thetaverse as tv`; optional dependencies load when their
+ features are called.
+ 
+-ThetaVerse `dev` is preliminary and package metadata remains `0.4.0`
+-(unreleased). Public package-index and documentation-site entry points are not active yet. The
+-current tutorial is a synthetic MAG report-to-bundle path, not L4. Strain,
+-longitudinal, ML, GPU, agent, BGC and VF interfaces are extensions outside that
+-dev MAG-first path; their existing APIs are retained. Agent support is
+-machine-readable discovery and planning, not an autonomous agent. GPU is an
+-optional extension with no target-hardware performance claim.
++## Data and core
+ 
+-The reference is organised by role. Core objects and generic I/O come first,
+-followed by analysis tasks, figures and optional execution. Focused aliases share
+-the reference of their canonical task namespace. The preferred task-page
+-structure opens with usage, a minimal example, inputs and outputs, and limits;
+-{doc}`diversity`, {doc}`taxonomy`, {doc}`mag` and {doc}`datasets` are the
+-reference examples for the migration. Task pages link to the
+-[tutorial hub](../tutorials/index.md), [how-to guides](../usage/index.md) and
+-[troubleshooting](../troubleshooting/index.md).
++| Module | Role |
++| --- | --- |
++| {doc}`data` | `ThetaData`, `SparseThetaData`, `MuThetaData`, `Artifact` and aligned mappings |
++| {doc}`core` | ThetaSpec stores, measurement contracts, provenance, getters, settings and exceptions |
++| {doc}`io` | Feature tables, project discovery, persistence, integrity and interchange |
++| {doc}`pp` | Validation, filtering and transformation |
++| {doc}`datasets` | Bundled synthetic tables and multi-assay projects |
+ 
+-## Core and analysis modules
+-
+-| Group | Module | Role |
+-| --- | --- | --- |
+-| Data and core | {doc}`data` | `ThetaData`, `SparseThetaData`, `MuThetaData`, `Artifact` and aligned mappings |
+-| Data and core | {doc}`core` | ThetaSpec stores, measurement contracts, provenance, getters, settings and exceptions |
+-| Data and core | {doc}`io` | Feature tables, project discovery, persistence, integrity and interchange |
+-| Data and core | {doc}`pp` | Validation, filtering and transformation |
+-| Data and core | {doc}`datasets` | Bundled synthetic tables and multi-assay projects |
+-| Analysis | {doc}`diversity` | Alpha/beta diversity, rarefaction and group tests |
+-| Analysis | {doc}`ordination` | PCA, PCoA, NMDS, neighbour graphs and clustering |
+-| Analysis | {doc}`differential` | Abundance screens, ANCOM/ANCOM-BC and paired tests |
+-| Analysis | {doc}`taxonomy` | Taxonomic profiles, ranks and composition summaries |
+-| Analysis | {doc}`arg` | ARG readers and harmonisation; VFDB is an extension reader |
+-| Analysis | {doc}`plasmid` | Plasmid and mobile-element analysis |
+-| Analysis | {doc}`strain` | Extension: inStrain and StrainScan analysis |
+-| Analysis | {doc}`enzyme` | Functional, CAZyme, KEGG and HUMAnN annotation |
+-| Analysis | {doc}`catalogue` | Genome catalogues, GCMeta import and annotation evidence; BGC aliases are extensions |
+-| Analysis | {doc}`mag` | MAG quality, ANI, coverage and genome annotation |
+-| Analysis | {doc}`phylogeny` | Trees, iTOL export, Faith's PD and UniFrac |
+-| Analysis | {doc}`network` | Co-occurrence networks, Zi-Pi modules and clustering |
+-| Analysis | {doc}`longitudinal` | Extension: repeated-measures and time-varying models |
+-| Analysis | {doc}`ml` | Extension: classifiers, cross-cohort validation and feature importance |
+-| Analysis | {doc}`integrate` | Multi-assay persistence, association and relational projects |
+-| Figures | {doc}`pl` | Static figures, interactive backends and replayable `PlotSpec` objects |
+-| Execution | {doc}`external` | External executable and Python-package adapters |
+-| Execution | {doc}`workflows` | Resumable workflow recipes and manifests |
+-| Execution | {doc}`capabilities` | Machine-readable capability inventory and dry-run planning; no autonomous agent |
++## Analysis
++
++| Module | Role |
++| --- | --- |
++| {doc}`diversity` | Alpha/beta diversity, rarefaction and group tests |
++| {doc}`ordination` | PCA, PCoA, NMDS, neighbour graphs and clustering |
++| {doc}`differential` | Abundance screens, ANCOM/ANCOM-BC and paired tests |
++| {doc}`taxonomy` | Taxonomic profiles, ranks and composition summaries |
++| {doc}`arg` | ARG readers and harmonisation; VFDB is an extension reader |
++| {doc}`plasmid` | Plasmid and mobile-element analysis |
++| {doc}`strain` | Extension: inStrain and StrainScan analysis |
++| {doc}`enzyme` | Functional, CAZyme, KEGG and HUMAnN annotation |
++| {doc}`catalogue` | Genome catalogues, GCMeta import and annotation evidence; BGC aliases are extensions |
++| {doc}`mag` | MAG quality, ANI, coverage and genome annotation |
++| {doc}`phylogeny` | Trees, iTOL export, Faith's PD and UniFrac |
++| {doc}`network` | Co-occurrence networks, Zi-Pi modules and clustering |
++| {doc}`longitudinal` | Extension: repeated-measures and time-varying models |
++| {doc}`ml` | Extension: classifiers, cross-cohort validation and feature importance |
++| {doc}`integrate` | Multi-assay persistence, association and relational projects |
++
++## Figures and execution
++
++| Module | Role |
++| --- | --- |
++| {doc}`pl` | Static figures, interactive backends and replayable `PlotSpec` objects |
++| {doc}`external` | External executable and Python-package adapters |
++| {doc}`workflows` | Resumable workflow recipes and manifests |
++| {doc}`capabilities` | Machine-readable capability inventory and dry-run planning; no autonomous agent |
+ 
+ ## Focused aliases and extensions
+ 
+@@ -75,6 +68,29 @@ does not by itself establish L3 or L4 validation; see {doc}`../usage/evidence`.
+ | `plotting` | {doc}`pl` |
+ | `workflow` | {doc}`workflows` |
+ 
++## Reading this reference
++
++The reference is organised by role. Core objects and generic I/O come first,
++followed by analysis tasks, figures and optional execution. Focused aliases share
++the reference of their canonical task namespace. The preferred task-page
++structure opens with usage, a minimal example, inputs and outputs, and limits;
++{doc}`diversity`, {doc}`taxonomy`, {doc}`mag` and {doc}`datasets` are the
++reference examples for the migration. Task pages link to the
++[tutorial hub](../tutorials/index.md), [how-to guides](../usage/index.md) and
++[troubleshooting](../troubleshooting/index.md).
++
++<div class="tv-evidence">
++
++ThetaVerse `dev` is preliminary and package metadata remains `0.4.0`
++(unreleased). Public package-index and documentation-site entry points are not active yet. The
++current tutorial is a synthetic MAG report-to-bundle path, not L4. Strain,
++longitudinal, ML, GPU, agent, BGC and VF interfaces are extensions outside that
++dev MAG-first path; their existing APIs are retained. Agent support is
++machine-readable discovery and planning, not an autonomous agent. GPU is an
++optional extension with no target-hardware performance claim.
++
++</div>
++
+ ```{toctree}
+ :hidden:
+ :maxdepth: 1
+diff --git a/docs/developer/index.md b/docs/developer/index.md
+index 793d54d..f15ddd7 100644
+--- a/docs/developer/index.md
++++ b/docs/developer/index.md
+@@ -1,11 +1,75 @@
+ # Development
+ 
++<div class="tv-page-hero">
++  <span class="tv-kicker">Project records</span>
++  <h1>Inspect evidence limits, release records, community and changelog</h1>
++</div>
++
+ The [Framework-only plan](../design/ThetaVerse_Framework_Complete_Plan_CN.md)
+ is the current architecture and research authority. See the
+ {doc}`framework-alignment-review` for the audit and local corrections. Changes
+ must remain local until personal user review; a release checklist is not
+ authorization to push, upload, publish or deploy.
+ 
++## In this section
++
++<div class="tv-grid tv-grid--two">
++<div class="tv-card">
++<h3>Audits, gate records and handoffs</h3>
++
++- {doc}`dev-scientific-audit-2026-12-04`
++- {doc}`dev-evidence-closure-2026-12-05`
++- {doc}`dev-real-evidence-audit-2026-12-05`
++- {doc}`dev-real-mag-evidence-2026-12-05`
++- {doc}`package-site-audit-2026-12-02`
++- {doc}`gate-record`
++- {doc}`dev-handoff-2026-12-03`
++- {doc}`yuan-handoff-2026-12-02`
++- {doc}`framework-alignment-review`
++
++</div>
++<div class="tv-card">
++<h3>Release engineering</h3>
++
++- {doc}`release-candidate-dossier`
++- {doc}`reproducible-build`
++- {doc}`public-release-switches`
++- {doc}`release-readiness`
++- {doc}`release-rehearsal-0.4.0`
++- {doc}`release-runbook`
++- {doc}`supply-chain-audit`
++
++</div>
++<div class="tv-card">
++<h3>Claims and evidence framework</h3>
++
++- {doc}`Framework-only plan <../design/ThetaVerse_Framework_Complete_Plan_CN>`
++- {doc}`evidence-framework-alignment`
++- {doc}`evidence-protocols`
++- {doc}`cami-adr-reconciliation`
++- {doc}`thetaspec-freeze-decision`
++- {doc}`maturity-inventory`
++
++</div>
++<div class="tv-card">
++<h3>Community and documentation</h3>
++
++- {doc}`../community/index`
++- {doc}`documentation`
++- {doc}`../changelog/index`
++- {doc}`../external_resources`
++
++</div>
++<div class="tv-card">
++<h3>MAG evidence records</h3>
++
++- {doc}`mag-public-case-validation-2026-12-05`
++- {doc}`mag-p1a-preflight`
++- {doc}`mag-p1a-pilot-protocol`
++
++</div>
++</div>
++
+ ```{toctree}
+ :maxdepth: 1
+ :hidden:
+@@ -41,6 +105,8 @@ thetaspec-freeze-decision
+ ../design/ThetaVerse_Framework_Complete_Plan_CN
+ ```
+ 
++## Working on the package
++
+ ThetaVerse is a standard `src/`-layout package. The submission checklist lives
+ in the repository
+ [CONTRIBUTING.md](https://github.com/PKU-EMBL/ThetaVerse/blob/main/CONTRIBUTING.md).
+diff --git a/docs/get_started/index.md b/docs/get_started/index.md
+index 6ecf035..bb494bf 100644
+--- a/docs/get_started/index.md
++++ b/docs/get_started/index.md
+@@ -1,7 +1,13 @@
+ # Getting started
+ 
+-Use this section when the environment, first result or setup failure is the
+-question in front of you.
++<div class="tv-page-hero">
++  <span class="tv-kicker">First steps</span>
++  <h1>Install, run a first analysis or recover from setup errors</h1>
++  <p>
++    Use this section when the environment, first result or setup failure is the
++    question in front of you.
++  </p>
++</div>
+ 
+ | Task | Open |
+ | --- | --- |
+diff --git a/docs/index.md b/docs/index.md
+index 662fe8e..63254be 100644
+--- a/docs/index.md
++++ b/docs/index.md
+@@ -19,19 +19,15 @@
+   </div>
+ </section>
+ 
+-<div class="table-wrapper">
+-  <table>
+-    <caption>Analysis tracks and entry points</caption>
+-    <thead><tr><th>Track</th><th>What it covers</th></tr></thead>
+-    <tbody>
+-      <tr><td><a href="tutorials/mag/index.html">MAG report to bundle</a></td><td>Screen MAG quality, map taxonomy and retained-MAG abundance, relate annotation and reload the project as one bundle.</td></tr>
+-      <tr><td><a href="usage/applications/community.html">Sample and community analysis</a></td><td>Run diversity, ordination and differential abundance on a single feature table with the unit and axis kept explicit.</td></tr>
+-      <tr><td><a href="usage/objects.html">Multi-assay projects</a></td><td>Keep several assays over one sample space connected through typed entities, relations and provenance.</td></tr>
+-      <tr><td><a href="tutorials/mag/05-public-mag-case.html">Archived public MAG case</a></td><td>Trace a checksum-bound column projection of an archived public annotation; the native run and redistribution terms remain in progress.</td></tr>
+-      <tr><td><a href="usage/index.html">How-to guides</a></td><td>Find input contracts, transformations, figures, integration recipes and the evidence rules that bound a claim.</td></tr>
+-      <tr><td><a href="api/index.html">API reference</a></td><td>Look up namespaces, readers, adapters and machine-readable capability state organised by task.</td></tr>
+-    </tbody>
+-  </table>
++## Analysis tracks and entry points
++
++<div class="tv-hub-grid">
++  <a class="tv-hub-card" href="tutorials/mag/index.html"><strong>MAG report to bundle</strong><span>Screen MAG quality, map taxonomy and retained-MAG abundance, relate annotation and reload the project as one bundle.</span></a>
++  <a class="tv-hub-card" href="usage/applications/community.html"><strong>Sample and community analysis</strong><span>Run diversity, ordination and differential abundance on a single feature table with the unit and axis kept explicit.</span></a>
++  <a class="tv-hub-card" href="usage/objects.html"><strong>Multi-assay projects</strong><span>Keep several assays over one sample space connected through typed entities, relations and provenance.</span></a>
++  <a class="tv-hub-card" href="tutorials/mag/05-public-mag-case.html"><strong>Archived public MAG case</strong><span>Trace a checksum-bound column projection of an archived public annotation; the native run and redistribution terms remain in progress.</span></a>
++  <a class="tv-hub-card" href="usage/index.html"><strong>How-to guides</strong><span>Find input contracts, transformations, figures, integration recipes and the evidence rules that bound a claim.</span></a>
++  <a class="tv-hub-card" href="api/index.html"><strong>API reference</strong><span>Look up namespaces, readers, adapters and machine-readable capability state organised by task.</span></a>
+ </div>
+ 
+ <p class="tv-install-line">
+diff --git a/docs/tutorials/index.md b/docs/tutorials/index.md
+index 521702d..fe3e035 100644
+--- a/docs/tutorials/index.md
++++ b/docs/tutorials/index.md
+@@ -15,12 +15,6 @@ workflow. The repository-root
+ <a href="../../tutorials/index.html">advanced notebook collection</a> provides
+ additional material for maintainers and experienced users.
+ 
+-ThetaVerse `dev` is preliminary and package metadata remains `0.4.0`
+-(unreleased). Public package and documentation entry points are not active yet.
+-Tutorials use synthetic teaching records, archived projections or explicitly
+-attributed published-cohort data. None of those data states alone establishes
+-real-tool equivalence or biological validation.
+-
+ ## Start from your question
+ 
+ | If you… | Open |
+@@ -32,6 +26,16 @@ real-tool equivalence or biological validation.
+ | need to preserve a project | {doc}`mag/04-export-reload` or {doc}`project` |
+ | hit a failure | {doc}`troubleshooting <../troubleshooting/index>` before changing the analysis |
+ 
++<div class="tv-evidence">
++
++ThetaVerse `dev` is preliminary and package metadata remains `0.4.0`
++(unreleased). Public package and documentation entry points are not active yet.
++Tutorials use synthetic teaching records, archived projections or explicitly
++attributed published-cohort data. None of those data states alone establishes
++real-tool equivalence or biological validation.
++
++</div>
++
+ ## MAG report-to-bundle path
+ 
+ The first five notebooks share one synthetic fixture universe and one data
+@@ -76,6 +80,7 @@ Choose the guide that matches the object or result in front of you.
+ | --- | --- |
+ | Counts and communities | {doc}`quickstart`, {doc}`preprocess`, {doc}`diversity`, {doc}`ordination`, {doc}`differential`, {doc}`network` |
+ | Objects and exchange | {doc}`objects`, {doc}`io`, {doc}`project`, {doc}`interop`, {doc}`annotation`, {doc}`bakta` |
++| The whole downstream chain on one object | {doc}`end_to_end` |
+ | Plots and stored results | {doc}`plot` |
+ | Models and repeated measurements | {doc}`ml`, {doc}`longitudinal` |
+ | Published cohort patterns | {doc}`zeller_crc`, {doc}`cross_cohort` |
+diff --git a/docs/usage/index.md b/docs/usage/index.md
+index df29ca1..c2cc8b3 100644
+--- a/docs/usage/index.md
++++ b/docs/usage/index.md
+@@ -23,13 +23,17 @@
+ | Make figures from stored results | {doc}`visualization` |
+ | Work with several assays | {doc}`objects`, {doc}`interop` |
+ | Use typed entities, evidence and lineage | {doc}`thetaspec` |
++| Learn how the namespaces fit together | {doc}`grammar` |
++| Read what ThetaVerse is for | {doc}`principles` |
++| Consult the performance scaling page | {doc}`benchmarks` |
+ | Export and reload a project | {doc}`../tutorials/mag/04-export-reload` |
+ | Bring your own MAG reports | {doc}`../tutorials/mag/real-data-runbook` |
+ | Run optional upstream tools | {doc}`execution` |
+ | Import GCMeta and compare genome catalogues | {doc}`gcmeta-catalogues`, {doc}`gcmeta-validation` |
+ | Configure dependencies and backends | {doc}`environments` |
+ 
+-For short examples, use the {doc}`cheatsheet` or {doc}`recipes/index`.
++For short examples, use the {doc}`analysis cheatsheet <cheatsheet>`, the
++{doc}`data and I/O cheatsheet <cheatsheet_data>` or {doc}`recipes/index`.
+ Public names and generated reference pages are in {doc}`../api/index`.
+ For format and adapter boundaries, use {doc}`../ecosystem/index`.
+ If a task fails, start with {doc}`../troubleshooting/index`.
+diff --git a/tests/test_docs.py b/tests/test_docs.py
+index 23551bd..9aeb9de 100644
+--- a/tests/test_docs.py
++++ b/tests/test_docs.py
+@@ -343,8 +343,8 @@ def test_editorial_layout_contracts() -> None:
+     how_to = (DOCS / "usage" / "index.md").read_text(encoding="utf-8")
+     assert 'class="tv-page-hero"' in how_to
+     docs_home = (DOCS / "index.md").read_text(encoding="utf-8")
+-    assert "<caption>Analysis tracks and entry points</caption>" in docs_home
+-    assert docs_home.count("<tr><td><a href=") == 6
++    assert "Analysis tracks and entry points" in docs_home
++    assert docs_home.count('class="tv-hub-card"') == 6
+     assert "MAG report to bundle" in docs_home
+     assert "python -m pip install" in docs_home
+     assert "not L4 or public-data" in docs_home
+diff --git a/tests/test_site_navigation.py b/tests/test_site_navigation.py
+index 2953a0f..4b945d3 100644
+--- a/tests/test_site_navigation.py
++++ b/tests/test_site_navigation.py
+@@ -4,6 +4,7 @@ from __future__ import annotations
+ 
+ import importlib.util
+ import json
++import posixpath
+ import re
+ from html import escape
+ from pathlib import Path
+@@ -339,3 +340,136 @@ def test_built_site_docs_highlight_is_unique_and_well_targeted() -> None:
+             for items in sections:
+                 assert len(items) == 1, (rel, items)
+                 assert items[0][1] == expected, (rel, items[0][1])
++
++
++# The sidebar shows six sections only, so a section landing is the one index of
++# its own pages. A child that only the hidden toctree reaches can be found by
++# nothing but previous/next paging.
++SECTION_LANDINGS = (
++    "get_started/index.md",
++    "tutorials/index.md",
++    "usage/index.md",
++    "api/index.md",
++    "developer/index.md",
++)
++_TOCTREE_BLOCK = re.compile(r"^```\{toctree\}[ \t]*\n.*?^```", re.S | re.M)
++
++
++def _toctree_blocks(text: str) -> list[tuple[list[str], bool]]:
++    """Every toctree directive of a page as (entries, hidden)."""
++    blocks: list[tuple[list[str], bool]] = []
++    for match in _TOCTREE_BLOCK.finditer(text):
++        entries: list[str] = []
++        hidden = False
++        for line in match.group(0).splitlines()[1:]:
++            stripped = line.strip()
++            if stripped.startswith(":"):
++                hidden = hidden or stripped == ":hidden:"
++            elif stripped and stripped != "```":
++                entries.append(stripped)
++        blocks.append((entries, hidden))
++    return blocks
++
++
++def _target(entry: str) -> str:
++    if entry.endswith(">") and "<" in entry:
++        return entry[entry.rindex("<") + 1:-1].strip()
++    return entry
++
++
++def _hidden_children(docname: str) -> list[str]:
++    text = (DOCS / docname).read_text(encoding="utf-8")
++    return [_target(entry) for entries, hidden in _toctree_blocks(text) if hidden for entry in entries]
++
++
++def test_section_landings_link_every_hidden_toctree_child() -> None:
++    for docname in SECTION_LANDINGS:
++        text = (DOCS / docname).read_text(encoding="utf-8")
++        children = _hidden_children(docname)
++        assert children, docname
++        body = _TOCTREE_BLOCK.sub("", text)
++        missing = [
++            child
++            for child in children
++            if not any(token in body for token in (f"`{child}`", f"({child})", f"({child}.md)", f"<{child}>"))
++        ]
++        assert not missing, f"{docname} hides these pages from its own body: {missing}"
++
++
++def test_built_section_landings_link_every_child() -> None:
++    root = WEBSITE / "dist" / "docs"
++    if not (root / "index.html").is_file():
++        pytest.skip("build website/dist before running the built-site landing gate")
++    for docname in SECTION_LANDINGS:
++        page = (root / docname).with_suffix(".html").read_text(encoding="utf-8")
++        # Only the on-screen article counts: the sidebar, the print-only table of
++        # contents and the footer all carry links that a reader cannot use here.
++        start = page.find('class="bd-article"')
++        assert start > 0, f"no article marker in built {docname}"
++        end = page.find("prev-next-footer", start)
++        if end < 0:  # tolerate a theme rename without widening what the gate proves
++            end = page.find("<footer", start)
++        assert end > start, f"no article end marker in built {docname}"
++        article = page[start:end]
++        missing = [
++            child
++            for child in _hidden_children(docname)
++            if f'href="{posixpath.normpath(child + ".html")}"' not in article
++        ]
++        assert not missing, f"built {docname} does not link {missing}"
++
++
++def _slug(title: str) -> str:
++    return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
++
++
++def test_hero_pages_keep_one_visible_title() -> None:
++    # A hero page carries two H1 elements: the document title that navigation
++    # and search use, and the statement in the hero. Exactly one is visible, and
++    # the hidden one is picked by the title's section id, so a renamed title
++    # would silently show both.
++    css = (DOCS / "_static" / "custom.css").read_text(encoding="utf-8")
++    hidden_ids = set(re.findall(r"section#([a-z0-9-]+) > h1", css))
++    hero_pages = []
++    for path in sorted(DOCS.rglob("*.md")):
++        text = path.read_text(encoding="utf-8")
++        if "tv-page-hero" in text or 'class="tv-hero"' in text:
++            hero_pages.append((path, text))
++    assert len(hero_pages) >= 6
++    for path, text in hero_pages:
++        title = re.search(r"^# (.+)$", text, re.M).group(1).strip()
++        assert _slug(title) in hidden_ids, path
++        hero = re.search(r'<(div|section) class="tv-(?:page-)?hero"[^>]*>(.*?)</\1>', text, re.S)
++        assert hero, path
++        assert hero.group(2).count("<h1") == 1, path
++
++
++def test_api_index_lists_each_module_once_in_role_groups() -> None:
++    text = (DOCS / "api" / "index.md").read_text(encoding="utf-8")
++    assert "| Group | Module | Role |" not in text
++    modules = [
++        re.search(r"`([^`]+)`", row).group(1)
++        for row in re.findall(r"^\| (\{doc\}`[^`]+`) \| .+ \|$", text, re.M)
++    ]
++    assert modules
++    listed = [_target(entry) for entries, _ in _toctree_blocks(text) for entry in entries]
++    assert sorted(modules) == sorted(listed)
++    assert len(set(modules)) == len(modules)
++    assert re.findall(r"^## (.+)$", text, re.M)[:4] == [
++        "Data and core",
++        "Analysis",
++        "Figures and execution",
++        "Focused aliases and extensions",
++    ]
++
++
++def test_development_landing_groups_its_records_in_cards() -> None:
++    css = (DOCS / "_static" / "custom.css").read_text(encoding="utf-8")
++    assert ".tv-grid--two {" in css
++    assert ".tv-card ul:last-child {" in css
++    text = (DOCS / "developer" / "index.md").read_text(encoding="utf-8")
++    assert '<div class="tv-grid tv-grid--two">' in text
++    assert text.count('<div class="tv-card">') == 5
++    # A Markdown heading inside a raw card becomes a Sphinx section, and the
++    # card markup then interleaves with the section markup. Titles stay raw.
++    assert not re.search(r'<div class="tv-card">\n\n#{1,6} ', text)

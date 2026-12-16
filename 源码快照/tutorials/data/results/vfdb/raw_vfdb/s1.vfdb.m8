@@ -1,0 +1,4 @@
+s1_q01	VFG000123	72.5	1e-80	145.1	VFG000123(gb|WP_000111222) (fimA) type 1 fimbriae major subunit [Type 1 fimbriae (VF0221) - Adherence (VFC0001)] [Escherichia coli K-12]
+s1_q02	VFG000124	50.6	1e-40	406.5	VFG000124(gb|WP_000111223) (fimH) type 1 fimbriae adhesin [Type 1 fimbriae (VF0221) - Adherence (VFC0001)] [Escherichia coli K-12]
+s1_q03	VFG000777	78.6	1e-30	165.0	VFG000777(gb|WP_000222333) (hlyA) hemolysin A [Hemolysin (VF0342) - Exotoxin (VFC0235)] [Escherichia coli K-12]
+s1_q04	VFG000999	80.1	1e-20	350.8	VFG000999(gb|WP_000333444) (entB) enterobactin synthase [Enterobactin (VF0228) - Nutritional/Metabolic factor (VFC0272)] [Escherichia coli K-12]

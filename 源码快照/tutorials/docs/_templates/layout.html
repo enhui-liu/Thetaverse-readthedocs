@@ -1,0 +1,16 @@
+{% extends "!layout.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  <meta name="theme-color" content="#faf8f8">
+  <meta name="description" content="ThetaVerse tutorials connect metagenomic measurements, annotations, relations and provenance through executable notebook paths.">
+  <link rel="canonical" href="https://thetaverse-readthedocs.readthedocs.io/en/latest/tutorials/{{ pagename }}.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ title|striptags|e }}">
+  <meta property="og:description" content="ThetaVerse tutorials connect metagenomic measurements, annotations, relations and provenance through executable notebook paths.">
+  <meta property="og:url" content="https://thetaverse-readthedocs.readthedocs.io/en/latest/tutorials/{{ pagename }}.html">
+  <meta property="og:image" content="https://thetaverse-readthedocs.readthedocs.io/en/latest/_static/thetaverse-reference-lockup.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ title|striptags|e }}">
+  <meta name="twitter:description" content="ThetaVerse tutorials connect metagenomic measurements, annotations, relations and provenance through executable notebook paths.">
+{% endblock %}
