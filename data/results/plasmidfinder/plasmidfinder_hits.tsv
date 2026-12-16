@@ -1,0 +1,11 @@
+sample	database	plasmid	identity	coverage	contig_name	positions_in_contig	position_in_ref	accession	note	hit_id	source_file
+s1	enterobacteriaceae	IncFIB(AP001918)	100.0	1.0	contig1	1..682	1..682	AP001918		hit1	/raw/s1/data.json
+s1	enterobacteriaceae	IncFIB(AP001918)	99.2	1.0	contig2	1..682	1..682	AP001918		hit2	/raw/s1/data.json
+s1	enterobacteriaceae	IncX1	95.5	0.98	contig3	1..682	1..682	EU370913		hit3	/raw/s1/data.json
+s2	enterobacteriaceae	IncFIB(AP001918)	88.0	0.95	contig1	1..682	1..682	AP001918		hit4	/raw/s2/data.json
+s3	enterobacteriaceae	IncI2	97.4	0.99	contig1	1..682	1..682	AP004855		hit5	/raw/s3/data.json
+s3	enterobacteriaceae	Col156	99.9	1.0	contig2	1..682	1..682	JX140654		hit6	/raw/s3/data.json
+s4	enterobacteriaceae	IncX1	92.3	0.97	contig1	1..682	1..682	EU370913		hit7	/raw/s4/data.json
+s5	enterobacteriaceae	IncFIB(AP001918)	96.1	0.98	contig1	1..682	1..682	AP001918		hit8	/raw/s5/data.json
+s5	enterobacteriaceae	IncI2	90.8	0.96	contig2	1..682	1..682	AP004855		hit9	/raw/s5/data.json
+s6	enterobacteriaceae	Col156	98.2	0.99	contig1	1..682	1..682	JX140654		hit10	/raw/s6/data.json

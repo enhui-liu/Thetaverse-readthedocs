@@ -1,0 +1,46 @@
+{
+  "assembly_accession": "GCA_016722045.1",
+  "organism_as_deposited": "Candidatus Opimibacter skivensis",
+  "biosample": "SAMN16426457",
+  "bioproject": "PRJNA629478",
+  "study_doi": "10.1038/s41467-021-22203-2",
+  "scope": "Column projections of an archived ThetaVerse annotation run on a single public MAG.",
+  "archived_counts": {
+    "n_contigs": 35,
+    "n_genes": 4856,
+    "passing_domains": 458,
+    "cazyme_genes": 140,
+    "cazyme_families": 65,
+    "gene_family_pairs": 157
+  },
+  "recorded_native_sha256": {
+    "genome": "60879c3761e79c2a15ccb01da4848bb9ebd295d0935d8378c623cbe264cec079",
+    "gff": "85dfd1f5ed9b2f33037e158a85550d8443d99e5fc99a95ff7063f2ff48f75eb3",
+    "proteins": "8d29fef8ef20d6b2f7d1036febc21e6f40f2bdc719e05d815eb6a72dccdf9549",
+    "domains": "4a4821096099f3ea88ed81cc469abaed17844809f289330bbcbf989dbe3972ee",
+    "database": "396c791fb13defab152864d8046687ef03b492937ec6f9bbab008bc77cbaa7a5"
+  },
+  "fixture_sha256": {
+    "annotated_loci.tsv": "34bd158d0eac10bb0da599b1825b7689f2a1d93ea44932f37e1c346ef0fe5e0d",
+    "contigs.tsv": "df21d08d62234f0e5426446dbdd2311b1c383e346387e58807b891aec81dd0fb",
+    "domain_hits.tsv": "2a952ededd6fadb8b4b37edfe2e940264f1cc6dec9406c9be31f54a156707afc"
+  },
+  "recorded_tools": {
+    "gene_tool_version": "Prodigal 2.6.3",
+    "domain_tool_version": "# HMMER 3.4 (Aug 2023); http://hmmer.org/",
+    "database_version": "db_v5-2_9-13-2025"
+  },
+  "recorded_parameters": {
+    "gene_call": {
+      "mode": "meta",
+      "mask_gaps": true,
+      "translation_table": 11
+    },
+    "domain_search": {
+      "cpu": 2,
+      "full_sequence_reporting_evalue": 1e-15,
+      "domain_reporting_evalue": 1e-15,
+      "program": "hmmsearch"
+    }
+  }
+}

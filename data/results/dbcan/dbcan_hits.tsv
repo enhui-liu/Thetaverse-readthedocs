@@ -1,0 +1,24 @@
+sample	query	family	class	coverage	tool	source_file	raw_annotation	score
+s1	s1_00001	GH13	GH	0.91	overview	/runs/s1/overview.tsv	GH13	
+s1	s1_00002	GH13	GH	0.88	hmmer	/runs/s1/hmmer.out	GH13.hmm	
+s1	s1_00003	GT2	GT		diamond	/runs/s1/diamond.out	gb|ACD12345.1|GT2	312
+s1	s1_00004	CE4	CE	0.72	overview	/runs/s1/overview.tsv	CE4	
+s1	s1_00005	AA3	AA	0.66	hmmer	/runs/s1/hmmer.out	AA3.hmm	
+s2	s2_00001	GH2	GH	0.95	overview	/runs/s2/overview.tsv	GH2	
+s2	s2_00002	PL1	PL	0.6	overview	/runs/s2/overview.tsv	PL1	
+s2	s2_00002	PL1	PL		hmmer	/runs/s2/hmmer.out	PL1.hmm	
+s2	s2_00003	GT4	GT		diamond	/runs/s2/diamond.out	gb|ACD12345.1|GT4	312
+s3	s3_00001	GH43	GH	0.83	overview	/runs/s3/overview.tsv	GH43	
+s3	s3_00002	GH43	GH	0.79	hmmer	/runs/s3/hmmer.out	GH43.hmm	
+s3	s3_00003	CBM6	CBM	0.55	overview	/runs/s3/overview.tsv	CBM6	
+s3	s3_00004	GH13	GH	0.71	overview	/runs/s3/overview.tsv	GH13	
+s4	s4_00001	PL9	PL	0.68	overview	/runs/s4/overview.tsv	PL9	
+s4	s4_00002	GT2	GT		diamond	/runs/s4/diamond.out	gb|ACD12345.1|GT2	312
+s4	s4_00003	GH2	GH	0.9	hmmer	/runs/s4/hmmer.out	GH2.hmm	
+s5	s5_00001	CE4	CE	0.77	overview	/runs/s5/overview.tsv	CE4	
+s5	s5_00002	GH43	GH	0.81	overview	/runs/s5/overview.tsv	GH43	
+s5	s5_00003	AA3	AA		diamond	/runs/s5/diamond.out	gb|ACD12345.1|AA3	312
+s5	s5_00004	GH13	GH	0.85	hmmer	/runs/s5/hmmer.out	GH13.hmm	
+s5	s5_00005	PL1	PL	0.58	overview	/runs/s5/overview.tsv	PL1	
+s6	s6_00001	GT4	GT	0.74	overview	/runs/s6/overview.tsv	GT4	
+s6	s6_00002	CBM6	CBM	0.62	hmmer	/runs/s6/hmmer.out	CBM6.hmm	
