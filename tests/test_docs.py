@@ -355,11 +355,16 @@ def test_readthedocs_config_is_valid_and_installs_the_package() -> None:
     assert config["sphinx"]["configuration"] == "docs/conf.py"
 
     installs = config["python"]["install"]
-    paths = [entry for entry in installs if entry.get("path") == "."]
-    assert paths, ".readthedocs.yaml must pip-install the package itself"
-    assert "docs" in paths[0].get("extra_requirements", []), (
-        ".readthedocs.yaml must install the [docs] extra"
+    requirements = [entry["requirements"] for entry in installs if "requirements" in entry]
+    assert len(requirements) == 1
+    requirements_path = REPO / requirements[0]
+    lines = requirements_path.read_text(encoding="utf-8").splitlines()
+    constraints = [line.split(maxsplit=1)[1] for line in lines if line.startswith("-c ")]
+    assert len(constraints) == 1
+    assert (requirements_path.parent / constraints[0]).resolve() == (
+        REPO / "constraints/python312-stable.txt"
     )
+    assert ".[full,docs]" in lines
 
 
 def test_docs_extra_is_declared_in_pyproject() -> None:

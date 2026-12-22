@@ -80,9 +80,10 @@ job. Only the wheel and sdist are sent to package index.
 
 ## documentation hosting and Pixi
 
-documentation hosting cannot directly consume the CI constraints file. Its
-`post_install` job runs `.github/scripts/check_constraint_drift.py` and fails
-when an active stable pin is missing or drifted.
+Read the Docs installs `.[full,docs]` through `docs/requirements-rtd.txt`,
+which applies `constraints/python312-stable.txt` during dependency resolution.
+Its `post_install` job runs `.github/scripts/check_constraint_drift.py` and
+fails when an active stable pin is missing or drifted.
 
 `pixi.lock` remains an explicit blocker. Pixi 0.59.0 was installed and lock
 regeneration was attempted with `PIXI_OVERRIDE_PLATFORM=linux-64`, with and

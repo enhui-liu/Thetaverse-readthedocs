@@ -7,8 +7,7 @@ build:
   tools:
     python: "3.12"
   jobs:
-    # RTD's pip install step cannot consume the CI constraints file directly.
-    # Fail closed after installation if any active stable pin has drifted.
+    # Fail closed if any active stable pin is missing or has drifted.
     post_install:
       - python "$READTHEDOCS_REPOSITORY_PATH/.github/scripts/check_constraint_drift.py" --constraints "$READTHEDOCS_REPOSITORY_PATH/constraints/python312-stable.txt"
 
@@ -19,11 +18,5 @@ sphinx:
 
 python:
   install:
-    # autodoc imports the package to read docstrings and the notebooks import
-    # it to run, so ThetaVerse itself must be installed — with the optional
-    # stack, because tutorials exercise plotting and machine learning.
-    - method: pip
-      path: .
-      extra_requirements:
-        - full
-        - docs
+    # Install the package and documentation stack under the CI constraints.
+    - requirements: docs/requirements-rtd.txt
