@@ -188,7 +188,8 @@ intersphinx_mapping = {
     "matplotlib": ("https://matplotlib.org/stable/", None),
     "sklearn": ("https://scikit-learn.org/stable/", None),
 }
-if os.environ.get("THETAVERSE_DOCS_OFFLINE") == "1":
+# Keep strict hosted builds independent of third-party inventory availability.
+if os.environ.get("READTHEDOCS") == "True" or os.environ.get("THETAVERSE_DOCS_OFFLINE") == "1":
     intersphinx_mapping = {}
 
 

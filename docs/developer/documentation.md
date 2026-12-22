@@ -151,9 +151,10 @@ no external site code, copy, graphics, data or domain assumptions are copied.
 Display font names are preferences with system fallbacks, not a claim that those
 fonts are self-hosted. The footer template lives in `docs/_templates/`. Changes
 to it affect every page and require desktop and mobile checks in addition to the
-strict build. The strict documentation test
-sets `THETAVERSE_DOCS_OFFLINE=1` explicitly, disabling external intersphinx
-fetches so a remote inventory outage cannot masquerade as a content regression.
+strict build. Read the Docs (`READTHEDOCS=True`) and the strict documentation
+test (`THETAVERSE_DOCS_OFFLINE=1`) skip external Intersphinx inventories so
+third-party outages cannot fail the build. Both treat warnings as errors.
+Local builds fetch inventories by default to link to external API references.
 `docs/_static/site.js` adds accessible names to Sphinx-generated sidebar
 disclosure summaries and includes visible search shortcut text in search-button
 accessible names; keep it progressive and avoid moving core content into

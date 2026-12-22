@@ -353,6 +353,7 @@ def test_readthedocs_config_is_valid_and_installs_the_package() -> None:
     config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
     assert config["version"] == 2
     assert config["sphinx"]["configuration"] == "docs/conf.py"
+    assert config["sphinx"]["fail_on_warning"] is True
 
     installs = config["python"]["install"]
     requirements = [entry["requirements"] for entry in installs if "requirements" in entry]
@@ -365,6 +366,17 @@ def test_readthedocs_config_is_valid_and_installs_the_package() -> None:
         REPO / "constraints/python312-stable.txt"
     )
     assert ".[full,docs]" in lines
+
+
+def test_readthedocs_skips_external_inventories(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A third-party inventory outage must not break the strict hosted build."""
+    pytest.importorskip("sphinx", reason="the docs extra is not installed")
+    monkeypatch.delenv("THETAVERSE_DOCS_OFFLINE", raising=False)
+    monkeypatch.delenv("READTHEDOCS", raising=False)
+    assert "scipy" in runpy.run_path(str(CONF_PY))["intersphinx_mapping"]
+
+    monkeypatch.setenv("READTHEDOCS", "True")
+    assert runpy.run_path(str(CONF_PY))["intersphinx_mapping"] == {}
 
 
 def test_docs_extra_is_declared_in_pyproject() -> None:
