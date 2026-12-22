@@ -1,0 +1,1446 @@
+/* ThetaVerse documentation pages. The --tv-* tokens carry the brand palette
+   of the logo for the pages of both documentation trees. The theme remains
+   responsible for the layout of the header, the two sidebars, the article and
+   the navigation; this file only colours that layout and styles the footer. */
+
+@font-face {
+  font-family: "Bitter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/bitter-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Bitter";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/bitter-italic-latin.woff2") format("woff2");
+}
+
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --tv-canvas: #ffffff;
+  --tv-raised: #ffffff;
+  --tv-soft: #faf8f8;
+  --tv-accent-soft: #f5eeed;
+  --tv-main: #363032;
+  --tv-strong: #211b1d;
+  --tv-muted: #54494c;
+  --tv-accent: #682527;
+  --tv-accent-hover: #4e1b1d;
+  --tv-accent-contrast: #ffffff;
+  --tv-line: #e4d6d5;
+  --tv-line-strong: #bea1a2;
+  --tv-success: #397258;
+  --tv-warning: #936a29;
+  --tv-danger: #a83141;
+  --tv-sidebar: #faf8f8;
+  --tv-code-canvas: #211b1d;
+  --tv-code-main: #f6eeee;
+  --tv-code-keyword: #204a87;
+  --tv-code-string: #2f6b2f;
+  --tv-code-number: #0000cf;
+  --tv-code-name: #363032;
+  --tv-code-comment: #746b6e;
+  --tv-code-operator: #8a3b00;
+  --tv-code-decorator: #5c35cc;
+  --tv-code-attribute: #7a5c00;
+  --tv-code-exception: #a40000;
+
+  --tv-space-1: 0.25rem;
+  --tv-space-2: 0.5rem;
+  --tv-space-3: 0.75rem;
+  --tv-space-4: 1rem;
+  --tv-space-5: 1.5rem;
+  --tv-space-6: 2rem;
+  --tv-space-7: 3rem;
+  --tv-space-8: 4rem;
+
+  --tv-radius-sm: 4px;
+  --tv-radius-md: 6px;
+
+  --tv-border: 1px solid var(--tv-line);
+  --tv-shadow-sm: 0 1px 0 rgba(33, 27, 29, 0.03);
+  --tv-focus-width: 2px;
+  --tv-focus-offset: 3px;
+
+  --tv-font-sans: "Bitter", Georgia, serif;
+  --tv-font-display: "Bitter", Georgia, serif;
+  --tv-font-mono: "Bitter", Georgia, serif;
+  --tv-font-ui: "Bitter", Georgia, serif;
+
+  --pst-font-family-base-system: var(--tv-font-sans);
+  --pst-font-family-base: var(--tv-font-sans);
+  --pst-font-family-heading: var(--tv-font-display);
+  --pst-font-family-monospace-system: var(--tv-font-mono);
+  --pst-font-family-monospace: var(--tv-font-mono);
+  --bs-font-sans-serif: var(--tv-font-sans);
+  --bs-font-monospace: var(--tv-font-mono);
+  --bs-body-font-family: var(--tv-font-sans);
+  --tv-wrap: 1200px;
+  --tv-reading: 85ch;
+  --tv-fs-xs: 0.75rem;
+  --tv-fs-sm: 0.875rem;
+  --tv-fs-base: 1rem;
+  --tv-fs-lg: 1.125rem;
+  --tv-fs-xl: 1.25rem;
+  --tv-leading: 1.65;
+  --tv-heading-leading: 1.15;
+  --tv-tracking: -0.02em;
+  /* The notebook input spine: the theme defaults this to green, which belongs to
+     neither ThetaVerse theme. Point it at the brand accent instead. */
+  --mystnb-source-margin-color: var(--tv-accent);
+
+  --pst-color-background: var(--tv-canvas);
+  /* The theme paints card bodies and inverse chips with this token, so it is
+     the page surface, not the text colour. */
+  --pst-color-on-background: var(--tv-raised);
+  --pst-color-surface: var(--tv-raised);
+  --pst-color-on-surface: var(--tv-main);
+  --pst-color-text-base: var(--tv-main);
+  --pst-color-text: var(--tv-main);
+  --pst-color-text-muted: var(--tv-muted);
+  --pst-color-muted-text: var(--tv-muted);
+  --pst-color-heading: var(--tv-strong);
+  --pst-color-primary: var(--tv-accent);
+  --pst-color-primary-bg: var(--tv-accent-soft);
+  --pst-color-primary-text: var(--tv-accent);
+  --pst-color-secondary: var(--tv-accent-hover);
+  --pst-color-secondary-bg: var(--tv-accent-soft);
+  --pst-color-secondary-text: var(--tv-accent-hover);
+  --pst-color-accent: var(--tv-accent);
+  --pst-color-link: var(--tv-accent);
+  --pst-color-link-hover: var(--tv-accent-hover);
+  --pst-color-link-higher-contrast: var(--tv-accent-hover);
+  --pst-color-inline-code: var(--tv-accent);
+  --pst-color-border: var(--tv-line);
+  --pst-color-border-muted: var(--tv-line);
+  --pst-color-table: var(--tv-raised);
+  --pst-color-table-heading-bg: var(--tv-soft);
+  --pst-color-table-inner-border: var(--tv-line);
+  --pst-color-table-outer-border: var(--tv-line-strong);
+  --pst-color-table-row-hover-bg: var(--tv-accent-soft);
+  --pst-color-table-row-zebra-low-bg: var(--tv-raised);
+  --pst-color-table-row-zebra-high-bg: var(--tv-soft);
+  --pst-color-success: var(--tv-success);
+  --pst-color-warning: var(--tv-warning);
+  --pst-color-danger: var(--tv-danger);
+  --pst-color-shadow: 0 8px 32px -16px rgba(57, 26, 31, 0.16);
+
+  --bs-body-bg: var(--tv-canvas);
+  --bs-body-color: var(--tv-main);
+  --bs-border-color: var(--tv-line);
+  --bs-link-color: var(--tv-accent);
+  --bs-link-hover-color: var(--tv-accent-hover);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --tv-canvas: #191617;
+  --tv-raised: #231e20;
+  --tv-soft: #2b2427;
+  --tv-accent-soft: #39252c;
+  --tv-main: #e5dede;
+  --tv-strong: #faf4f2;
+  --tv-muted: #c0b3b7;
+  --tv-accent: #e6a5ad;
+  --tv-accent-hover: #f2bec4;
+  --tv-accent-contrast: #29171c;
+  --tv-line: #3b3034;
+  --tv-line-strong: #75525c;
+  --tv-success: #9fc6ab;
+  --tv-warning: #dbba7d;
+  --tv-danger: #ef9daa;
+  --tv-sidebar: #1e191b;
+  --tv-code-canvas: #121011;
+  --tv-code-main: #f6eeee;
+  --tv-code-keyword: #9cc2ff;
+  --tv-code-string: #a5d6a7;
+  --tv-code-number: #ffd479;
+  --tv-code-name: #e5dede;
+  --tv-code-comment: #b4a5aa;
+  --tv-code-operator: #ff9a9a;
+  --tv-code-decorator: #d7a6ff;
+  --tv-code-attribute: #ffd479;
+  --tv-code-exception: #ff9a9a;
+  --tv-shadow-sm: 0 1px 0 rgba(255, 255, 255, 0.025);
+
+  --pst-color-background: var(--tv-canvas);
+  --pst-color-on-background: var(--tv-raised);
+  --pst-color-surface: var(--tv-raised);
+  --pst-color-on-surface: var(--tv-main);
+  --pst-color-text-base: var(--tv-main);
+  --pst-color-text: var(--tv-main);
+  --pst-color-text-muted: var(--tv-muted);
+  --pst-color-muted-text: var(--tv-muted);
+  --pst-color-heading: var(--tv-strong);
+  --pst-color-primary: var(--tv-accent);
+  --pst-color-primary-bg: var(--tv-accent-soft);
+  --pst-color-primary-text: var(--tv-accent);
+  --pst-color-secondary: var(--tv-accent-hover);
+  --pst-color-secondary-bg: var(--tv-accent-soft);
+  --pst-color-secondary-text: var(--tv-accent-hover);
+  --pst-color-accent: var(--tv-accent);
+  --pst-color-link: var(--tv-accent);
+  --pst-color-link-hover: var(--tv-accent-hover);
+  --pst-color-link-higher-contrast: var(--tv-accent-hover);
+  --pst-color-inline-code: var(--tv-accent);
+  --pst-color-border: var(--tv-line);
+  --pst-color-border-muted: var(--tv-line);
+  --pst-color-table: var(--tv-raised);
+  --pst-color-table-heading-bg: var(--tv-soft);
+  --pst-color-table-inner-border: var(--tv-line);
+  --pst-color-table-outer-border: var(--tv-line-strong);
+  --pst-color-table-row-hover-bg: var(--tv-accent-soft);
+  --pst-color-table-row-zebra-low-bg: var(--tv-raised);
+  --pst-color-table-row-zebra-high-bg: var(--tv-soft);
+  --pst-color-success: var(--tv-success);
+  --pst-color-warning: var(--tv-warning);
+  --pst-color-danger: var(--tv-danger);
+  --pst-color-shadow: 0 12px 38px -18px rgba(0, 0, 0, 0.5);
+
+  --bs-body-bg: var(--tv-canvas);
+  --bs-body-color: var(--tv-main);
+  --bs-border-color: var(--tv-line);
+  --bs-link-color: var(--tv-accent);
+  --bs-link-hover-color: var(--tv-accent-hover);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background: var(--tv-canvas);
+}
+
+body {
+  min-width: 0;
+  background: var(--tv-canvas);
+  color: var(--tv-main);
+  font-family: var(--tv-font-sans);
+  font-size: var(--tv-fs-base);
+  letter-spacing: normal;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.guilabel,
+.menuselection,
+.viewcode-back,
+.btn,
+.tooltip,
+.popover,
+aside.sidebar p.sidebar-title,
+.font-monospace {
+  font-family: var(--tv-font-sans) !important;
+}
+
+.tooltip {
+  --bs-tooltip-bg: var(--tv-strong);
+  --bs-tooltip-color: var(--tv-canvas);
+  --bs-tooltip-opacity: 0.96;
+}
+
+html[data-theme="dark"] .tooltip {
+  --bs-tooltip-bg: var(--tv-soft);
+  --bs-tooltip-color: var(--tv-strong);
+  --bs-tooltip-opacity: 1;
+}
+
+html[data-theme="dark"] .tooltip-inner {
+  border: 1px solid var(--tv-line-strong);
+}
+
+a {
+  color: var(--tv-accent);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--tv-accent-hover);
+}
+
+:focus-visible {
+  outline: var(--tv-focus-width) solid var(--tv-accent);
+  outline-offset: var(--tv-focus-offset);
+}
+
+::selection {
+  background: var(--tv-accent-soft);
+  color: var(--tv-strong);
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--tv-space-3);
+  left: var(--tv-space-3);
+  z-index: 10030;
+  transform: translateY(-180%);
+}
+
+.skip-link a {
+  display: block;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--tv-accent);
+  border-radius: var(--tv-radius-sm);
+  background: var(--tv-raised);
+  color: var(--tv-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus-within {
+  transform: translateY(0);
+}
+
+.bd-page-width {
+  max-width: 1440px;
+}
+
+.bd-main,
+.bd-content,
+.bd-article-container,
+.bd-article {
+  min-width: 0;
+}
+
+.bd-content,
+.bd-article-container,
+.bd-article {
+  width: 100%;
+}
+
+@media (min-width: 992px) {
+  .bd-main {
+    flex: 1 1 0%;
+    width: 0;
+  }
+
+  .bd-sidebar-primary {
+    margin-left: 0;
+  }
+}
+
+/* Header and site brand */
+html body .bd-header {
+  border-bottom: var(--tv-border);
+  background: var(--tv-soft) !important;
+  color: var(--tv-main) !important;
+  box-shadow: none;
+  backdrop-filter: blur(12px);
+}
+
+html body .bd-header .kbd-shortcut__modifier {
+  color: var(--tv-main) !important;
+}
+
+.search-button__kbd-shortcut .kbd-shortcut__modifier {
+  color: var(--tv-muted);
+  background: var(--tv-raised);
+  border-color: var(--tv-line);
+}
+
+.bd-header .navbar-header-items__end {
+  gap: var(--tv-space-1);
+}
+
+.bd-header .navbar-brand,
+.navbar-brand {
+  color: var(--tv-strong) !important;
+  font-family: var(--tv-font-display);
+  font-size: 1.28rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* The lockup is the first item of the primary sidebar and the link back to
+   the home page. The theme moves it into the header on narrow screens. */
+.bd-sidebar-primary .navbar-brand {
+  display: flex;
+  align-items: center;
+  height: 2.5rem;
+  padding: 0;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.bd-sidebar-primary .navbar-brand img,
+html body .bd-header .navbar-brand img {
+  display: block;
+  width: auto;
+  height: 2.5rem;
+  max-width: 100%;
+  flex: none;
+}
+
+.bd-header .theme-switch-button,
+.bd-header .navbar-icon-links a {
+  border-radius: var(--tv-radius-sm);
+}
+
+/* The theme hides the sidebar search field below its tablet breakpoint and
+   expects a second search button in the header. The header carries none, so the
+   field stays visible at every width, including the narrow-screen drawer. */
+.bd-sidebar-primary .search-button-field,
+.bd-sidebar-primary .search-button-field > :not(svg) {
+  display: flex;
+}
+
+/* Sidebar and table of contents */
+.bd-sidebar-primary {
+  border-right: var(--tv-border);
+  background: var(--tv-sidebar);
+  font-family: var(--tv-font-ui);
+}
+
+.bd-sidebar-primary .search-button-field {
+  margin-bottom: var(--tv-space-2);
+}
+
+.bd-sidebar-primary .bd-links {
+  margin-top: var(--tv-space-2);
+}
+
+/* Keep the brand and the search field in view while the tree scrolls. The
+   theme scrolls the whole sidebar to reveal the active page, which would
+   otherwise move both off screen on short windows and deep pages. */
+@media (min-width: 960px) {
+  .bd-sidebar-primary {
+    --tv-sidebar-brand-height: 4rem;
+    flex: 0 0 max(20%, 17rem);
+    padding-top: 0;
+  }
+
+  .bd-sidebar-primary .sidebar-primary-item:has(> .navbar-brand),
+  .bd-sidebar-primary .sidebar-primary-item:has(> .search-button-field) {
+    position: sticky;
+    z-index: 5;
+    /* Cover the sidebar's side padding too, so rows cannot show beside them. */
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    background: var(--tv-sidebar);
+  }
+
+  .bd-sidebar-primary .sidebar-primary-item:has(> .navbar-brand) {
+    top: 0;
+    padding-top: var(--tv-space-4);
+  }
+
+  .bd-sidebar-primary .sidebar-primary-item:has(> .search-button-field) {
+    top: var(--tv-sidebar-brand-height);
+  }
+
+  /* Fade the first partly scrolled row out under the pinned search field. */
+  .bd-sidebar-primary .sidebar-primary-item:has(> .search-button-field)::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 1rem;
+    background: linear-gradient(var(--tv-sidebar), transparent);
+    pointer-events: none;
+  }
+
+  /* The sidebar field is in view from this width on, so the icon-only search
+     button of the page header row, meant for narrow screens, stays off. */
+  .article-header-buttons .search-button {
+    display: none;
+  }
+}
+
+.bd-sidebar-primary .bd-links__title,
+.bd-sidebar-primary .bd-toc .toc-h2,
+.bd-sidebar-primary .bd-toc .toc-h3 {
+  color: var(--tv-muted);
+  font-family: var(--tv-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* The home row is an icon. The lockup above it already carries the name and
+   the link text stays in the page for assistive technology. */
+.bd-sidebar-primary .bd-sidenav__home-link > li > a {
+  font-size: 0;
+}
+
+.bd-sidebar-primary .bd-sidenav__home-link > li > a::before {
+  content: "\f015";
+  display: inline-block;
+  font-family: var(--fa-family-classic, "Font Awesome 6 Free");
+  font-size: 1rem;
+  font-weight: 900;
+  line-height: 1;
+  vertical-align: -0.125em;
+}
+
+.bd-sidebar-primary .bd-links li > a {
+  border-radius: var(--tv-radius-sm);
+  color: var(--tv-main);
+  font-family: var(--tv-font-ui);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 0.42rem 0.65rem;
+  margin: 0.08rem 0;
+  /* Break at the dots the page script marks before breaking inside a word. */
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.bd-links li > a:hover {
+  background: var(--tv-accent-soft);
+  color: var(--tv-accent);
+}
+
+/* Branches above the current page are marked by colour, the page by a rule. */
+.bd-links li.current:has(li.current) > a {
+  color: var(--tv-accent);
+  font-weight: 700;
+}
+
+.bd-links li.current:not(:has(li.current)) > a {
+  border-left: 2px solid var(--tv-accent);
+  background: var(--tv-accent-soft);
+  color: var(--tv-accent);
+  font-weight: 700;
+}
+
+.bd-toc .toc-entry a {
+  border-radius: var(--tv-radius-sm);
+  color: var(--tv-muted);
+  font-family: var(--tv-font-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.bd-toc .toc-entry a:hover,
+.bd-toc .toc-entry a.active {
+  color: var(--tv-accent);
+  font-weight: 700;
+}
+
+.sidebar-header-items__center,
+.sidebar-header-items__end {
+  min-width: 0;
+}
+
+.sidebar-header-items__end {
+  flex-wrap: wrap;
+}
+
+/* Article typography */
+html body .bd-main .bd-content .bd-article-container {
+  max-width: 820px;
+}
+
+.bd-article {
+  padding-top: var(--tv-space-5);
+  overflow-x: clip;
+}
+
+html:not([data-theme="dark"]) .bd-article,
+html:not([data-theme="dark"]) .bd-article h1,
+html:not([data-theme="dark"]) .bd-article h2,
+html:not([data-theme="dark"]) .bd-article h3,
+html:not([data-theme="dark"]) .bd-article h4,
+html:not([data-theme="dark"]) .bd-article h5,
+html:not([data-theme="dark"]) .bd-article h6,
+html:not([data-theme="dark"]) #thetaverse-documentation > section:first-of-type > h2,
+html:not([data-theme="dark"]) .bd-article blockquote,
+html:not([data-theme="dark"]) .bd-article figcaption,
+html:not([data-theme="dark"]) .bd-content table,
+html:not([data-theme="dark"]) .bd-article .sd-card,
+html:not([data-theme="dark"]) .bd-article .sd-card-text,
+html:not([data-theme="dark"]) .bd-article .sd-card .sd-card-title,
+html:not([data-theme="dark"]) .bd-article .sd-card .card-header {
+  color: #000000 !important;
+}
+
+.bd-article h1,
+.bd-article h2,
+.bd-article h3,
+.bd-article h4,
+.bd-article h5,
+.bd-article h6 {
+  color: var(--tv-strong);
+  font-family: var(--tv-font-display);
+  font-weight: 700;
+  letter-spacing: var(--tv-tracking);
+  line-height: var(--tv-heading-leading);
+  margin-bottom: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.bd-article h4,
+.bd-article h5,
+.bd-article h6 {
+  font-family: var(--tv-font-sans);
+}
+
+/* The heading scale keeps the ratio the reading pages are built on: one clear
+   step from the title to a section and to its sub-sections, with the body set a
+   size below so the hierarchy reads as size rather than weight alone. */
+.bd-article h1 {
+  margin-top: 0;
+  font-size: 2.5rem;
+  line-height: 1.12;
+}
+
+.bd-article h2 {
+  margin-top: var(--tv-space-7);
+  font-size: 2rem;
+}
+
+/* A heading that opens the page belongs to the title, not to a new section.
+   MyST wraps every heading in its own section. */
+.bd-article h1 + section > h2 {
+  margin-top: var(--tv-space-6);
+}
+
+#thetaverse-documentation > section:first-of-type > h2 {
+  margin-top: var(--tv-space-3);
+  color: var(--tv-muted);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+
+.bd-article h3 {
+  margin-top: var(--tv-space-7);
+  font-size: 1.75rem;
+}
+
+.bd-article h4,
+.bd-article h5,
+.bd-article h6 {
+  margin-top: var(--tv-space-5);
+}
+
+.bd-article h4 {
+  font-size: 1.5rem;
+}
+
+.bd-article h5 {
+  font-size: 1.25rem;
+}
+
+.bd-article h6 {
+  font-size: 1.05rem;
+}
+
+.bd-article p,
+.bd-article li {
+  max-width: var(--tv-reading);
+  font-size: var(--tv-fs-base);
+}
+
+.bd-article li {
+  margin: 0.28rem 0;
+}
+
+.bd-article img,
+.bd-article svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.bd-article blockquote {
+  margin: var(--tv-space-5) 0;
+  border-left: 3px solid var(--tv-accent);
+  padding: var(--tv-space-2) var(--tv-space-5);
+  background: var(--tv-accent-soft);
+  color: var(--tv-main);
+}
+
+.bd-article hr {
+  border: 0;
+  border-top: 1px solid var(--tv-line-strong);
+  margin: var(--tv-space-7) 0;
+}
+
+.headerlink {
+  color: var(--tv-muted) !important;
+  opacity: 0;
+  text-decoration: none !important;
+}
+
+:hover > .headerlink,
+:focus-visible > .headerlink {
+  opacity: 1;
+}
+
+/* Code and structured output */
+code,
+pre,
+kbd,
+samp,
+.sig,
+.property {
+  font-family: var(--tv-font-mono);
+  letter-spacing: normal;
+}
+
+:not(pre) > code {
+  padding: 0.12rem 0.34rem;
+  border: 1px solid color-mix(in srgb, var(--tv-accent) 14%, var(--tv-line));
+  border-radius: var(--tv-radius-md);
+  background: var(--tv-accent-soft);
+  color: var(--tv-accent);
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  max-width: 100%;
+  border: var(--tv-border);
+  border-radius: var(--tv-radius-md);
+  background: var(--tv-soft);
+  color: var(--tv-main);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow: auto;
+  padding: var(--tv-space-4);
+  tab-size: 2;
+}
+
+pre code {
+  font-size: inherit;
+}
+
+.highlight,
+.codehilite {
+  max-width: 100%;
+  border: 1px solid var(--tv-line);
+  border-top: 2px solid var(--tv-accent);
+  border-radius: var(--tv-radius-md);
+  background: var(--tv-soft);
+  box-shadow: var(--tv-shadow-sm);
+  overflow: hidden;
+}
+
+.highlight pre,
+.codehilite pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Notebook code cells. The theme draws a green spine on the input block and a
+   tight leading on the code; neither belongs to this site. Use the project
+   accent for the spine so a code block reads as part of the page, and give the
+   code the same leading as the prose so input and output line up. */
+.bd-article .cell_input {
+  border-left-color: var(--tv-accent);
+}
+
+article.bd-article div.highlight > pre,
+article.bd-article .cell_input pre,
+article.bd-article .cell_output pre {
+  line-height: 1.5;
+}
+
+.highlight .linenos,
+.highlight .gp,
+.codehilite .linenos {
+  color: var(--tv-muted);
+}
+
+/* Pygments ships one light-oriented palette. Re-map token roles so both
+   ThetaVerse themes keep WCAG AA contrast on the code surface. */
+.highlight .k,
+.highlight .kc,
+.highlight .kd,
+.highlight .kn,
+.highlight .kp,
+.highlight .kr,
+.highlight .kt,
+.highlight .nb,
+.highlight .nt,
+.highlight .ow,
+.highlight .bp,
+.highlight .gh,
+.highlight .gu {
+  color: var(--tv-code-keyword);
+}
+
+.highlight .s,
+.highlight .sa,
+.highlight .sb,
+.highlight .sc,
+.highlight .dl,
+.highlight .s2,
+.highlight .se,
+.highlight .sh,
+.highlight .si,
+.highlight .sx,
+.highlight .sr,
+.highlight .s1,
+.highlight .ss,
+.highlight .gi {
+  color: var(--tv-code-string);
+}
+
+.highlight .m,
+.highlight .mb,
+.highlight .mf,
+.highlight .mh,
+.highlight .mi,
+.highlight .mo,
+.highlight .il {
+  color: var(--tv-code-number);
+}
+
+.highlight .c,
+.highlight .ch,
+.highlight .cm,
+.highlight .cp,
+.highlight .cpf,
+.highlight .c1,
+.highlight .cs,
+.highlight .sd {
+  color: var(--tv-code-comment);
+}
+
+.highlight .o,
+.highlight .ni {
+  color: var(--tv-code-operator);
+}
+
+.highlight .nd {
+  color: var(--tv-code-decorator);
+}
+
+.highlight .na {
+  color: var(--tv-code-attribute);
+}
+
+.highlight .ne,
+.highlight .err,
+.highlight .gr,
+.highlight .gd,
+.highlight .gt {
+  color: var(--tv-code-exception);
+}
+
+.highlight .n,
+.highlight .nc,
+.highlight .no,
+.highlight .nf,
+.highlight .nl,
+.highlight .nn,
+.highlight .nx,
+.highlight .nv,
+.highlight .vc,
+.highlight .vg,
+.highlight .vi,
+.highlight .vm,
+.highlight .fm,
+.highlight .py,
+.highlight .p,
+.highlight .l,
+.highlight .g,
+.highlight .ge,
+.highlight .ges,
+.highlight .go,
+.highlight .gs,
+.highlight .x {
+  color: var(--tv-code-name);
+}
+
+.highlight .w {
+  color: inherit;
+}
+
+.sig {
+  border: var(--tv-border);
+  border-left: 3px solid var(--tv-accent);
+  border-radius: var(--tv-radius-md);
+  background: var(--tv-soft);
+  color: var(--tv-main);
+  padding: var(--tv-space-3) var(--tv-space-4);
+  overflow-wrap: anywhere;
+}
+
+.sig-name,
+.sig-paren {
+  color: var(--tv-strong);
+}
+
+.sig-return,
+.sig-param {
+  color: var(--tv-accent);
+}
+
+.viewcode-block,
+.doctest,
+.literal-block-wrapper {
+  max-width: 100%;
+}
+
+.cell_output .output.text_html,
+.nboutput .output_area.rendered_html,
+.cell_output .output.text_html table,
+.nboutput .output_area.rendered_html table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.cell_output .output.text_html:focus-visible,
+.nboutput .output_area.rendered_html:focus-visible {
+  outline: var(--tv-focus-width) solid var(--tv-accent);
+  outline-offset: var(--tv-focus-offset);
+}
+
+.cell_output .output_text pre,
+.nboutput .output_text pre {
+  border: 0;
+  background: transparent;
+}
+
+/* Tables */
+.bd-content table,
+.bd-article table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--tv-main);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.bd-content table th,
+.bd-content table td {
+  border-bottom: 1px solid var(--tv-line);
+  padding: 0.68rem 0.78rem;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+.bd-content table thead th {
+  border-top: 1px solid var(--tv-line-strong);
+  border-bottom: 2px solid var(--tv-accent);
+  background: var(--tv-soft);
+  color: var(--tv-strong);
+  font-weight: 700;
+}
+
+.bd-content table tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--tv-soft) 55%, transparent);
+}
+
+.bd-content table tbody tr:hover {
+  background: var(--tv-accent-soft);
+}
+
+.bd-content table code {
+  font-size: var(--tv-fs-sm);
+  white-space: normal;
+}
+
+.bd-content table p {
+  margin: 0;
+  font-size: inherit;
+  line-height: 1.45;
+}
+
+.bd-content div.cell_output table.dataframe,
+.bd-content div.cell_output table.dataframe th,
+.bd-content div.cell_output table.dataframe td {
+  color: var(--tv-main) !important;
+}
+
+.bd-content div.cell_output table.dataframe thead th {
+  color: var(--tv-strong) !important;
+}
+
+.table-wrapper,
+.pst-scrollable-table-container {
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: var(--tv-radius-sm);
+}
+
+.bd-content .table-wrapper table:has(th:nth-child(3)),
+.bd-content .pst-scrollable-table-container table:has(th:nth-child(3)) {
+  min-width: 36rem;
+}
+
+.bd-content .table-wrapper th,
+.bd-content .table-wrapper td,
+.bd-content .pst-scrollable-table-container th,
+.bd-content .pst-scrollable-table-container td {
+  overflow-wrap: normal;
+}
+
+.bd-content .table-wrapper code,
+.bd-content .pst-scrollable-table-container code {
+  white-space: nowrap;
+}
+
+.table-wrapper:focus-visible {
+  outline: var(--tv-focus-width) solid var(--tv-accent);
+  outline-offset: var(--tv-focus-offset);
+}
+
+table.autosummary {
+  min-width: 42rem;
+  font-size: 0.9375rem;
+}
+
+table.autosummary td:first-child {
+  font-family: var(--tv-font-mono);
+  overflow-wrap: normal;
+}
+
+table.autosummary td {
+  vertical-align: top;
+}
+
+/* Cards of the home page and of the coverage page */
+.sd-dropdown,
+.sd-card,
+.sd-card-text {
+  background: var(--tv-raised) !important;
+  color: var(--tv-main) !important;
+}
+
+.sd-card .sd-card-title,
+.sd-card .card-header {
+  color: var(--tv-strong);
+}
+
+.sd-dropdown a,
+.sd-card-text a {
+  color: var(--tv-accent) !important;
+}
+
+/* Admonitions */
+.admonition,
+.topic {
+  border: 1px solid var(--tv-line);
+  border-left: 3px solid var(--tv-accent);
+  border-radius: var(--tv-radius-md);
+  background: var(--tv-soft);
+  box-shadow: none;
+}
+
+.admonition > .admonition-title,
+.admonition-title {
+  color: var(--tv-strong);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* The title bar of an admonition spans the whole box, not the reading measure. */
+.bd-article .admonition-title {
+  max-width: none;
+}
+
+.admonition.warning,
+.admonition.attention,
+.admonition.caution {
+  border-left-color: var(--tv-warning);
+  background: color-mix(in srgb, var(--tv-warning) 7%, var(--tv-raised));
+}
+
+.admonition.error,
+.admonition.danger,
+.admonition.critical {
+  border-left-color: var(--tv-danger);
+  background: color-mix(in srgb, var(--tv-danger) 7%, var(--tv-raised));
+}
+
+.admonition.hint,
+.admonition.note,
+.admonition.important {
+  border-left-color: var(--tv-accent);
+  background: var(--tv-accent-soft);
+}
+
+.admonition.seealso,
+.admonition.admonition-todo {
+  border-left-color: var(--tv-success);
+}
+
+/* Small label of the footer */
+.tv-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--tv-line);
+  border-radius: var(--tv-radius-sm);
+  padding: 0.2rem 0.52rem;
+  background: var(--tv-raised);
+  color: var(--tv-accent);
+  font-family: var(--tv-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  text-decoration: none;
+  vertical-align: middle;
+}
+
+/* Sphinx navigation cards */
+.toctree-wrapper.card:not(:has(*)),
+.toctree-wrapper.compound:not(:has(*)) {
+  display: none;
+}
+
+/* Lists of child pages in the article body */
+.bd-article .toctree-wrapper:not(.tv-hub-list) {
+  margin: var(--tv-space-5) 0;
+}
+
+.bd-article .toctree-wrapper:not(.tv-hub-list) ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bd-article .toctree-wrapper:not(.tv-hub-list) ul ul {
+  margin: 0.1rem 0 0.35rem 0.9rem;
+  border-left: 1px solid var(--tv-line);
+}
+
+.bd-article .toctree-wrapper:not(.tv-hub-list) li {
+  margin: 0;
+}
+
+.bd-article .toctree-wrapper:not(.tv-hub-list) li > a {
+  display: block;
+  padding: 0.42rem 0.85rem;
+  border-left: 3px solid transparent;
+  border-radius: var(--tv-radius-sm);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.bd-article .toctree-wrapper:not(.tv-hub-list) ul ul li > a {
+  color: var(--tv-main);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.bd-article .toctree-wrapper:not(.tv-hub-list) li > a:hover,
+.bd-article .toctree-wrapper:not(.tv-hub-list) li > a:focus-visible {
+  border-left-color: var(--tv-accent);
+  background: var(--tv-accent-soft);
+  color: var(--tv-accent-hover);
+}
+
+.toctree-wrapper.caption,
+.toctree-wrapper .caption-text {
+  color: var(--tv-muted);
+  font-family: var(--tv-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Group pages: the pages of one group as a grid of cards */
+.toctree-wrapper.tv-hub-list {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.toctree-wrapper.tv-hub-list > ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--tv-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toctree-wrapper.tv-hub-list > ul > li {
+  min-width: 0;
+  border: var(--tv-border);
+  border-radius: var(--tv-radius-md);
+  padding: var(--tv-space-4) var(--tv-space-5);
+  background: var(--tv-raised);
+  box-shadow: var(--tv-shadow-sm);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.toctree-wrapper.tv-hub-list > ul > li > a {
+  display: block;
+  color: var(--tv-strong);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.toctree-wrapper.tv-hub-list > ul > li:hover,
+.toctree-wrapper.tv-hub-list > ul > li:focus-within {
+  border-color: var(--tv-accent);
+  background: var(--tv-accent-soft);
+}
+
+.toctree-wrapper.tv-hub-list > ul > li:hover > a,
+.toctree-wrapper.tv-hub-list > ul > li:focus-within > a {
+  color: var(--tv-accent);
+}
+
+/* Footer */
+html body .bd-footer-content {
+  display: none;
+}
+
+.bd-footer {
+  border-top: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.tv-footer {
+  margin-top: 0;
+  border-top: var(--tv-border);
+  padding: var(--tv-space-5) max(var(--tv-space-5), calc((100% - var(--tv-wrap)) / 2)) var(--tv-space-3);
+  background: var(--tv-soft);
+  color: var(--tv-main);
+}
+
+.bd-main .bd-content {
+  padding-bottom: var(--tv-space-7);
+}
+
+.tv-footer__grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.5fr) repeat(4, minmax(0, 1fr));
+  gap: var(--tv-space-6);
+}
+
+.tv-footer__brand,
+.tv-footer__column {
+  min-width: 0;
+}
+
+.tv-footer__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: var(--tv-space-3);
+  color: var(--tv-strong) !important;
+  font-family: var(--tv-font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.tv-footer__logo img {
+  display: block;
+  width: 211px;
+  height: 44px;
+  flex: none;
+}
+
+html[data-theme="dark"] .navbar-brand img,
+html[data-theme="dark"] .tv-footer__logo img {
+  border-radius: var(--tv-radius-sm);
+  background: #faf8f8;
+  box-shadow: 0 0 0 4px #faf8f8;
+  filter: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .navbar-brand img,
+  html:not([data-theme="light"]) .tv-footer__logo img {
+    border-radius: var(--tv-radius-sm);
+    background: #faf8f8;
+    box-shadow: 0 0 0 4px #faf8f8;
+    filter: none;
+  }
+}
+
+.tv-footer__brand p {
+  max-width: 32ch;
+  margin: 0 0 var(--tv-space-3);
+  color: var(--tv-muted);
+  font-size: var(--tv-fs-sm);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.tv-footer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--tv-space-2);
+  font-family: var(--tv-font-mono);
+  font-size: var(--tv-fs-xs) !important;
+}
+
+.tv-footer h2 {
+  margin: 0 0 var(--tv-space-2);
+  color: var(--tv-strong);
+  font-family: var(--tv-font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.tv-footer__column a {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.28rem 0;
+  border-radius: var(--tv-radius-sm);
+  color: var(--tv-muted);
+  font-size: 0.9375rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.tv-footer__column a:hover {
+  color: var(--tv-accent);
+  text-decoration: underline;
+}
+
+.tv-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--tv-space-2) var(--tv-space-5);
+  margin-top: var(--tv-space-4);
+  border-top: 1px solid var(--tv-line);
+  padding-top: var(--tv-space-3);
+  color: var(--tv-muted);
+  font-family: var(--tv-font-mono);
+  font-size: var(--tv-fs-xs);
+  line-height: 1.5;
+}
+
+/* Responsive composition */
+@media (max-width: 1199px) {
+  .tv-footer__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tv-footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  html {
+    scroll-padding-top: 4rem;
+  }
+
+  .bd-article {
+    padding-top: var(--tv-space-4);
+  }
+
+  .bd-article h1 {
+    font-size: 2rem;
+  }
+
+  .bd-article h2 {
+    margin-top: var(--tv-space-6);
+    font-size: 1.6rem;
+  }
+
+  .bd-article h1 + section > h2 {
+    margin-top: var(--tv-space-5);
+  }
+
+  .bd-article h3 {
+    font-size: 1.35rem;
+  }
+
+  .toctree-wrapper.tv-hub-list > ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tv-footer {
+    padding: var(--tv-space-5) var(--tv-space-5) var(--tv-space-3);
+  }
+
+  .tv-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--tv-space-5);
+  }
+
+  .tv-footer__brand {
+    grid-column: 1 / -1;
+  }
+
+  .tv-footer__bottom {
+    display: grid;
+  }
+}
+
+@media (max-width: 420px) {
+  html body .bd-header .navbar-brand img,
+  .tv-footer__logo img {
+    width: 170px;
+    height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .bd-header,
+  .bd-sidebar-primary,
+  .bd-sidebar-secondary,
+  .bd-footer,
+  .skip-link {
+    display: none !important;
+  }
+
+  .bd-main__content,
+  .bd-article {
+    margin: 0;
+    padding: 0;
+  }
+
+  .bd-article h2 {
+    break-after: avoid;
+  }
+
+  pre,
+  table {
+    break-inside: avoid;
+  }
+}

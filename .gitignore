@@ -1,6 +1,77 @@
-/output/
-/_build/
-/docs/jupyter_execute/
-/.jupyter_cache/
-**/.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+*.pyo
+
+.venv/
+.venv-*/
+venv/
+env/
+# Pixi local env prefix (lockfile is tracked)
+.pixi/
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+build/
+dist/
+.build/
+*.egg-info/
+
+# Cython / native extension build artefacts.
+*.so
+*.pyd
+src/thetaverse/_accel/_metrics.c
+src/thetaverse/_accel/*.html
+
+# Saved ThetaVerse objects and generated reports are analysis outputs, not
+# source. Reference databases under database/ are tracked deliberately.
+*.tvassay/
+*.tvproject/
+
 .DS_Store
+Thumbs.db
+
+# Documentation build output and notebook execution artifacts.
+site/
+docs/_build/
+docs/jupyter_execute/
+tutorials/_build/
+tutorials/jupyter_execute/
+# Autosummary stub pages are regenerated on every docs build.
+docs/api/reference/
+docs/api/generated/
+.jupyter_cache/
+.ipynb_checkpoints/
+docs/tutorials/output/
+docs/tutorials/ecosystem/output/
+# Working folders of the notebook page command; outputs of pages that write
+# files next to themselves when a notebook is executed in place.
+_runs/
+website/.ci-dist/
+
+# ---------------------------------------------------------------------------
+# Analysis data / case-study bulk (library tree stays source-only)
+# Large Pipeline workspaces, archives, and local result roots must not ship
+# with the package. Keep small fixtures under tests/ or examples/fixtures/.
+# ---------------------------------------------------------------------------
+Pipeline/
+Pipeline.tar.gz
+*.tar.gz
+*.tar.xz
+examples/output/
+# local case outputs
+metagenome/
+metatranscriptome/
+
+# Local assistant session artifacts
+.zcode/
+.mimosa/
+
+# Sphinx autosummary build artifacts (regenerated at build time)
+docs/api/generated/
+docs/api/reference/

@@ -1,0 +1,47 @@
+ThetaVerse S3 统计方法与证据边界
+
+正式入口
+
+tv.stats 复用现有 diversity、ordination、differential 和 integrate 实现，不另写重复算法。旧命名空间保持可用。新增 curated 导出包括 PERMANOVA、ANOSIM、PERMDISP、组间显著性、差异分析和 BH 校正。
+
+正式样本推断入口拒绝已声明为 MAG 或 GeneLocus 等非 Sample 观测。旧的未声明对象为兼容继续允许，但调用方必须明确其独立性，不能据此声称已完成语义验收。Sample 声明本身也不能证明独立性。重复测量、共同组装和批次需要额外设计。
+
+数值对照
+
+Alpha 对照 scikit-bio 的 Shannon、Simpson、inverse Simpson、observed features、Pielou 和 Chao1。Chao1 使用既有的非偏差修正主公式及零 doubleton 分支，对照 bias_corrected 为 False。正式 alpha 入口拒绝小数 Chao1 输入及已声明的非计数单位。直接调用旧 chao1 时保留小数四舍五入行为，但增加明确警告。
+
+本轮独立 Alpha 对照采用非空计数样本。空行继续使用原有边界约定，例如 Shannon 返回零。它不代表未筛查样本，也不作为全部输入情形均与参考实现相等的证据。
+
+Beta 对照 SciPy 的 Bray-Curtis、Jaccard、Euclidean、Canberra 和 cosine。Jaccard 使用是否出现，不比较原始丰度数值是否相等。Aitchison 对照显式 CLR 后的 Euclidean 距离，pseudocount 政策必须记录，不能把不同 pseudocount 结果混为一组。
+
+PCoA 对照 scikit-bio 的几何结果，PCA 对照 SciPy SVD。比较 Gram 矩阵而不是特征向量符号，避免把符号或同特征值空间中的旋转当作错误。上述数值对照不证明排序图的生物解释。
+
+Welch、等方差 t 检验、Mann-Whitney 和 Kruskal 对照 SciPy。旧方法名 wilcoxon 在该入口实际上是非配对 Mann-Whitney U 检验，继续保留兼容名称，不能误写为配对 signed-rank。CLR-Welch 先执行明确 pseudocount 的 CLR，再比较组均值。
+
+Welch、t 检验及 CLR-Welch 输出均值差、组样本量和默认 95% 边际置信区间。置信区间对应未做多重校正的单特征比较，不是 FDR 控制后的同时区间。其他模型和秩检验没有因此自动获得同一种置信区间。
+
+BH 校正对照 SciPy。NaN 保持缺失并从可检验假设数量中排除，越界及无穷 p 值报错。该规则影响检验族的定义，报告中仍需列出不可检验特征。BH 通过不代表对任意相关结构或微生物组分布均已证明 FDR。
+
+PERMANOVA 和 ANOSIM 的统计量对照 scikit-bio，并用同一组置换标签独立计算参考零分布。零次置换时 p 值保持缺失。正置换使用加一校正，并处理浮点数值上的相等统计量。
+
+PERMDISP 对照 Euclidean 距离的 centroid 和 median 两种结果。参考实现的几何中位数迭代有有限收敛精度，median 统计量采用单独的百万分之一量级相对与绝对容差，其他距离组统计量采用十亿分之一量级容差。误差及容差登记在 JUnit 属性和数值表中。
+
+PERMDISP 中位数算法补上迭代点与数据点重合时的次梯度处理，避免直接把非最优数据点当作中位数。非 Euclidean 距离仍使用正 PCoA 轴，没有宣称与 vegan 负特征值修正完全等价。
+
+带协变量 PERMANOVA 的 Euclidean 统计量另与部分线性模型残差平方和对照。该证据只覆盖已列明的设计，不证明全部交互项、非 Euclidean 处理和 Freedman-Lane p 值均与 adonis2 等价。保留已有 strata 和协变量接口。
+
+Mantel 的 Pearson 和 Spearman 统计量对照 scikit-bio，保留样本 ID 对齐及双侧检验。构造六样本输入另登记全部 720 种样本置换的参考 p 值。枚举值不等于每次 Monte Carlo 输出，也不表示因果关系。
+
+Procrustes 相关统计量对照独立正交拟合。相关值为标准化矩阵的最优相关，旧实现使用的一减残差平方和已修正。现有 disparity 字段继续表示对称残差平方和，等于二乘一减相关值。SciPy spatial.procrustes 会进一步缩放，不能直接把它的 disparity 当作同一字段。
+
+模拟与真实证据
+
+另设固定随机种子的独立 Gaussian 全零效应试验，记录原始误报比例、BH 后至少一次误报的比例及二项置信区间。它是构造分布的软件校准检查，不评价真实微生物组的统计功效、生态差异或相关构成数据中的 FDR。
+
+历史真实 MAG 只用于核对派生分析和关系查询。单个 MAG 没有独立样本重复，不能进行处理组比较。没有原始主队列、配对设计、环境协变量或独立阳性证据，因此本轮没有形成新的生物学验证结论。
+
+保留问题
+
+NB、ZINB、hurdle、ANCOM、ANCOM-BC、配对和纵向接口继续保留。它们不是本轮新建立的独立数值验收范围，不能因相关旧测试通过就统一标为正式已验证。NMDS、UniFrac、完整网络统计、复杂模块表达式和数据库版本之间的生物学等价性仍需各自材料。
+
+没有把本轮模拟、图表或软件回归当成两条参考流程的 L4 证据，也没有提高六个领域整体的生物学成熟度。

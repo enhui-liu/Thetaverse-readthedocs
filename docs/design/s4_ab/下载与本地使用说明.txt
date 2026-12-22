@@ -1,0 +1,52 @@
+ThetaVerse S4 下载与本地使用说明
+
+先准备什么
+
+先准备一个 CAMI II THMP 样本的双端 FASTQ、真值、官方校验值及明确的样本 ID，再准备 A 的 MetaPhlAn 和 HUMAnN 及对应数据库。不要先下载整个宏基因组工具生态。
+作者 metadata 已有四十九个样本 ID，manifest_template.tsv 已填这些 ID，但读段路径和预期 hash 留空，没有虚构原始文件。只跑一个样本时，manifest 和 sample metadata 都必须保留同一个样本范围。
+随后补 B 的 MaxBin2、CONCOCT 及三个辅助脚本、DAS Tool、GUNC、GTDB-Tk、geNomad、dbCAN 及相应数据库。还需 DAS Tool 的 Rscript、R 包和 pullseq 等依赖。Ruby 与 bedtools 已有路径，不等于联合环境已验收。
+严格 外部参考工作流 的历史环境、HPRC、metaSPAdes、BUSCO、Sourmash 与原文数据库另列，不能用 A 或 B 的安装结果替代。
+
+如何查看清单
+
+下载清单.tsv 每行给出用途、已知或建议版本、官方入口、Windows 存放位置、WSL 使用位置、校验依据和限制。download_plan.json 是同一份机器可读清单。
+清单包含已存在资源、需要补充资源、手工 manifest 和历史版本待核项，不代表四十八个下载任务。
+需要补充的工具以明确版本作为候选。尚未核实的数据库日期和历史工具版本保持待核定，不编造版本号或 SHA256。
+download_link_checks.json 记录本轮 HEAD 检查，只说明元数据访问情况，没有下载软件包、原始 reads 或数据库内容。CAMI 入口的证书核验失败不等于网站或数据不存在，没有绕过 TLS 校验。
+
+存放位置
+
+大数据根目录设在 D 盘的 ThetaVerse_local_resources，WSL 对应同一块本地磁盘。完整绝对路径见清单。
+archives 保存原始下载包，datasets 保存 raw reads 和 truth，databases 按工具及快照分目录，manifests 保存输入与校验清单。
+所有原生输出使用单独的英文且无空格目录，不能与输入或数据库目录重叠。现有 CheckM2 和 AMRFinder 库优先使用清单里的本机 WSL 路径，不复制数 GB 数据来凑目录。
+工具安装在本地 WSL 环境，下载 Linux 版本或源码。Windows 路径与 WSL 路径不能直接混填。若另设独立工具环境，应固定依赖并检查子程序 PATH，不能只下载一个主命令文件。
+
+数据库细节
+
+MetaPhlAn 需要 pkl 及完整 Bowtie2 索引，固定 index，不能只放 FASTA。A 使用 offline 参数，分析中不自动取库。
+HUMAnN 按 v3.9 下载器中的 ChocoPhlAn 和 UniRef90 链接取库。master 的 v4_alpha 链接与候选 HUMAnN 3.9 不是同一套配置。
+DAS Tool 需要与 1.1.7 同 tag 的 db.zip 解压内容，并明确 dbDirectory。
+GTDB-Tk 候选 2.6.1 对应 R226，不与 R232 混用。R226 压缩包目录显示约 131.73G，还需解压和 scratch 空间。本机 WSL 总内存约 11.45 GiB，尚不能判断可完成完整分类，下载本身不能关闭资源缺口。
+geNomad 端到端优先取 1.9 的 MMseqs profile 数据库，不需要同时下载所有独立 HMM 和 MSA 资源。
+dbCAN 需要完整 HMM、DIAMOND 和 dbCAN_sub 及映射。4.1.4 的默认 family HMM 文件名是 dbCAN.txt，保留原文件、映射和校验记录后再按该版本要求准备文件，不能仅靠现有 HMM 冒充完整库。CGC 与底物不是本轮蛋白注释 DAG 的输出。
+
+下载后的验收
+
+保存下载日期、原始 URL、官方 MD5 或 SHA256、下载包大小、压缩包 hash、解压后实际文件清单和 hash。不能把手填 hash 当作已验证。
+工具记录实际版本输出和完整环境锁。调用方写在 config 中的 versions 字段仍是声明，只有对照已安装环境和数据库指纹后才填写。
+对候选组合先跑同一真实样本的直接命令，再跑 ThetaVerse 封装，比较数值、ID、输出语义及失败记录。完成后才扩大样本数量。
+
+本地入口
+
+仓库 examples 下的 reference_workflows.py 默认只打印计划，只有显式选择 execute 才运行。profile 只能是 A 或 B，严格 外部参考工作流 没有被作为可直接运行的替代入口。
+config_A_WSL.json 与 config_B_WSL.json 是模板，包含建议数据库位置和已找到的工具路径。空缺资源尚未安装，不能把模板当作环境验收记录。
+使用 target 可以选一个具名步骤及其祖先，例如 s0000.host.fastq 或 s0000.metabat.bin。选定步骤成功不表示完整 A 或 B 完成。
+使用已有可编辑源码时，子进程也必须能导入 ThetaVerse。安装在同一 Python 环境或显式继承正确 PYTHONPATH，不能只改当前解释器的 sys.path。
+
+仍需保留的限制
+
+当前 B 按样本独立组装和覆盖，不支持 coassembly 或多样本交叉 coverage。
+三路 binning 有任一路没有有效分配时保守停止，DAS Tool 为零 bin 时也停止。未分箱 contig 不进行本轮 MAG 注释。
+原生 geNomad 输出保留，但其基因和区域不强行套入独立 Prodigal 坐标，不产生未经证明的 ARG、MGE 或宿主关联。
+开放 bundle 保存对象、表、证据和文件指纹，原始 reads、FASTA 及数据库仍是外部本地文件，不声称 bundle 已复制全部多 GB 原始资源。
+所有工作继续保存在本地，没有上传、远程执行或发布授权。

@@ -1,0 +1,45 @@
+{
+  "stage": "S0/S1",
+  "authority": "docs/design/ThetaVerse_Framework_Complete_Plan_CN.md",
+  "scope": "Framework-only",
+  "schema": "1.0-draft.1",
+  "core": [
+    "core",
+    "io",
+    "taxon",
+    "function",
+    "mag",
+    "arg",
+    "mge",
+    "cazyme",
+    "integrate",
+    "stats",
+    "plotting"
+  ],
+  "aliases": {
+    "taxon": "taxonomy",
+    "function": "enzyme",
+    "plotting": "pl",
+    "workflow": "workflows"
+  },
+  "extensions_retained": [
+    "vf",
+    "bgc",
+    "defense",
+    "catalogue",
+    "metadata",
+    "strain",
+    "longitudinal",
+    "ml",
+    "agent",
+    "_accel"
+  ],
+  "new_training": false,
+  "uploads_authorized": false,
+  "reference_profiles": {
+    "A": "QC and host removal then MetaPhlAn and HUMAnN then typed objects",
+    "B": "assembly and mapping and binning and DAS Tool then MAG QC taxonomy annotation and relations",
+    "external_reference_original": "separate final parameter reconciliation and 49 raw samples required; not interchangeable with A/B"
+  },
+  "maturity_rule": "reader and synthetic tests do not confer L3/L4; existing capability levels remain unchanged"
+}

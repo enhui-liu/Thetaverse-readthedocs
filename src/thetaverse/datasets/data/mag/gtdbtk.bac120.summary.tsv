@@ -1,0 +1,7 @@
+user_genome	classification	closest_genome_reference	closest_genome_ani	closest_genome_af	classification_method	note
+MAG01	d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Bacteroidales;f__Bacteroidaceae;g__Bacteroides;s__Bacteroides fragilis	SYNTH_MAG01	99.0	0.95	synthetic-fixture	Teaching record; not a GTDB-Tk classification.
+MAG02	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Pseudomonadaceae;g__Pseudomonas;s__Pseudomonas aeruginosa	SYNTH_MAG02	99.0	0.95	synthetic-fixture	Teaching record; not a GTDB-Tk classification.
+MAG03	d__Bacteria;p__Bacillota;c__Bacilli;o__Bacillales;f__Bacillaceae;g__Bacillus;s__Bacillus subtilis	SYNTH_MAG03	99.0	0.95	synthetic-fixture	Teaching record; not a GTDB-Tk classification.
+MAG04	d__Bacteria;p__Actinomycetota;c__Actinomycetia;o__Mycobacteriales;f__Mycobacteriaceae;g__Mycobacterium;s__Mycobacterium tuberculosis	SYNTH_MAG04	99.0	0.95	synthetic-fixture	Teaching record; not a GTDB-Tk classification.
+MAG05	d__Bacteria;p__Pseudomonadota;c__Gammaproteobacteria;o__Enterobacterales;f__Pseudomonadaceae;g__Pseudomonas;s__Pseudomonas sp.	SYNTH_MAG05	99.0	0.95	synthetic-fixture	Teaching record; not a GTDB-Tk classification.
+MAG06	d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Bacteroidales;f__Prevotellaceae;g__Prevotella;s__Prevotella copri	SYNTH_MAG06	99.0	0.95	synthetic-fixture	Teaching record; not a GTDB-Tk classification.

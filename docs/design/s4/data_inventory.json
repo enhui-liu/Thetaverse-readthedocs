@@ -1,0 +1,165 @@
+{
+  "scan_roots": [
+    "/mnt/c/Users/bf-pc/Desktop/demo",
+    "/root/.local/share/thetaverse-validation"
+  ],
+  "scan_excludes": [
+    ".git",
+    ".pytest_cache",
+    "__pycache__",
+    "baseline_snapshot",
+    "baseline_tree",
+    "mpl_cache",
+    "node_modules",
+    "validation_deps",
+    "validation_deps_wsl",
+    "validation_stats",
+    "wsl_mpl_cache"
+  ],
+  "author_metadata_samples": 49,
+  "registered_raw_CAMI_samples": 0,
+  "paired_CAMI_manifest_present": false,
+  "fastq_candidates": [
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/thetaverse_s4_runs/pilot_02/adapter/host/fastq/nonhost_R1.fastq",
+      "bytes": 2544000,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/thetaverse_s4_runs/pilot_02/adapter/host/fastq/nonhost_R2.fastq",
+      "bytes": 2544000,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/thetaverse_s4_runs/pilot_02/adapter/host/fastq/other.fastq",
+      "bytes": 0,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/thetaverse_s4_runs/pilot_02/adapter/host/fastq/singletons.fastq",
+      "bytes": 0,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/thetaverse_s4_runs/pilot_02/adapter/qc/R1.fastq",
+      "bytes": 3180320,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/thetaverse_s4_runs/pilot_02/adapter/qc/R2.fastq",
+      "bytes": 3180320,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/thetaverse_s4_runs/pilot_02/direct/host/fastq/nonhost_R1.fastq",
+      "bytes": 2544000,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/thetaverse_s4_runs/pilot_02/direct/host/fastq/nonhost_R2.fastq",
+      "bytes": 2544000,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/thetaverse_s4_runs/pilot_02/direct/host/fastq/other.fastq",
+      "bytes": 0,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/thetaverse_s4_runs/pilot_02/direct/host/fastq/singletons.fastq",
+      "bytes": 0,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/thetaverse_s4_runs/pilot_02/direct/qc/R1.fastq",
+      "bytes": 3180320,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/thetaverse_s4_runs/pilot_02/direct/qc/R2.fastq",
+      "bytes": 3180320,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/thetaverse_s4_runs/pilot_02/input/raw_R1.fastq",
+      "bytes": 3189950,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/thetaverse_s4_runs/pilot_02/input/raw_R2.fastq",
+      "bytes": 3189950,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/ThetaVerse_S4_本地实施_20261106/pilot_01/adapter/host/fastq/nonhost_R1.fastq",
+      "bytes": 2544000,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/ThetaVerse_S4_本地实施_20261106/pilot_01/adapter/host/fastq/nonhost_R2.fastq",
+      "bytes": 2544000,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/ThetaVerse_S4_本地实施_20261106/pilot_01/adapter/host/fastq/other.fastq",
+      "bytes": 0,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/ThetaVerse_S4_本地实施_20261106/pilot_01/adapter/host/fastq/singletons.fastq",
+      "bytes": 0,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/ThetaVerse_S4_本地实施_20261106/pilot_01/adapter/qc/R1.fastq",
+      "bytes": 3180320,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/ThetaVerse_S4_本地实施_20261106/pilot_01/adapter/qc/R2.fastq",
+      "bytes": 3180320,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/ThetaVerse_S4_本地实施_20261106/pilot_01/direct/host/fastq/nonhost_R1.fastq",
+      "bytes": 2544000,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/ThetaVerse_S4_本地实施_20261106/pilot_01/direct/host/fastq/nonhost_R2.fastq",
+      "bytes": 2544000,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/ThetaVerse_S4_本地实施_20261106/pilot_01/direct/host/fastq/other.fastq",
+      "bytes": 0,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/ThetaVerse_S4_本地实施_20261106/pilot_01/direct/host/fastq/singletons.fastq",
+      "bytes": 0,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/ThetaVerse_S4_本地实施_20261106/pilot_01/direct/qc/R1.fastq",
+      "bytes": 3180320,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/ThetaVerse_S4_本地实施_20261106/pilot_01/direct/qc/R2.fastq",
+      "bytes": 3180320,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/ThetaVerse_S4_本地实施_20261106/pilot_01/input/raw_R1.fastq",
+      "bytes": 3189950,
+      "declared_scope": "constructed S4 fixture"
+    },
+    {
+      "path": "/mnt/c/Users/bf-pc/Desktop/demo/ThetaVerse_S4_本地实施_20261106/pilot_01/input/raw_R2.fastq",
+      "bytes": 3189950,
+      "declared_scope": "constructed S4 fixture"
+    }
+  ],
+  "not_claimed": "not a scan of every local drive; filenames do not establish dataset identity"
+}

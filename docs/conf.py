@@ -1,47 +1,315 @@
-import importlib.util
+"""Sphinx configuration for the ThetaVerse documentation.
+
+The site is tutorial-led: executable Jupyter notebooks (MyST-NB) carry the
+narrative, and the API reference is generated from the installed package with
+autodoc + autosummary. The reasons for choosing MyST-NB over nbsphinx, and for
+replacing the previous MkDocs site, are recorded in
+``docs/adr/0007-documentation-stack.md``.
+
+The package itself must be installed to build the API reference (autodoc
+imports it), which is why ``.readthedocs.yaml`` installs ``.[full,docs]``
+rather than the documentation dependencies alone.
+"""
+
+from __future__ import annotations
+
+import inspect
+import os
+import sys
+from importlib.metadata import metadata
 from pathlib import Path
 
-project = "ThetaVerse Tutorials"
-copyright = "2026 EMBL Lab, PKU"
+os.environ.setdefault("MPLBACKEND", "Agg")
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+# Build helpers that extend Sphinx are kept with the other documentation
+# scripts. They are appended after the installed packages so that no script
+# name can shadow one of them.
+sys.path.append(str(Path(__file__).resolve().parent / "_scripts"))
+
+# The design plan carries a mermaid architecture diagram in a plain fenced
+# block. Pygments ships no mermaid lexer, and the strict build (-W) turns the
+# highlighting failure into an error. Register the plain-text lexer under the
+# name so the source stays valid mermaid while the build renders it as text;
+# a dedicated mermaid renderer can replace this alias if the site ever wants
+# rendered diagrams.
+import sphinx.highlighting
+from pygments.lexers import TextLexer
+
+sphinx.highlighting.lexers["mermaid"] = TextLexer()
+
+# --------------------------------------------------------------------------
+# Project information
+# --------------------------------------------------------------------------
+
+project = "ThetaVerse"
+author = "ThetaVerse developers"
+copyright = "2026, ThetaVerse developers"
 language = "en"
-extensions = ["myst_nb"]
-root_doc = "index"
-html_theme = "alabaster"
-html_show_sourcelink = False
-nb_execution_mode = "cache" if importlib.util.find_spec("thetaverse") is not None else "off"
-nb_execution_cache_path = str(Path(__file__).resolve().parent.parent / ".jupyter_cache")
-nb_execution_timeout = 600
-nb_execution_raise_on_error = True
-myst_heading_anchors = 2
-exclude_patterns = [
-    "**/.ipynb_checkpoints/**",
-    "Plotting/index.md",
-    "Metagenome-Workflows/Assembly-and-MAGs/assembly-and-binning.md",
+
+try:
+    _meta = metadata("thetaverse")
+    release = _meta["Version"]
+except Exception as exc:  # pragma: no cover - the package must be installed
+    raise RuntimeError("ThetaVerse must be installed before building the docs") from exc
+version = ".".join(release.split(".")[:2])
+
+# --------------------------------------------------------------------------
+# General configuration
+# --------------------------------------------------------------------------
+
+extensions = [
+    "myst_nb",  # Markdown (MyST) + .ipynb sources, with build-time execution
+    "sphinx.ext.autodoc",
+    "sphinx.ext.autosummary",
+    "sphinx.ext.intersphinx",
+    "sphinx.ext.linkcode",  # [source] links to source repository
+    "sphinx.ext.napoleon",  # harmless alongside numpydoc; renders stray Google-style bits
+    "numpydoc",  # ThetaVerse docstrings are NumPy style throughout
+    "sphinx_copybutton",
+    "sphinx_design",
+    "notebook_autosummary",  # reference pages of autosummary directives in notebook cells
 ]
+
+# Autosummary stubs legitimately live outside every toctree; suppress only
+# that structural notice. All content and reference warnings remain errors in
+# the strict CI build.
+suppress_warnings = ["toc.not_included"]
+
 templates_path = ["_templates"]
 html_static_path = ["_static"]
-html_css_files = ["tutorials.css"]
-html_favicon = "_static/thetaverse-logo.png"
-html_sidebars = {"**": ["navigation.html"]}
-html_theme_options = {
-    "page_width": "100%",
-    "sidebar_width": "280px",
-    "fixed_sidebar": True,
-    "body_text": "#262324",
-    "link": "#651616",
-    "link_hover": "#8C2323",
-    "sidebar_text": "#4B4244",
-    "sidebar_link": "#3D3335",
-    "sidebar_link_underscore": "transparent",
-    "code_bg": "#F7F1F1",
-    "code_text": "#581414",
-    "code_hover": "#EFE5E5",
-    "anchor": "#D8C6C6",
-    "anchor_hover_bg": "#F4EAEA",
-    "anchor_hover_fg": "#651616",
-    "font_family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
-    "head_font_family": "'Source Serif 4', Georgia, 'Times New Roman', serif",
-    "code_font_family": "'JetBrains Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace",
-    "font_size": "15.5px",
-    "show_powered_by": False,
+
+source_suffix = {
+    ".rst": "restructuredtext",
+    ".md": "myst-nb",
+    ".ipynb": "myst-nb",
 }
+
+master_doc = "index"
+
+exclude_patterns = [
+    "_build",
+    "_scripts",
+    "jupyter_execute",
+    # Core object method pages are generated by autosummary but excluded from
+    # the published navigation to keep the reference focused on public symbols.
+    "api/reference/core/thetaverse.core.Artifact.*.rst",
+    "api/reference/core/thetaverse.core.MuThetaData.*.rst",
+    "**.ipynb_checkpoints",
+    "Thumbs.db",
+    ".DS_Store",
+    # Working documents kept in the repo for traceability, not published.
+    "adr",
+    "adr/**",
+    # Tutorial inputs and their attribution notes are files of the repository,
+    # not pages of the site.
+    "tutorials/data",
+    "tutorials/data/**",
+    # Outputs of the notebook refresh command are never documentation sources.
+    "**/_runs",
+    "**/_runs/**",
+]
+
+
+def _markdown_companions(source_root: Path) -> list[str]:
+    """Markdown files that share their stem with an executed notebook.
+
+    Pages that carry code are written as Markdown and rendered as the executed
+    notebook beside them (``docs/_scripts/notebook_pages.py sync``). The notebook
+    is the canonical page; its Markdown companion stays readable in the
+    repository but would create a duplicate Sphinx document name.
+    """
+    return [
+        path.relative_to(source_root).as_posix()
+        for path in sorted(source_root.rglob("*.md"))
+        if path.with_suffix(".ipynb").is_file()
+    ]
+
+
+exclude_patterns += _markdown_companions(Path(__file__).resolve().parent)
+
+# Warnings are errors in CI (`sphinx-build -W --keep-going`). Only the
+# autosummary toctree notice above is suppressed; content warnings still fail.
+nitpicky = False
+
+# --------------------------------------------------------------------------
+# MyST / MyST-NB
+# --------------------------------------------------------------------------
+
+myst_enable_extensions = [
+    "colon_fence",
+    "deflist",
+    "html_image",
+    "substitution",
+    "linkify",
+]
+myst_url_schemes = ("http", "https", "mailto")
+# Auto-generate anchors so prose can link to a section of another page.
+myst_heading_anchors = 4
+
+# Documentation builds render committed outputs only. Fresh-kernel execution and
+# canonical output comparison are separate CI gates, so a successful docs build
+# cannot be mistaken for a reproducible notebook run.
+nb_execution_mode = "off"
+nb_execution_timeout = 300
+nb_execution_raise_on_error = True
+nb_merge_streams = True
+# Warning text on stderr (FutureWarnings and friends) would drown the actual
+# results; errors still fail the build.
+nb_output_stderr = "remove"
+
+# --------------------------------------------------------------------------
+# API reference (autodoc / autosummary / numpydoc)
+# --------------------------------------------------------------------------
+
+autosummary_generate = True
+autosummary_imported_members = False
+
+autodoc_default_options = {
+    "members": True,
+    "show-inheritance": True,
+    "member-order": "bysource",
+}
+autoclass_content = "class"
+# Types are already written in the NumPy-style docstrings; re-rendered
+# signature annotations would duplicate them.
+autodoc_typehints = "none"
+
+numpydoc_show_class_members = False
+numpydoc_class_members_toctree = False
+numpydoc_attributes_as_param_list = False
+
+intersphinx_mapping = {
+    "python": ("https://docs.python.org/3/", None),
+    "numpy": ("https://numpy.org/doc/stable/", None),
+    "pandas": ("https://pandas.pydata.org/docs/", None),
+    "scipy": ("https://docs.scipy.org/doc/scipy/", None),
+    "matplotlib": ("https://matplotlib.org/stable/", None),
+    "sklearn": ("https://scikit-learn.org/stable/", None),
+}
+if os.environ.get("THETAVERSE_DOCS_OFFLINE") == "1":
+    intersphinx_mapping = {}
+
+
+# --------------------------------------------------------------------------
+# [source] links to source repository
+# --------------------------------------------------------------------------
+
+_repository_url = "https://github.com/PKU-EMBL/ThetaVerse"
+_repository_branch = (
+    os.environ.get("THETAVERSE_DOCS_BRANCH")
+    or os.environ.get("READTHEDOCS_GIT_IDENTIFIER")
+    or os.environ.get("GITHUB_REF_NAME")
+    or "dev"
+)
+
+
+def _git_ref() -> str:
+    """The ref to link to: the RTD/CI ref when available, else dev."""
+    return _repository_branch
+
+
+def linkcode_resolve(domain: str, info: dict) -> str | None:
+    """Resolve a documented object to its source repository source location."""
+    if domain != "py" or not info.get("module"):
+        return None
+
+    import thetaverse
+
+    module = sys.modules.get(info["module"])
+    if module is None:
+        try:
+            module = __import__(info["module"], fromlist=[""])
+        except ImportError:
+            return None
+
+    obj = module
+    for part in info.get("fullname", "").split("."):
+        obj = getattr(obj, part, None)
+        if obj is None:
+            return None
+    obj = inspect.unwrap(obj) if callable(obj) else obj
+
+    try:
+        source_file = inspect.getsourcefile(obj)
+        source_lines, start = inspect.getsourcelines(obj)
+    except (TypeError, OSError):
+        return None
+    if source_file is None:
+        return None
+
+    package_root = Path(inspect.getfile(thetaverse)).parent
+    try:
+        relative = Path(source_file).resolve().relative_to(package_root.resolve())
+    except ValueError:
+        return None
+
+    end = start + len(source_lines) - 1
+    return (
+        f"{_repository_url}/blob/{_git_ref()}/src/thetaverse/{relative.as_posix()}#L{start}-L{end}"
+    )
+
+
+# --------------------------------------------------------------------------
+# HTML output (sphinx-book-theme)
+# --------------------------------------------------------------------------
+
+html_theme = "sphinx_book_theme"
+html_title = "ThetaVerse dev"
+html_baseurl = "https://thetaverse.readthedocs.io/en/latest/"
+html_404 = "404.md"
+html_favicon = "_static/favicon.png"
+# The lockup sits at the top of the primary sidebar; the theme repeats it in the
+# narrow-screen drawer. No navigation links live in the header.
+html_logo = "_static/thetaverse-reference-lockup.png"
+html_extra_path = ["robots.txt", "developer/validation-evidence-register.json"]
+html_css_files = ["custom.css"]
+html_js_files = ["site.js"]
+
+html_theme_options = {
+    "repository_url": _repository_url,
+    "repository_branch": _repository_branch,
+    "path_to_docs": "docs",
+    "use_repository_button": False,
+    "use_edit_page_button": False,
+    "use_download_button": True,
+    "use_source_button": True,
+    "use_issues_button": False,
+    # The search field sits in the sidebar, so the theme's header copy is off.
+    "navbar_persistent": [],
+    "home_page_in_toc": True,
+    "show_navbar_depth": 1,
+    # The navigation tree stops at three levels: section, group, page.
+    "max_navbar_depth": 3,
+    "show_toc_level": 2,
+    "sidebar_includehidden": False,
+    "navigation_with_keys": True,
+}
+
+# Like the tutorial pages, the API branch of the navigation tree keeps module
+# pages at the second level and lists every generated function and class page
+# at the third. autosummary records one hidden toctree per module page, and the
+# theme includes hidden toctrees, so no extra hook is needed.
+
+pygments_dark_style = "monokai"
+
+
+# --------------------------------------------------------------------------
+# Linkcheck
+# --------------------------------------------------------------------------
+
+linkcheck_ignore = [
+    # RTD rejects the linkchecker's default user agent often enough that the
+    # project's own (future) site is not worth checking against itself.
+    r"https://thetaverse\.readthedocs\.io/.*",
+    # Private repository: anonymous HTTP GETs return 404 even though the
+    # project exists for collaborators; do not fail CI on that.
+    r"https://github\.com/PKU-EMBL/ThetaVerse(?:/.*)?(?:#.*)?$",
+    # These public pages reject the linkchecker or its redirect target even
+    # though the URLs are valid references: SourceForge serves 403 to the
+    # checker, and the NAR DOI resolves to an anti-bot-protected OUP page.
+    r"https://bowtie-bio\.sourceforge\.net/bowtie2/manual\.shtml",
+    r"https://doi\.org/10\.1093/nar/gkaf1115",
+]
+linkcheck_report_timeouts_as_broken = False

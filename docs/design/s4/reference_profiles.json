@@ -1,0 +1,589 @@
+{
+  "A": {
+    "schema": "thetaverse.reference-profile/v1-draft",
+    "name": "A",
+    "origin": "senior_framework_plan",
+    "execution_state": "planning_definition_only",
+    "complete_reference_validated": false,
+    "required_inputs": [
+      "paired_read_manifest",
+      "sample_metadata"
+    ],
+    "stages": [
+      {
+        "name": "qc",
+        "tools": [
+          "fastp"
+        ],
+        "resources": [],
+        "depends_on": []
+      },
+      {
+        "name": "host_removal",
+        "tools": [
+          "bowtie2",
+          "bowtie2-build",
+          "samtools"
+        ],
+        "resources": [
+          "host_reference"
+        ],
+        "depends_on": [
+          "qc"
+        ]
+      },
+      {
+        "name": "taxonomy",
+        "tools": [
+          "metaphlan"
+        ],
+        "resources": [
+          "metaphlan_db"
+        ],
+        "depends_on": [
+          "host_removal"
+        ]
+      },
+      {
+        "name": "function",
+        "tools": [
+          "humann"
+        ],
+        "resources": [
+          "humann_nucleotide_db",
+          "humann_protein_db"
+        ],
+        "depends_on": [
+          "host_removal"
+        ]
+      },
+      {
+        "name": "typed_import",
+        "tools": [],
+        "resources": [],
+        "depends_on": [
+          "taxonomy",
+          "function"
+        ]
+      },
+      {
+        "name": "bundle",
+        "tools": [],
+        "resources": [],
+        "depends_on": [
+          "typed_import"
+        ]
+      }
+    ],
+    "tool_versions": "must be explicitly locked; never inferred from plugin names",
+    "database_versions": "must be explicitly locked and checksummed",
+    "scientific_parameters": "case-specific explicit lock required",
+    "maturity": "no automatic L3 or L4 promotion"
+  },
+  "B": {
+    "schema": "thetaverse.reference-profile/v1-draft",
+    "name": "B",
+    "origin": "senior_framework_plan",
+    "execution_state": "planning_definition_only",
+    "complete_reference_validated": false,
+    "required_inputs": [
+      "paired_read_manifest",
+      "sample_metadata"
+    ],
+    "stages": [
+      {
+        "name": "qc",
+        "tools": [
+          "fastp"
+        ],
+        "resources": [],
+        "depends_on": []
+      },
+      {
+        "name": "host_removal",
+        "tools": [
+          "bowtie2",
+          "bowtie2-build",
+          "samtools"
+        ],
+        "resources": [
+          "host_reference"
+        ],
+        "depends_on": [
+          "qc"
+        ]
+      },
+      {
+        "name": "assembly",
+        "tools": [
+          "megahit"
+        ],
+        "resources": [],
+        "depends_on": [
+          "host_removal"
+        ]
+      },
+      {
+        "name": "coverage",
+        "tools": [
+          "bowtie2",
+          "bowtie2-build",
+          "samtools"
+        ],
+        "resources": [],
+        "depends_on": [
+          "assembly"
+        ]
+      },
+      {
+        "name": "binning",
+        "tools": [
+          "metabat2",
+          "jgi_summarize_bam_contig_depths",
+          "runMaxBin.pl",
+          "concoct"
+        ],
+        "resources": [],
+        "depends_on": [
+          "coverage"
+        ]
+      },
+      {
+        "name": "refinement",
+        "tools": [
+          "DAS_Tool"
+        ],
+        "resources": [],
+        "depends_on": [
+          "binning"
+        ]
+      },
+      {
+        "name": "quality",
+        "tools": [
+          "checkm2",
+          "gunc"
+        ],
+        "resources": [
+          "checkm2_db",
+          "gunc_db"
+        ],
+        "depends_on": [
+          "refinement"
+        ]
+      },
+      {
+        "name": "taxonomy",
+        "tools": [
+          "gtdbtk"
+        ],
+        "resources": [
+          "gtdb_db"
+        ],
+        "depends_on": [
+          "quality"
+        ]
+      },
+      {
+        "name": "genes",
+        "tools": [
+          "prodigal"
+        ],
+        "resources": [],
+        "depends_on": [
+          "quality"
+        ]
+      },
+      {
+        "name": "annotation",
+        "tools": [
+          "amrfinder",
+          "genomad",
+          "run_dbcan"
+        ],
+        "resources": [
+          "amrfinder_db",
+          "genomad_db",
+          "dbcan_db"
+        ],
+        "depends_on": [
+          "genes"
+        ]
+      },
+      {
+        "name": "relations",
+        "tools": [],
+        "resources": [],
+        "depends_on": [
+          "taxonomy",
+          "annotation"
+        ]
+      },
+      {
+        "name": "bundle",
+        "tools": [],
+        "resources": [],
+        "depends_on": [
+          "relations"
+        ]
+      }
+    ],
+    "tool_versions": "must be explicitly locked; never inferred from plugin names",
+    "database_versions": "must be explicitly locked and checksummed",
+    "scientific_parameters": "case-specific explicit lock required",
+    "maturity": "no automatic L3 or L4 promotion"
+  },
+  "reference-paper": {
+    "schema": "thetaverse.reference-profile/v1-draft",
+    "name": "reference-paper",
+    "origin": "External THMP methods and author archives",
+    "execution_state": "planning_definition_only",
+    "complete_reference_validated": false,
+    "required_inputs": [
+      "paired_read_manifest",
+      "sample_metadata"
+    ],
+    "stages": [
+      {
+        "name": "qc",
+        "tools": [
+          "reference-cli",
+          "fastp"
+        ],
+        "resources": [
+          "reference_environment_lock"
+        ],
+        "depends_on": []
+      },
+      {
+        "name": "host_removal",
+        "tools": [
+          "reference-cli",
+          "bowtie2",
+          "samtools"
+        ],
+        "resources": [
+          "human_pangenome"
+        ],
+        "depends_on": [
+          "qc"
+        ]
+      },
+      {
+        "name": "assembly",
+        "tools": [
+          "reference-cli",
+          "spades.py"
+        ],
+        "resources": [],
+        "depends_on": [
+          "host_removal"
+        ]
+      },
+      {
+        "name": "mapping",
+        "tools": [
+          "reference-cli",
+          "bowtie2",
+          "samtools"
+        ],
+        "resources": [],
+        "depends_on": [
+          "assembly"
+        ]
+      },
+      {
+        "name": "binning",
+        "tools": [
+          "reference-cli",
+          "metabat2"
+        ],
+        "resources": [],
+        "depends_on": [
+          "mapping"
+        ]
+      },
+      {
+        "name": "quality",
+        "tools": [
+          "reference-cli",
+          "busco"
+        ],
+        "resources": [
+          "bacteria_odb12"
+        ],
+        "depends_on": [
+          "binning"
+        ]
+      },
+      {
+        "name": "dereplication",
+        "tools": [
+          "reference-cli",
+          "sourmash"
+        ],
+        "resources": [],
+        "depends_on": [
+          "quality"
+        ]
+      },
+      {
+        "name": "taxonomy",
+        "tools": [
+          "reference-cli",
+          "kraken2"
+        ],
+        "resources": [
+          "kraken2_pluspfp"
+        ],
+        "depends_on": [
+          "dereplication"
+        ]
+      },
+      {
+        "name": "abundance",
+        "tools": [
+          "reference-cli",
+          "bowtie2",
+          "samtools"
+        ],
+        "resources": [],
+        "depends_on": [
+          "dereplication"
+        ]
+      },
+      {
+        "name": "evaluation",
+        "tools": [
+          "reference-cli",
+          "metaquast.py"
+        ],
+        "resources": [
+          "cami_truth",
+          "taxonomy_alignment",
+          "composition_environment_lock"
+        ],
+        "depends_on": [
+          "taxonomy",
+          "abundance"
+        ]
+      }
+    ],
+    "tool_versions": "must be explicitly locked; never inferred from plugin names",
+    "database_versions": "must be explicitly locked and checksummed",
+    "scientific_parameters": "case-specific explicit lock required",
+    "maturity": "no automatic L3 or L4 promotion",
+    "expected_samples": 49,
+    "author_repository_commit": "bcc42311b3f82553727dbe912ff084ec759e20dc",
+    "parameters": {
+      "qc.qualified_quality_phred": 30,
+      "qc.cut_tail": true,
+      "assembly.meta": true,
+      "assembly.coassemble": false,
+      "quality.where": "completeness>50",
+      "quality.lineage": "bacteria_odb12",
+      "sourmash.ksizes": 35,
+      "sourmash.scaled": 10,
+      "dereplication.similarity_threshold": 0.97,
+      "abundance.min_mapq": 42,
+      "abundance.min_base_quality": 20,
+      "abundance.metric": null,
+      "taxonomy.confidence": null,
+      "composition.depth": 7
+    },
+    "unresolved": [
+      "paper scaled 10 versus archived 100",
+      "paper base quality 20 versus archived 0",
+      "THMP Kraken confidence refers to another paper section; archived confidence is 0.0",
+      "historical CLI and complete environment/database locks are not reconstructed",
+      "paper does not explicitly fix RPKM versus TPM for all benchmark outputs"
+    ],
+    "no_substitutions": {
+      "metaSPAdes": "MEGAHIT",
+      "BUSCO": "CheckM2",
+      "Kraken2": "GTDB-Tk"
+    },
+    "parameter_sources": {
+      "composition.depth": "author notebook cell 41, not an explicit paper parameter",
+      "abundance.metric": "paper discusses RPKM/TPM without fixing one; archives explicitly use tpm",
+      "qc": "paper and nearest fastp ancestors of all 49 archived assemblies; earlier Q32 ancestry retained separately"
+    }
+  },
+  "reference-archive": {
+    "schema": "thetaverse.reference-profile/v1-draft",
+    "name": "reference-archive",
+    "origin": "External THMP methods and author archives",
+    "execution_state": "planning_definition_only",
+    "complete_reference_validated": false,
+    "required_inputs": [
+      "paired_read_manifest",
+      "sample_metadata"
+    ],
+    "stages": [
+      {
+        "name": "qc",
+        "tools": [
+          "reference-cli",
+          "fastp"
+        ],
+        "resources": [
+          "reference_environment_lock"
+        ],
+        "depends_on": []
+      },
+      {
+        "name": "host_removal",
+        "tools": [
+          "reference-cli",
+          "bowtie2",
+          "samtools"
+        ],
+        "resources": [
+          "human_pangenome"
+        ],
+        "depends_on": [
+          "qc"
+        ]
+      },
+      {
+        "name": "assembly",
+        "tools": [
+          "reference-cli",
+          "spades.py"
+        ],
+        "resources": [],
+        "depends_on": [
+          "host_removal"
+        ]
+      },
+      {
+        "name": "mapping",
+        "tools": [
+          "reference-cli",
+          "bowtie2",
+          "samtools"
+        ],
+        "resources": [],
+        "depends_on": [
+          "assembly"
+        ]
+      },
+      {
+        "name": "binning",
+        "tools": [
+          "reference-cli",
+          "metabat2"
+        ],
+        "resources": [],
+        "depends_on": [
+          "mapping"
+        ]
+      },
+      {
+        "name": "quality",
+        "tools": [
+          "reference-cli",
+          "busco"
+        ],
+        "resources": [
+          "bacteria_odb12"
+        ],
+        "depends_on": [
+          "binning"
+        ]
+      },
+      {
+        "name": "dereplication",
+        "tools": [
+          "reference-cli",
+          "sourmash"
+        ],
+        "resources": [],
+        "depends_on": [
+          "quality"
+        ]
+      },
+      {
+        "name": "taxonomy",
+        "tools": [
+          "reference-cli",
+          "kraken2"
+        ],
+        "resources": [
+          "kraken2_pluspfp"
+        ],
+        "depends_on": [
+          "dereplication"
+        ]
+      },
+      {
+        "name": "abundance",
+        "tools": [
+          "reference-cli",
+          "bowtie2",
+          "samtools"
+        ],
+        "resources": [],
+        "depends_on": [
+          "dereplication"
+        ]
+      },
+      {
+        "name": "evaluation",
+        "tools": [
+          "reference-cli",
+          "metaquast.py"
+        ],
+        "resources": [
+          "cami_truth",
+          "taxonomy_alignment",
+          "composition_environment_lock"
+        ],
+        "depends_on": [
+          "taxonomy",
+          "abundance"
+        ]
+      }
+    ],
+    "tool_versions": "must be explicitly locked; never inferred from plugin names",
+    "database_versions": "must be explicitly locked and checksummed",
+    "scientific_parameters": "case-specific explicit lock required",
+    "maturity": "no automatic L3 or L4 promotion",
+    "expected_samples": 49,
+    "author_repository_commit": "bcc42311b3f82553727dbe912ff084ec759e20dc",
+    "parameters": {
+      "qc.qualified_quality_phred": 30,
+      "qc.cut_tail": true,
+      "assembly.meta": true,
+      "assembly.coassemble": false,
+      "quality.where": "completeness>50",
+      "quality.lineage": "bacteria_odb12",
+      "sourmash.ksizes": 35,
+      "sourmash.scaled": 100,
+      "dereplication.similarity_threshold": 0.97,
+      "abundance.min_mapq": 42,
+      "abundance.min_base_quality": 0,
+      "abundance.metric": "TPM",
+      "taxonomy.confidence": 0.0,
+      "composition.depth": 7,
+      "assembly.threads": 4,
+      "assembly.memory_gb": 250
+    },
+    "unresolved": [
+      "paper scaled 10 versus archived 100",
+      "paper base quality 20 versus archived 0",
+      "THMP Kraken confidence refers to another paper section; archived confidence is 0.0",
+      "historical CLI and complete environment/database locks are not reconstructed"
+    ],
+    "no_substitutions": {
+      "metaSPAdes": "MEGAHIT",
+      "BUSCO": "CheckM2",
+      "Kraken2": "GTDB-Tk"
+    },
+    "parameter_sources": {
+      "composition.depth": "author notebook cell 41, not an explicit paper parameter",
+      "abundance.metric": "paper discusses RPKM/TPM without fixing one; archives explicitly use tpm",
+      "qc": "paper and nearest fastp ancestors of all 49 archived assemblies; earlier Q32 ancestry retained separately"
+    }
+  }
+}

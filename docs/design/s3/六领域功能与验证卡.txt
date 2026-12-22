@@ -1,0 +1,85 @@
+ThetaVerse S3 六领域功能与验证卡
+
+审查范围
+
+本轮推进核心分析、统计一致性和图表语义。学长方案及原实施计划继续有效。既有扩展接口保留，首篇范围没有增加模型训练或宿主概率预测。所有材料保存在本地。
+
+软件验证检查字段、单位、错误处理、确定性、去重和存储行为。数值验证使用固定参考实现和构造输入核对统计量、p 值、效应及置信区间。生物学验证需要独立的真实样本、真值或阳性阴性证据及适当设计。三类证据分别登记。
+
+L3 仅用于本轮确有独立参考数值的具体计算范围。它不覆盖整个领域模块、全部输入分布或全部外部工具。六领域不能因接口齐全而整体升为 L3。
+
+Taxonomy
+
+输入为带明确 Sample 观测、计数或丰度单位及分类字段的 ThetaData 或 SparseThetaData。正式计算入口为 tv.taxon.collapse_features，统计入口使用 tv.stats 中的同源函数。
+
+输出为按指定分类字段聚合的矩阵、原始特征到类别的映射、输入层语义及来源元信息。sum 保留原测量单位，mean 与 max 明确标记新的聚合类型。原有接口和不带语义的旧对象仍可使用。
+
+外部分类工具仍由原有 MetaPhlAn、Kraken、GTDB 等 reader 和 adapter 接入。本轮不执行分类工具，不验证分类准确率。不能将跨数据库同名分类直接解释为同一概念。
+
+图表使用已有 PlotSpec 和 abundance_bar，纵轴读取实际所选层单位。示例提供原始分类表、聚合表、图规格及 PNG。构造用例核对 dense 与 sparse 的聚合结果和质量守恒。真实样本多样性和组间生态差异尚未验证。
+
+Function
+
+投影输入为观测乘来源实体矩阵及带显式权重的多对多映射。tv.function.project_annotations 检查所选 layer 的单位。weighted 保留给定权重，fractional 按来源实体分配。未分配质量单独记录，不能假定所有投影均保持总量。
+
+输出为功能矩阵、映射指纹、映射版本元信息、所选层声明及逐观测未分配质量。稀疏输入保持稀疏。映射权重不是自动校准的生物学概率。
+
+新增 tv.function.module_step_coverage。输入为 entity_id 与 KO 注释，以及明确的 module、step、KO 定义和已筛查实体列表。同一步列出的 KO 为任选满足，所有步骤分别计算覆盖。输出包括已覆盖和缺失步骤、总步骤、覆盖比例及定义版本。
+
+该入口不解析完整 KEGG 表达式，不处理任意酶复合体、可选步骤和嵌套逻辑，也不计算通路活性或丰度。完整数据库文件由调用方提供。本轮没有附带或改写 KEGG 知识库。
+
+既有 HUMAnN、eggNOG、KofamScan 等接入保持原接口。图表为功能矩阵及步骤覆盖表。构造用例核对显式权重、fractional 守恒、未映射质量和步骤缺失。富集对照 Fisher 检验及明确背景，不能把构造数值验证解释为真实功能变化。
+
+MAG
+
+输入为 CheckM 或 CheckM2 质量估计表、显式 MAG 身份及已有关系项目。正式入口包括 read_mag_quality、filter_mags_by_quality 和已有关系查询。
+
+输出为质量筛选表、完整度减五倍污染度的评分和 MAG 功能关系上下文。质量评分要求有限且非负的质量估计，缺失和非法值报错。该评分不等于 MIMAG 完整高质量标准。
+
+图表提供质量估计散点及真实历史 MAG 的功能计数。MAG 观测不会在正式样本推断入口中变成独立生物样本。MAG 层描述性统计继续可用。基于 MAG 的推断需要另行定义独立性和抽样设计。
+
+Windows 回归再次发现既有 FASTA 导出目录替换的访问锁失败。导出入口复用已有有界重试，临时锁重试后提交，永久错误继续报错。故障注入核对两条路径，不排除相应用例。
+
+本轮历史材料来自 GCA_016722045.1，属于既有结果的分析复查，没有重新评估 MAG 回收准确率、完整参考流程或 CAMI 真值。
+
+ARG
+
+旧 harmonize_arg、arg_tdata 和 arg_tool_agreement 保留。旧 arg_tdata 仍计算工具命中条数，多工具支持可能重复计数。它不应被写成去重基因数。
+
+新增 resolve_arg_ontology。输入命中表必须给出 sample_id、已限定范围的 locus_id、native_id、database、database_version 和 evidence_id。映射表额外给出 ARO、drug_class 和 mechanism，缺失机制保持缺失。匹配键同时包含数据库、版本及原生 ID。
+
+输出保留原始命中、映射、版本、指纹及映射状态。同一原生键映射到多个 ARO 时保留冲突，不按首行选择。该入口消费调用方提供的映射，不自带权威 ARO 或 argNorm 数据库，也不根据基因符号猜测 ARO。
+
+新增 arg_locus_counts。输入为上述结果及明确已筛查样本列表。以样本、限定范围 locus 和 ARO 去重，重复工具支持保留在证据表。未映射命中不计入 ARO 数量，但保留审计。冲突需显式解决后再计数。空命中需要明确特征范围，未筛查样本不加入零行。
+
+输出单位为 locus_count，不能解释为 read abundance、表达量或独立重复。图表使用去重 locus 矩阵。当前证据为软件构造反例，真实 ARG 阳性、版本固定的正式 ontology crosswalk 及多工具完整验证仍缺失。
+
+MGE
+
+输入为明确 genome、contig、gene 或 element ID 与坐标。新增 normalize_element_intervals，只接受调用方明确声明的 1-based-inclusive 或 0-based-half-open，不依据 IntegronFinder 等生产者名称推断坐标原点。
+
+link_gene_elements 继续使用半开区间连接。输出保留原字段并增加 coordinate_overlap 证据类型、双方来源证据 ID 和输入表。相邻边界不构成重叠，同名 contig 位于不同 MAG 时不连接。gene_fraction 为区间覆盖比例。
+
+区间图给出基因和元素位置及实际阈值。该输出只支持明确区间共定位，不证明宿主身份、水平转移或风险概率。真实 MGE 阳性及 ARG 与 MGE 联合输出尚缺，软件区间反例不能代替这些材料。
+
+CAZyme
+
+输入为基因、家族、证据方法和可选蛋白 domain 区间。新增 summarize_cazyme_evidence，按 gene-family 的不同方法数筛选，再分别统计基因、原始证据行和不同原生区间。重复 HMM 命中及多个方法不会各自增加基因数。
+
+蛋白区间缺失时保持未知。不同原生区间的数量不等于实验确认的结构域数量。阈值 min_methods 由调用方明确指定，本轮不把单 HMM 证据写成 dbCAN 多方法共识。
+
+新增 cgc_substrate_context，按明确的 genome 与 CGC 键关联基因和底物预测。未知 CGC 被拒绝，不同预测方法的矛盾底物保留。缺少预测保持缺失，不解释为无底物利用能力。
+
+历史 HMM 输出分析得到 458 条通过既定过滤的证据行、140 个不同基因、65 个家族及 157 个 gene-family 对。提高到两种方法支持后没有保留项，原因是原始实验只有 HMM 方法。没有重新运行 dbCAN ensemble、CGC 或 substrate 流程。
+
+图表和输入样例
+
+examples/s3_core_analysis.py 包含六个独立构造示例，输出 inputs、tables、figures 和 figure_manifest。每张图登记实际输入表、绘图方式、参数、实体、单位及文件指纹。四张计数图使用原有 PlotSpec，另外两张为质量散点及区间示意的普通 Matplotlib 图。
+
+这些图用于检查输入输出及绘图行为，不能作为论文中的真实环境结果。历史 MAG 的 CAZyme 图使用原生 HMM 结果，仍只属于既有结果重分析。
+
+待补材料
+
+需要版本固定且具有使用依据的 ARO 映射、真实 ARG 与 MGE 阳性输出、完整 dbCAN CGC 与底物原生结果、可比的 taxonomy 与 function 数据、独立样本 metadata 以及实际筛查覆盖信息。达到这些条件后才能完成相应生物学验证并调整领域成熟度。
+
+S4 参考工作流、完整 外部参考工作流 复现和 S5 真实主队列不在本轮启动。所有新增和保留问题在本地文档中交审。

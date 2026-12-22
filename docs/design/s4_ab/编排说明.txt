@@ -1,0 +1,51 @@
+ThetaVerse S4 的 A 与 B 本地编排
+
+定位
+
+本轮按学长方案连接现有执行器、reader、关系构建器和开放 bundle，没有新增组装、分箱或功能预测算法。原有 Workflow、Step、build_workflow 和各工具接口保留。
+
+新增入口
+
+build_reference_workflow 接收 A 或 B、显式 manifest、资源映射、样本 metadata、参数和输出目录，返回已有 Workflow 类型。
+构建和 plan 不执行程序、不写目录、不下载资源。运行前检查双端 FASTQ 格式、配对与文件指纹。资源目录在消费它的阶段检查，缺库时可以先验证已具备的前段。
+reference_subworkflow 选择具名目标和全部祖先，复用同一工作目录的缓存及锁。目标步骤全部成功只表示所选范围完成。
+
+A
+
+双端 reads 经 fastp 和既有去宿主流程，先保留成对非宿主 reads。
+两个 mate 文件顺序连接成非配对 profiling 输入，不称为 overlap merge，组装与比对仍使用分开的双端文件。
+MetaPhlAn 固定明确的数据库 index，使用 offline 模式。HUMAnN 显式消费该 MetaPhlAn profile，核酸与蛋白库也是显式输入。
+导入物种层的百分比组成及 HUMAnN 三类表，按显式样本 ID 对齐并保存开放 bundle。
+HUMAnN 分层与非分层行均保留，不自动求和。未在输出中出现的特征在跨样本对齐时保持未知，不自动补零。
+原生功能丰度只有调用方明确声明 RPK 时才赋该单位，否则保持未知。通路 coverage 为 fraction，不替换为 TPM。
+
+B
+
+本轮使用逐样本组装及该样本到本身 assembly 的比对，不暗示已经支持 coassembly 或全部样本交叉比对。
+MetaBAT2 使用 JGI depth，MaxBin2 使用从 totalAvgDepth 导出的无表头两列表。不能把 variance 或 contig 长度当作丰度。
+CONCOCT 按切片、切片 coverage、聚类及归并顺序执行。归并结果必须回到原始 contig ID。
+三个 binner 的 contig 分配表分别核对原始 assembly 的序列和 ID，再进入 DAS Tool。
+任一 binner 没有有效分配时当前保守停止，不把不存在的三路整合写成成功。DAS Tool 没有选出 MAG 时也停止，不制造 MAG 或继续空输入注释。
+选定 MAG 接受 CheckM2、GUNC 和 GTDB-Tk。所有选定 MAG 均保留质量报告，没有隐式声称达到高质量 MAG 标准。
+逐 MAG 调用 Prodigal，再使用蛋白级 AMRFinderPlus、dbCAN 和核酸级 geNomad。仅选定 MAG 内的基因被预测，未分箱 contig 的基因调用状态为未执行。
+通过显式 GFF 与 protein 对应构建 Gene 和 Contig，通过 bin FASTA 构建 Contig 与 MAG，GTDB 分类通过证据构建 MAG 与 TaxonConcept。
+ARG 和 CAZyme 原生注释连接到基因。AMRFinder symbol 不自动声明为 ARO，dbCAN 蛋白 domain 坐标不当作基因组坐标。
+geNomad 使用自身的基因调用和区域定义。原生表进入项目，但不强行连接到独立 Prodigal ID，也不产生 ARG 与 MGE 的宿主预测。
+
+可追溯性
+
+外部命令继续通过已有执行器运行，参数、输出、数据库及源文件内容参与缓存核验。
+Python 转换步骤也有命令和输出指纹，相关 helper 源码变化会使缓存失效。
+对象保留前驱执行 manifest、原生质量分类表、注释子命令和原始文件指纹。版本参数中由调用方填写的值是声明，不能当作已独立核验的环境锁。
+完整依赖环境、容器 digest 和全部工具内部子程序仍需单独固定，当前机制不能声称任意机器上的 exact replay 已通过。
+
+兼容修正
+
+复用组装 recipe 时显式准备父工作目录，同时让 MEGAHIT 自己创建尚不存在的输出目录。
+GUNC 1.0.6 的目录输入参数为 -d，-i 是单个 FASTA。修正 adapter 命令后 input_dir 等 Python 参数不变。
+dbCAN 的 family HMM、DIAMOND 与 subfamily 分析分别限制线程，不能仅限制前两者而保留隐藏的十二线程默认值。
+
+状态
+
+A 和 B 的软件编排可交审。构造 CLI 输出和局部原生运行分别记录，完整公开数据端到端与生物学验证尚未完成。
+外部参考工作流 严格复现保持独立，原文的工具及参数差异未被 A 或 B 替代。ThetaSpec 继续为草案，不启动 S5。

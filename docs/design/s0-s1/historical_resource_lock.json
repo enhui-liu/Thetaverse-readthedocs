@@ -1,0 +1,63 @@
+{
+  "authority_sha256": "0ce382cf8ca5b92596622509a621b462a7aef10d11dceb7a9728a51e6ce06c6c",
+  "historical_files": [
+    {
+      "path": "C:\\Users\\bf-pc\\Desktop\\demo\\ThetaVerse_基准与注释实验_20261105\\inputs\\JADKGY01.fasta.gz",
+      "sha256": "bcb4d77d7295aca11611cded4d41ca9e30d2b32d4915704be777167818099340",
+      "bytes": 1880920,
+      "status": "existing historical input or result, not rerun in S0/S1"
+    },
+    {
+      "path": "C:\\Users\\bf-pc\\Desktop\\demo\\ThetaVerse_基准与注释实验_20261105\\inputs\\dbCAN.hmm",
+      "sha256": "396c791fb13defab152864d8046687ef03b492937ec6f9bbab008bc77cbaa7a5",
+      "bytes": 129842960,
+      "status": "existing historical input or result, not rerun in S0/S1"
+    },
+    {
+      "path": "C:\\Users\\bf-pc\\Desktop\\demo\\ThetaVerse_基准与注释实验_20261105\\mag_experiment\\gene_calling_validation.json",
+      "sha256": "cbd166c4d92419ecf8195ac79cb6f9ed1f45522835b0c5a30aeb77696161ddf4",
+      "bytes": 232,
+      "status": "existing historical input or result, not rerun in S0/S1"
+    },
+    {
+      "path": "C:\\Users\\bf-pc\\Desktop\\demo\\ThetaVerse_基准与注释实验_20261105\\mag_experiment\\cazyme_validation.json",
+      "sha256": "ce7d7288f996b93fb9f4487fceeb1d57e1e69207922d35f14a1971b055c07c5b",
+      "bytes": 320,
+      "status": "existing historical input or result, not rerun in S0/S1"
+    },
+    {
+      "path": "C:\\Users\\bf-pc\\Desktop\\demo\\ThetaVerse_基准与注释实验_20261105\\mag_experiment\\quality_context.json",
+      "sha256": "804fd81a820b1d5e85df17a38987486d4ffed7f297f586010c0aad51270d9286",
+      "bytes": 921,
+      "status": "existing historical input or result, not rerun in S0/S1"
+    },
+    {
+      "path": "C:\\Users\\bf-pc\\Desktop\\demo\\ThetaVerse_基准与注释实验_20261105\\mag_experiment\\amr_context.json",
+      "sha256": "eb5262a4f26f162693eb1972aaafc78aebde652868cadb0df6c2345a975b51ee",
+      "bytes": 41582,
+      "status": "existing historical input or result, not rerun in S0/S1"
+    },
+    {
+      "path": "C:\\Users\\bf-pc\\Desktop\\demo\\ThetaVerse_基准与注释实验_20261105\\external_reference_full_benchmark_protocol.json",
+      "sha256": "b7496d7facfac84829b3ab576713bf6d2af2bffe7962c97dff9df758c53db995",
+      "bytes": 539426,
+      "status": "existing historical input or result, not rerun in S0/S1"
+    },
+    {
+      "path": "C:\\Users\\bf-pc\\Desktop\\demo\\ThetaVerse_基准与注释实验_20261105\\cami_download_manifest.json",
+      "sha256": "e7d33b7826dca93db3d8524bc734370c33f09088740fb5df66e0f6f3e523a1b1",
+      "bytes": 5407,
+      "status": "existing historical input or result, not rerun in S0/S1"
+    }
+  ],
+  "checkm2_reference": {
+    "tool_version": "1.1.0",
+    "database_record": "zenodo-14897628",
+    "database_sha256": "1b86ef3eac0813c1853f53182c17657045e3763d66f384ec95747261a63ae46f",
+    "verification": "historical provider checksum verification, not a new scan"
+  },
+  "new_biological_tools_executed": false,
+  "exact_external_reference_reproduction": false,
+  "missing_readiness": "49 raw CAMI samples and matched truth not prepared",
+  "input_policy": "preserve historical material; future S3/S4 results require their own versioned manifests"
+}

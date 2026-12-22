@@ -1,9 +1,0 @@
-M	docs/_static/custom.css
-M	docs/api/index.md
-M	docs/developer/index.md
-M	docs/get_started/index.md
-M	docs/index.md
-M	docs/tutorials/index.md
-M	docs/usage/index.md
-M	tests/test_docs.py
-M	tests/test_site_navigation.py

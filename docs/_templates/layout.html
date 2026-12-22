@@ -1,6 +1,6 @@
 {% extends "!layout.html" %}
-{% block footer %}
-<div class="footer">
-  Copyright &copy; 2026 EMBL Lab, PKU.
-</div>
+
+{% block extrahead %}
+  {{ super() }}
+  <meta name="theme-color" content="#faf8f8">
 {% endblock %}

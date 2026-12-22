@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">ThetaVerse relation and provenance workflow</title>
+  <desc id="desc">MAG quality, abundance and annotation reports enter shared ThetaVerse objects. Typed entities, relations and evidence remain connected to a provenance graph.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#191617"/>
+      <stop offset="1" stop-color="#2b2427"/>
+    </linearGradient>
+    <linearGradient id="object" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#711e24"/>
+      <stop offset="1" stop-color="#54151a"/>
+    </linearGradient>
+    <linearGradient id="evidence" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#936a29"/>
+      <stop offset="1" stop-color="#6f4d1f"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#e6a5ad"/>
+    </marker>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="618" rx="28" fill="url(#bg)" stroke="#3b3034"/>
+
+  <text x="60" y="58" fill="#b4a5aa" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" letter-spacing="2">INPUTS</text>
+  <text x="430" y="58" fill="#b4a5aa" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" letter-spacing="2">SHARED OBJECTS</text>
+  <text x="850" y="58" fill="#b4a5aa" font-family="ui-sans-serif, system-ui, sans-serif" font-size="22" letter-spacing="2">TYPED CONTEXT</text>
+
+  <g font-family="ui-sans-serif, system-ui, sans-serif">
+    <rect x="60" y="92" width="250" height="82" rx="16" fill="#231e20" stroke="#3b3034"/>
+    <circle cx="94" cy="133" r="15" fill="#711e24"/>
+    <text x="122" y="129" fill="#f8fafc" font-size="26" font-weight="650">Quality</text>
+    <text x="122" y="153" fill="#b4a5aa" font-size="19">CheckM · markers</text>
+
+    <rect x="60" y="196" width="250" height="82" rx="16" fill="#231e20" stroke="#3b3034"/>
+    <circle cx="94" cy="237" r="15" fill="#a83141"/>
+    <text x="122" y="233" fill="#f8fafc" font-size="26" font-weight="650">Abundance</text>
+    <text x="122" y="257" fill="#b4a5aa" font-size="19">CoverM · metadata</text>
+
+    <rect x="60" y="300" width="250" height="82" rx="16" fill="#231e20" stroke="#3b3034"/>
+    <circle cx="94" cy="341" r="15" fill="#936a29"/>
+    <text x="122" y="337" fill="#f8fafc" font-size="26" font-weight="650">Genomes</text>
+    <text x="122" y="361" fill="#b4a5aa" font-size="19">contigs · MAGs</text>
+
+    <path d="M320 133 C365 133 375 210 420 210" fill="none" stroke="#e6a5ad" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M320 237 C365 237 375 245 420 245" fill="none" stroke="#e6a5ad" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M320 341 C365 341 375 280 420 280" fill="none" stroke="#e6a5ad" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <rect x="430" y="120" width="330" height="280" rx="24" fill="url(#object)" stroke="#cbb5b7" stroke-width="2" filter="url(#glow)"/>
+    <text x="462" y="164" fill="#ffffff" font-size="32" font-weight="750">ThetaData</text>
+    <text x="462" y="194" fill="#f2bec4" font-size="20">MuThetaData · SparseThetaData</text>
+
+    <rect x="462" y="220" width="266" height="44" rx="10" fill="#39252c" stroke="#75525c"/>
+    <text x="480" y="248" fill="#faf4f2" font-size="18">obs · var · layers</text>
+    <rect x="462" y="276" width="266" height="44" rx="10" fill="#39252c" stroke="#75525c"/>
+    <text x="480" y="304" fill="#faf4f2" font-size="18">obsm · varm · obsp · uns</text>
+    <rect x="462" y="332" width="266" height="44" rx="10" fill="#39252c" stroke="#75525c"/>
+    <text x="480" y="360" fill="#faf4f2" font-size="18">measurement · unit · schema</text>
+
+    <path d="M770 210 C810 210 810 175 850 175" fill="none" stroke="#e6a5ad" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M770 280 C810 280 810 280 850 280" fill="none" stroke="#e6a5ad" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M770 350 C810 350 810 385 850 385" fill="none" stroke="#e6a5ad" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <rect x="860" y="92" width="280" height="300" rx="22" fill="#231e20" stroke="#3b3034"/>
+    <text x="888" y="130" fill="#f8fafc" font-size="26" font-weight="700">Entities</text>
+    <text x="888" y="156" fill="#b4a5aa" font-size="19">Sample · MAG · ARG</text>
+
+    <line x1="925" y1="202" x2="1070" y2="258" stroke="#e6a5ad" stroke-width="3"/>
+    <line x1="1070" y1="202" x2="925" y2="258" stroke="#e6a5ad" stroke-width="3"/>
+    <line x1="925" y1="202" x2="925" y2="326" stroke="#936a29" stroke-width="3"/>
+    <line x1="1070" y1="202" x2="1070" y2="326" stroke="#936a29" stroke-width="3"/>
+
+    <circle cx="925" cy="202" r="30" fill="#711e24" stroke="#e6a5ad" stroke-width="2"/>
+    <circle cx="1070" cy="202" r="30" fill="#711e24" stroke="#e6a5ad" stroke-width="2"/>
+    <circle cx="925" cy="326" r="30" fill="#6f4d1f" stroke="#dbba7d" stroke-width="2"/>
+    <circle cx="1070" cy="326" r="30" fill="#6f4d1f" stroke="#dbba7d" stroke-width="2"/>
+
+    <text x="925" y="208" fill="#ffffff" font-size="18" text-anchor="middle">Sample</text>
+    <text x="1070" y="208" fill="#ffffff" font-size="18" text-anchor="middle">MAG</text>
+    <text x="925" y="332" fill="#ffffff" font-size="18" text-anchor="middle">ARG</text>
+    <text x="1070" y="332" fill="#ffffff" font-size="18" text-anchor="middle">CAZyme</text>
+
+    <rect x="860" y="412" width="280" height="82" rx="16" fill="url(#evidence)" stroke="#dbba7d"/>
+    <text x="888" y="448" fill="#ffffff" font-size="26" font-weight="700">Evidence</text>
+    <text x="888" y="474" fill="#f7e8c8" font-size="19">source · score · status</text>
+
+    <path d="M600 410 C600 452 540 470 500 500" fill="none" stroke="#e6a5ad" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M1000 494 C1000 530 900 540 820 540" fill="none" stroke="#dbba7d" stroke-width="3" marker-end="url(#arrow)"/>
+
+    <rect x="250" y="500" width="570" height="76" rx="18" fill="#191617" stroke="#3b3034"/>
+    <text x="278" y="532" fill="#f8fafc" font-size="24" font-weight="700">ProvenanceGraph</text>
+    <text x="278" y="556" fill="#b4a5aa" font-size="18">inputs → transformations → results → database versions</text>
+    <circle cx="700" cy="538" r="8" fill="#e6a5ad"/>
+    <circle cx="736" cy="538" r="8" fill="#e6a5ad"/>
+    <circle cx="772" cy="538" r="8" fill="#936a29"/>
+    <line x1="708" y1="538" x2="728" y2="538" stroke="#e6a5ad" stroke-width="3"/>
+    <line x1="744" y1="538" x2="764" y2="538" stroke="#e6a5ad" stroke-width="3"/>
+  </g>
+</svg>

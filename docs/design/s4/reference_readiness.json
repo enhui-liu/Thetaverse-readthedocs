@@ -1,0 +1,803 @@
+{
+  "A": {
+    "profile": "A",
+    "resources": [
+      {
+        "id": "bowtie2",
+        "kind": "tool",
+        "path": "/root/.local/share/thetaverse-validation/reads/bin/bowtie2",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "bowtie2-build",
+        "kind": "tool",
+        "path": "/root/.local/share/thetaverse-validation/reads/bin/bowtie2-build",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "fastp",
+        "kind": "tool",
+        "path": "/root/.local/share/thetaverse-validation/reads/bin/fastp",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "host_reference",
+        "kind": "resource",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "humann",
+        "kind": "tool",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "humann_nucleotide_db",
+        "kind": "resource",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "humann_protein_db",
+        "kind": "resource",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "metaphlan",
+        "kind": "tool",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "metaphlan_db",
+        "kind": "resource",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "paired_read_manifest",
+        "kind": "input",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "sample_metadata",
+        "kind": "input",
+        "path": "/mnt/c/Users/bf-pc/Desktop/demo/ThetaVerse_基准与注释实验_20261105/external_reference_author_outputs/cami2-thmp/data/metadata.csv",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "samtools",
+        "kind": "tool",
+        "path": "/root/.local/share/thetaverse-validation/reads/bin/samtools",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      }
+    ],
+    "missing": [
+      "host_reference",
+      "humann",
+      "humann_nucleotide_db",
+      "humann_protein_db",
+      "metaphlan",
+      "metaphlan_db",
+      "paired_read_manifest"
+    ],
+    "path_audit_complete": true,
+    "ready_for_scientific_execution": false,
+    "complete_reference_validated": false,
+    "remaining_gates": [
+      "paired FASTQ integrity",
+      "verified tool/database locks",
+      "all stages executed on the same declared input scope",
+      "native-output and truth validation"
+    ]
+  },
+  "B": {
+    "profile": "B",
+    "resources": [
+      {
+        "id": "DAS_Tool",
+        "kind": "tool",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "amrfinder",
+        "kind": "tool",
+        "path": "/root/.local/share/thetaverse-validation/mamba/pkgs/ncbi-amrfinderplus-4.2.7-hf69ffd2_0/bin/amrfinder",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "amrfinder_db",
+        "kind": "resource",
+        "path": "/root/.local/share/thetaverse-validation/references/amrfinder-local-20261105/2026-10-29.1",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "bowtie2",
+        "kind": "tool",
+        "path": "/root/.local/share/thetaverse-validation/reads/bin/bowtie2",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "bowtie2-build",
+        "kind": "tool",
+        "path": "/root/.local/share/thetaverse-validation/reads/bin/bowtie2-build",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "checkm2",
+        "kind": "tool",
+        "path": "/root/.local/share/thetaverse-validation/mag/bin/checkm2",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "checkm2_db",
+        "kind": "resource",
+        "path": "/root/.local/share/thetaverse-validation/references/checkm2-14897628/CheckM2_database/uniref100.KO.1.dmnd",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "concoct",
+        "kind": "tool",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "dbcan_db",
+        "kind": "resource",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "fastp",
+        "kind": "tool",
+        "path": "/root/.local/share/thetaverse-validation/reads/bin/fastp",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "genomad",
+        "kind": "tool",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "genomad_db",
+        "kind": "resource",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "gtdb_db",
+        "kind": "resource",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "gtdbtk",
+        "kind": "tool",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "gunc",
+        "kind": "tool",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "gunc_db",
+        "kind": "resource",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "host_reference",
+        "kind": "resource",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "jgi_summarize_bam_contig_depths",
+        "kind": "tool",
+        "path": "/root/.local/share/thetaverse-validation/mag/bin/jgi_summarize_bam_contig_depths",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "megahit",
+        "kind": "tool",
+        "path": "/root/.local/share/thetaverse-validation/reads/bin/megahit",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "metabat2",
+        "kind": "tool",
+        "path": "/root/.local/share/thetaverse-validation/mag/bin/metabat2",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "paired_read_manifest",
+        "kind": "input",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "prodigal",
+        "kind": "tool",
+        "path": "/root/.local/share/thetaverse-validation/mag/bin/prodigal",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "runMaxBin.pl",
+        "kind": "tool",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "run_dbcan",
+        "kind": "tool",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "sample_metadata",
+        "kind": "input",
+        "path": "/mnt/c/Users/bf-pc/Desktop/demo/ThetaVerse_基准与注释实验_20261105/external_reference_author_outputs/cami2-thmp/data/metadata.csv",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "samtools",
+        "kind": "tool",
+        "path": "/root/.local/share/thetaverse-validation/reads/bin/samtools",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      }
+    ],
+    "missing": [
+      "DAS_Tool",
+      "concoct",
+      "dbcan_db",
+      "genomad",
+      "genomad_db",
+      "gtdb_db",
+      "gtdbtk",
+      "gunc",
+      "gunc_db",
+      "host_reference",
+      "paired_read_manifest",
+      "runMaxBin.pl",
+      "run_dbcan"
+    ],
+    "path_audit_complete": true,
+    "ready_for_scientific_execution": false,
+    "complete_reference_validated": false,
+    "remaining_gates": [
+      "paired FASTQ integrity",
+      "verified tool/database locks",
+      "all stages executed on the same declared input scope",
+      "native-output and truth validation"
+    ]
+  },
+  "reference-paper": {
+    "profile": "reference-paper",
+    "resources": [
+      {
+        "id": "bacteria_odb12",
+        "kind": "resource",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "bowtie2",
+        "kind": "tool",
+        "path": "/root/.local/share/thetaverse-validation/reads/bin/bowtie2",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "busco",
+        "kind": "tool",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "cami_truth",
+        "kind": "resource",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "composition_environment_lock",
+        "kind": "resource",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "fastp",
+        "kind": "tool",
+        "path": "/root/.local/share/thetaverse-validation/reads/bin/fastp",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "human_pangenome",
+        "kind": "resource",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "kraken2",
+        "kind": "tool",
+        "path": "/root/.local/share/thetaverse-validation/reads/share/kraken2-2.1.3-4/libexec/kraken2",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "kraken2_pluspfp",
+        "kind": "resource",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "metabat2",
+        "kind": "tool",
+        "path": "/root/.local/share/thetaverse-validation/mag/bin/metabat2",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "metaquast.py",
+        "kind": "tool",
+        "path": "/root/.local/share/thetaverse-validation/reads/bin/metaquast.py",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "reference_environment_lock",
+        "kind": "resource",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "paired_read_manifest",
+        "kind": "input",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "reference-cli",
+        "kind": "tool",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "sample_metadata",
+        "kind": "input",
+        "path": "/mnt/c/Users/bf-pc/Desktop/demo/ThetaVerse_基准与注释实验_20261105/external_reference_author_outputs/cami2-thmp/data/metadata.csv",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "samtools",
+        "kind": "tool",
+        "path": "/root/.local/share/thetaverse-validation/reads/bin/samtools",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "sourmash",
+        "kind": "tool",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "spades.py",
+        "kind": "tool",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "taxonomy_alignment",
+        "kind": "resource",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      }
+    ],
+    "missing": [
+      "bacteria_odb12",
+      "busco",
+      "cami_truth",
+      "composition_environment_lock",
+      "human_pangenome",
+      "kraken2_pluspfp",
+      "reference_environment_lock",
+      "paired_read_manifest",
+      "reference-cli",
+      "sourmash",
+      "spades.py",
+      "taxonomy_alignment"
+    ],
+    "path_audit_complete": true,
+    "ready_for_scientific_execution": false,
+    "complete_reference_validated": false,
+    "remaining_gates": [
+      "paired FASTQ integrity",
+      "verified tool/database locks",
+      "all stages executed on the same declared input scope",
+      "native-output and truth validation",
+      "paper scaled 10 versus archived 100",
+      "paper base quality 20 versus archived 0",
+      "THMP Kraken confidence refers to another paper section; archived confidence is 0.0",
+      "historical CLI and complete environment/database locks are not reconstructed",
+      "paper does not explicitly fix RPKM versus TPM for all benchmark outputs"
+    ]
+  },
+  "reference-archive": {
+    "profile": "reference-archive",
+    "resources": [
+      {
+        "id": "bacteria_odb12",
+        "kind": "resource",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "bowtie2",
+        "kind": "tool",
+        "path": "/root/.local/share/thetaverse-validation/reads/bin/bowtie2",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "busco",
+        "kind": "tool",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "cami_truth",
+        "kind": "resource",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "composition_environment_lock",
+        "kind": "resource",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "fastp",
+        "kind": "tool",
+        "path": "/root/.local/share/thetaverse-validation/reads/bin/fastp",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "human_pangenome",
+        "kind": "resource",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "kraken2",
+        "kind": "tool",
+        "path": "/root/.local/share/thetaverse-validation/reads/share/kraken2-2.1.3-4/libexec/kraken2",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "kraken2_pluspfp",
+        "kind": "resource",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "metabat2",
+        "kind": "tool",
+        "path": "/root/.local/share/thetaverse-validation/mag/bin/metabat2",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "metaquast.py",
+        "kind": "tool",
+        "path": "/root/.local/share/thetaverse-validation/reads/bin/metaquast.py",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "reference_environment_lock",
+        "kind": "resource",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "paired_read_manifest",
+        "kind": "input",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "reference-cli",
+        "kind": "tool",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "sample_metadata",
+        "kind": "input",
+        "path": "/mnt/c/Users/bf-pc/Desktop/demo/ThetaVerse_基准与注释实验_20261105/external_reference_author_outputs/cami2-thmp/data/metadata.csv",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "samtools",
+        "kind": "tool",
+        "path": "/root/.local/share/thetaverse-validation/reads/bin/samtools",
+        "state": "path_present_not_validated",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "sourmash",
+        "kind": "tool",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "spades.py",
+        "kind": "tool",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      },
+      {
+        "id": "taxonomy_alignment",
+        "kind": "resource",
+        "path": null,
+        "state": "missing_or_empty",
+        "declared_version": null,
+        "declared_sha256": null,
+        "checksum_verified": false
+      }
+    ],
+    "missing": [
+      "bacteria_odb12",
+      "busco",
+      "cami_truth",
+      "composition_environment_lock",
+      "human_pangenome",
+      "kraken2_pluspfp",
+      "reference_environment_lock",
+      "paired_read_manifest",
+      "reference-cli",
+      "sourmash",
+      "spades.py",
+      "taxonomy_alignment"
+    ],
+    "path_audit_complete": true,
+    "ready_for_scientific_execution": false,
+    "complete_reference_validated": false,
+    "remaining_gates": [
+      "paired FASTQ integrity",
+      "verified tool/database locks",
+      "all stages executed on the same declared input scope",
+      "native-output and truth validation",
+      "paper scaled 10 versus archived 100",
+      "paper base quality 20 versus archived 0",
+      "THMP Kraken confidence refers to another paper section; archived confidence is 0.0",
+      "historical CLI and complete environment/database locks are not reconstructed"
+    ]
+  }
+}

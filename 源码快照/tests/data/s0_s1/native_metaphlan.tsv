@@ -1,5 +1,0 @@
-#fixture format only
-#clade_name	NCBI_tax_id	relative_abundance	additional_species
-d__Bacteria	2	100	
-d__Bacteria|s__species	2|1000	100	
-d__Bacteria|s__species|t__SGB1	2|1000|1	100	

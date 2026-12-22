@@ -1,52 +1,102 @@
-# Project overview
+# ThetaVerse Documentation
 
-ThetaVerse is a Python framework that organizes metagenomic measurements,
-annotations, and their relations into data objects with declared observation
-types, units, and provenance.
+## A unified and provenance-aware Python framework for multi-layer metagenomic analysis
 
-The tutorial collection follows the analysis workflow from input tables through
-preprocessing, community or genome-resolved analysis, cohort integration, and
-project assembly, with saved objects and evidence preserved throughout.
+```{figure} _static/thetaverse-framework.png
+:alt: ThetaVerse framework for downstream microbial analysis
 
-```{image} _static/thetaverse-framework.png
-:alt: ThetaVerse framework workflow
-:width: 100%
+ThetaVerse framework for downstream microbial analysis. Readers import taxonomic
+profiles, functional annotations and genome-resolved outputs from upstream tools.
+`ThetaData` represents a sample-by-feature assay, `MuThetaData` organizes aligned
+assays, project tables and file artifacts. Composable preprocessing and analysis
+functions act on both, and visualization, interchange and persistence return the
+results for reuse. The small plots are schematic output examples, not
+experimental results or performance claims.
 ```
 
-## Browse tutorials
+ThetaVerse starts after the upstream tools have run. Profilers, annotators and
+genome-recovery pipelines each write a table. ThetaVerse reads each table into an
+assay with declared sample and feature axes, a measurement type and a unit, keeps
+several assays aligned in one project, and carries entities, relations, evidence
+and provenance through preprocessing, analysis, figures and export. The research
+contribution is the metagenomics-native data and analysis framework, rather than
+tool count.
 
-| Section | Use it for |
-| --- | --- |
-| [Start here](tasks-and-examples.md) | Core ThetaVerse concepts and the first analysis |
-| [Sample and community analysis](community-analysis.md) | Sample profiles, preprocessing, diversity, differential abundance, and cohort integration |
-| [Genome-resolved analysis](genome-resolved.md) | Reads, assembly, MAGs, taxonomy, functional annotation, and sequence evidence |
-| [Multi-assay projects](multi-assay.md) | Assays, entities, relations, interoperability, and project-level evidence |
-| [Case studies](case-studies.md) | Complete synthetic, published-cohort, and archived-MAG examples |
-| [How-to guides](tasks-and-examples.md#how-to-guides) | Plotting and Harness execution |
-| [Task library](task-library.md) | Input-oriented notebooks and shotgun workflow guides |
+**Development status.** The current line is the `dev` preliminary development
+line. Package metadata remains `0.4.0` until the owner authorizes a release tag,
+and public source-repository, documentation-site and package-index entry points
+have not yet been activated for anonymous use. Tutorials run on synthetic
+teaching records, archived projections or explicitly attributed published-cohort
+data. Real-tool equivalence, benchmark evaluation, external usability and the
+wastewater main case remain open. Every tutorial page states the limits of what
+its output shows.
+
+Cite ThetaVerse together with the upstream tools used in each analysis. The
+citation metadata is kept in `CITATION.cff` in the source repository.
+
+::::{grid} 1 2 3 3
+:gutter: 3
+
+:::{grid-item-card} Installation guide
+:link: install
+:link-type: doc
+
+Create an isolated environment from the checkout, choose the extras a tutorial
+needs and verify the import.
+:::
+
+:::{grid-item-card} Tutorials
+:link: tutorials/index
+:link-type: doc
+
+Executed notebooks from the count-table quickstart to MAG reports, shotgun
+workflows, models and figures.
+:::
+
+:::{grid-item-card} API reference
+:link: api/index
+:link-type: doc
+
+Every public namespace with its generated function and class pages.
+:::
+
+:::{grid-item-card} Feature coverage
+:link: usage/capability-matrix
+:link-type: doc
+
+The native capability inventory, reader coverage, validation status and
+benchmarks.
+:::
+
+:::{grid-item-card} Example dataset
+:link: example-dataset
+:link-type: doc
+
+The synthetic tables, tool-output fixtures and attributed published cohorts the
+tutorials run on.
+:::
+
+:::{grid-item-card} Developer guide
+:link: developer/index
+:link-type: doc
+
+Framework plan, audits, evidence protocols, release records and handoff
+conventions.
+:::
+
+::::
 
 ```{toctree}
-:maxdepth: 1
 :hidden:
+:titlesonly:
 
-tasks-and-examples
-quickstart
-objects
-io
-diversity
-integrate
-project
-end_to_end
-community-analysis
-ThetaData/index
-Community-Statistics/index
-Analysis-Extensions/index
-genome-resolved
-Metagenome-Workflows/index
-multi-assay
-MuThetaData/index
-case-studies
-Plotting/style-theta-ordination-composition-and-heatmaps
-harness
-task-library
+Installation guide <install>
+Example dataset <example-dataset>
+Feature coverage <usage/capability-matrix>
+tutorials/index
+api/index
+Release notes <changelog/index>
+Developer guide <developer/index>
+community/index
+GitHub <https://github.com/PKU-EMBL/ThetaVerse>
 ```

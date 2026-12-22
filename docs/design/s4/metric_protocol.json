@@ -1,0 +1,26 @@
+{
+  "source_commit": "ed0fbba629446478beb8752c1380e5243ff90fa0",
+  "TAR": "TP/(TP+FP), where observed taxa=TP+FP",
+  "TDR": "TP/(TP+FN), where expected taxa=TP+FN",
+  "no_true_positive": "source returns TAR=0 and TDR=0",
+  "R_squared": "scipy.stats.linregress rvalue squared; not sklearn r2_score",
+  "preprocessing": [
+    "author notebook cells 25-41 reviewed",
+    "repair specific containing taxonomy labels",
+    "retain Bacteria",
+    "collapse both tables at level 8",
+    "relative abundance separately",
+    "merge body sites",
+    "evaluate_composition depth=7",
+    "current source aligns sample IDs, fills NaN with zero, drops allzero rows/columns, strips taxonomy whitespace and joins feature union"
+  ],
+  "notebook_execution_this_turn": false,
+  "original_metrics_computed": false,
+  "original_scores_reproduced": false,
+  "historical_environment_locked": false,
+  "open_questions": [
+    "historical plugin exact source and dependency versions",
+    "rank/zero/undefined regression treatment",
+    "paper versus archived parameters fixed before future score comparison"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "thetaverse.e5.synthetic-taxonomy-tree.v1",
+  "root": "1",
+  "nodes": [
+    {"taxid": "1", "rank": "root", "parent": null, "branch_length": 0.0},
+    {"taxid": "2", "rank": "superkingdom", "parent": "1", "branch_length": 1.0},
+    {"taxid": "10", "rank": "phylum", "parent": "2", "branch_length": 1.0},
+    {"taxid": "11", "rank": "phylum", "parent": "2", "branch_length": 1.0},
+    {"taxid": "101", "rank": "genus", "parent": "10", "branch_length": 1.0},
+    {"taxid": "102", "rank": "genus", "parent": "10", "branch_length": 1.0},
+    {"taxid": "103", "rank": "genus", "parent": "11", "branch_length": 1.0},
+    {"taxid": "1001", "rank": "species", "parent": "101", "branch_length": 1.0},
+    {"taxid": "1002", "rank": "species", "parent": "101", "branch_length": 1.0},
+    {"taxid": "1003", "rank": "species", "parent": "102", "branch_length": 1.0},
+    {"taxid": "1004", "rank": "species", "parent": "103", "branch_length": 1.0}
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "schema": "thetaverse.validation-evidence/v1",
+  "project": "ThetaVerse",
+  "release_target": "0.4.0",
+  "updated": "2026-12-05",
+  "items": [
+    {
+      "id": "E4",
+      "name": "real-tool workflow fidelity",
+      "status": "open",
+      "current_evidence": "adapter semantics tests and executable synthetic E4 fastp contract harness: direct CLI, FastpRunner and independent local baseline agree on constructed inputs; 26 focused tests and 11/11 applicable negative controls pass; real-fastp smoke pilot is disabled for contract-only runs; MAG P1a preflight inventories fastp, megahit, metabat2, checkm2, drep, coverm, gtdbtk, prodigal and gunc plus bowtie2, bowtie2-build, samtools and jgi_summarize_bam_contig_depths, together with GTDB-Tk, CheckM2 and GUNC databases; inventory_complete requires executed probes, non-empty databases, a non-placeholder container digest and at least two distinct non-empty input SHA256 contents with distinct paths, while --no-probe remains inventory-only, report output paths are rejected inside protected inputs/tools/databases and protected identities are rechecked after writes, and every preflight report keeps execution_authorized=false and scientific_evidence=false; the expanded 2026-12-05 real-environment inventory is blocked because all thirteen required executables and all three required databases are missing, no container digest or usable runtime or real paired-read input is recorded, WSL is unavailable, and no independent baseline is fixed",
+      "missing": [
+        "immutable real input cohort",
+        "real fastp executable and fixed external toolchain/databases",
+        "MEGAHIT, MetaBAT 2, CheckM2, dRep, CoverM, GTDB-Tk, Prodigal and GUNC executables",
+        "bowtie2, bowtie2-build, samtools and jgi_summarize_bam_contig_depths executables",
+        "GTDB-Tk, CheckM2 and GUNC reference databases with recorded versions, structure checks and content identity",
+        "fixed environment lock, immutable container digest and available runtime with enforced container execution",
+        "independent an independent pinned reference workflow baseline",
+        "three-way real-tool comparison campaign",
+        "disk_usage_bytes and peak RSS or explicit unavailable measurements for real-tool runs"
+      ],
+      "protocol": "docs/developer/evidence-protocols.md#e4-real-tool-workflow-fidelity",
+      "harness": "tools/evidence/e4.py",
+      "preflight_harness": "tools/evidence/mag_preflight.py",
+      "pilot_harness": "tools/evidence/mag_pilot.py"
+    },
+    {
+      "id": "E5",
+      "name": "CAMI truth-based evaluation",
+      "status": "open",
+      "current_evidence": "CAMI profile reader and parser contract tests; synthetic rank-specific E5 evaluator parity harness (11 cases, 272 checks) using a fixed taxonomy tree, hand-computed expectations, and an independent reference implementation; no official CAMI/OPAL/AMBER evaluation",
+      "missing": [
+        "CAMI raw reads and official truth",
+        "three complexity scenarios and two mock communities",
+        "OPAL or AMBER with verified parity on official assets",
+        "reference workflow execution"
+      ],
+      "protocol": "docs/developer/evidence-protocols.md#e5-cami-truth-based-evaluation",
+      "harness": "tools/evidence/e5.py"
+    },
+    {
+      "id": "E9",
+      "name": "external usability",
+      "status": "open",
+      "current_evidence": "E9 study-pack generator, fail-closed preflight, and focused synthetic/preparation tests; all 57 tutorial notebooks were executed in fresh kernels and carry 364 executed code cells, 467 embedded output objects and 83 PNG figures in the rendered site; six MAG notebooks retain canonical output and artifact-inventory checks; these are developer-side software and tutorial checks, not participant evidence",
+      "missing": [
+        "fixed public artifact/commit passing preflight",
+        "verified public GitHub, Read the Docs and PyPI entry points",
+        "two to three consented non-core participants",
+        "observed task completion, result-checker and error records"
+      ],
+      "protocol": "docs/developer/evidence-protocols.md#e9-external-usability",
+      "harness": "tools/evidence/e9.py"
+    },
+    {
+      "id": "real-mag-pilot-contract",
+      "name": "depth-based MetaBAT2 real MAG pilot contract",
+      "status": "blocked",
+      "current_evidence": "P1a is fixed as a short-read single-sample depth-based MetaBAT2 slice with thirteen required tools, three databases, real paired inputs, a pinned container, three-way argv comparison, declared outputs, normalization, tolerance, negative controls, cache/resume and self-contained bundle requirements; the hardening contract names P1a-G0 through P1a-G7, requires execution_mode=container for real_workflow_pilot with actual runtime execution, reserves host for synthetic_contract_test, requires full-length FASTQ pairing plus database version/structure_check evidence with named regular files/directories, and the input contract checker independently recomputes file SHA256/size and validates the pairing report, records disk_usage_bytes and peak RSS or explicit unavailability, moves a self-contained bundle to a temporary directory before reload and per-artifact hash/integrity verification, and validates spec/input/tool/database/container/execution_mode/terminal-report integrity/artifact hashes on resume with expected-reason tamper controls; preflight would report inventory_complete only after the full inventory is present; the current preflight status is blocked with execution_authorized=false and scientific_evidence=false and deduplicates inputs by SHA256 content; thetaverse.capabilities.capability_contracts() exposes 12 MAG contracts and check_capability_contract enforces mag.validate_inputs, mag.qc, mag.relations and mag.bundle while the other eight remain declared_only; G1 enforces mag.validate_inputs against real files and the full-pair report, while QC/relation/bundle postconditions remain pending until their outputs exist and are evaluated at G4/G5; real pilot preregistrations should list the four enforced IDs in required_contract_ids; reference_profile_support=false remains explicit for dRep and CoverM, and reference B planning metadata lists dereplication/dRep, abundance/CoverM and multi-sample coassembly as not_implemented_stages; tools.evidence.mag_pilot is a preregistration/command-evidence harness, not a MAG workflow executor; the 2026-12-05 real spec remains blocked with no positive workflow executed",
+      "missing": [
+        "real paired-read FASTQ with verified full-length pairing, license and distinct SHA256 contents",
+        "all thirteen required tool executables with versions and hashes",
+        "GTDB-Tk, CheckM2 and GUNC databases with versions, successful structure checks and content identity",
+        "immutable container digest and available runtime with enforced container execution identity",
+        "pinned independent an independent pinned reference workflow baseline",
+        "P1a-G0 through P1a-G7 real execution records, negative-control outcomes and pass_scope",
+        "real cache/resume identity and tamper-rejection evidence",
+        "moved self-contained bundle reload and artifact-integrity evidence",
+        "disk_usage_bytes and peak RSS or explicit unavailable resource records"
+      ],
+      "protocol": "docs/developer/mag-p1a-pilot-protocol.md",
+      "preflight_protocol": "docs/developer/mag-p1a-preflight.md",
+      "harness": "tools/evidence/mag_pilot.py",
+      "harness_status": "hardening_contract_documented_real_pilot_blocked",
+      "pass_scope": "P1a depth-based MetaBAT2 single-sample wrapper fidelity and evidence-bundle contract on one preregistered real paired-read sample only, with the declared execution mode actually exercised; excludes complete Workflow B/reference-B support, multi-sample coassembly, tool accuracy, biological validation, framework G2/G3 truth evaluation, E4/E5/E9 closure and L3/L4 evidence"
+    },
+    {
+      "id": "public-mag-annotation-case",
+      "name": "archived public genome annotation case",
+      "status": "in_progress",
+      "current_evidence": "GCA_016722045.1 projection assets are checksum-bound; docs/tutorials/mag/05-public-mag-case.ipynb verifies annotation re-import, archived hit identity, archived Assembly contains Contig relations without a MAG or binned_into edge, self-contained bundle reload and provenance topology round-trip with local-path redaction; local projection counts are separated from recorded-only counts; no native genome, GFF, proteins, domain hits or database is present for re-execution; data_license_status is unresolved",
+      "missing": [
+        "explicit data license or redistribution terms",
+        "native genome, GFF, proteins, domain hits and dbCAN database",
+        "direct CLI versus wrapper comparison on the native files",
+        "annotation accuracy or enzyme activity evidence"
+      ],
+      "protocol": "docs/developer/mag-public-case-validation-2026-12-05.md",
+      "harness": "docs/tutorials/mag/05-public-mag-case.ipynb"
+    },
+    {
+      "id": "wastewater-main-case",
+      "name": "wastewater and receiving-water cohort",
+      "status": "open",
+      "current_evidence": "wastewater readiness checker, preregistration template, and synthetic-metadata tests; no cohort assessed",
+      "missing": [
+        "manifest/metadata cohort with at least 30 explicitly declared independent samples",
+        "complete site/season/depth/batch metadata and paired-read checksums",
+        "influent, treatment, effluent and receiving-water coverage",
+        "declared independent validation cohort",
+        "per-stage power analysis and workflow/statistical execution"
+      ],
+      "protocol": "docs/developer/evidence-protocols.md#wastewater-main-case",
+      "harness": "tools/evidence/wastewater.py"
+    }
+  ]
+}

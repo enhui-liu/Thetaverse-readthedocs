@@ -1,0 +1,17 @@
+@import url("shared.css");
+
+/* The advanced collection keeps the shared reading system while allowing its
+   longer notebook pages to use the full article width. */
+html body .bd-main .bd-content .bd-article-container {
+  max-width: 960px;
+}
+
+/* The first tree row leads to this collection's own index, so it keeps its
+   name. The links back to the main documentation sit above it. */
+.bd-sidebar-primary .bd-sidenav__home-link > li > a {
+  font-size: 0.875rem;
+}
+
+.bd-sidebar-primary .bd-sidenav__home-link > li > a::before {
+  content: none;
+}
